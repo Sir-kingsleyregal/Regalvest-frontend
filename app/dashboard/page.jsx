@@ -1,13 +1,41 @@
+import BreadChrumb from '@/components/dashboard/BreadChrumb'
+import CompleteAccount from '@/components/dashboard/user/CompleteAccount'
+import Expenses from '@/components/dashboard/user/Expenses'
+import Overview from '@/components/dashboard/user/Overview'
+import PortfolioPerformance from '@/components/dashboard/user/PortfolioPerformance'
 import React from 'react'
-import Link from 'next/link';
 
 const page = () => {
   return (
     <>
-    
-    
-    <div>Dashboard Page</div>
-    <Link href='/auth/signin'>Logout</Link>
+
+      <BreadChrumb title='Hey John -' desc='Here’s what’s happening on your  RegalVest dashboard' />
+
+      {/* FIRST ROW */}
+
+      <div className="flex flex-wrap mt-5 -mx-1.5">
+
+        <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[60%] md:flex-none flex gap-y-3">
+
+          <Overview />
+
+          <PortfolioPerformance />
+
+        </div>
+
+        <div className="w-full flex-col px-1.5 md:w-[40%] md:flex-none flex gap-y-3">
+
+          <CompleteAccount />
+
+          <Expenses />
+
+        </div>
+
+      </div>
+
+      <div className="w-full bg-white shadow-soft-xl rounded-lg p-5 mt-3">
+        
+      </div>
 
     </>
   )

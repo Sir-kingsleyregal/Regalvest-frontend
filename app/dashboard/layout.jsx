@@ -20,6 +20,7 @@ const DashboardLayout = ({ children }) => {
                 <div className="w-full p-3 md:p-6 mx-auto bg-[#F4F7FE]">
                     {children}
                 </div>
+                
             </main>
         </div>
     );

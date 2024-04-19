@@ -56,7 +56,7 @@ const SideBar = ({ open, setOpen }) => {
                         <i className="absolute top-3 right-0 p-4 opacity-50 cursor-pointer text-white"> <XMarkIcon className='h-6 w-6 ' /> </i>
                     </div>
 
-                    <Link href="/dashboard" className="block px-8 py-8 m-auto -ml-4 text-center text-sm whitespace-nowrap">
+                    <Link href="/dashboard" className="block px-8 py-8 m-auto -ml-4 text-center text-sm whitespace-nowrap" onClick={handleLinkClick}>
                         <Image
                             src='/images/logo_2.svg'
                             width={200}
