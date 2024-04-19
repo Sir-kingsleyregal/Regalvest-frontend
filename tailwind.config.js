@@ -21,10 +21,7 @@ module.exports = {
       },
       fontSize: {
         xs: '13px',
-      },
-      // fontFamily: {
-      //   lora: ['Lora'],
-      // },
+      }
     },
   },
   plugins: [
