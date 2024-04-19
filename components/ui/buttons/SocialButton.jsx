@@ -19,7 +19,7 @@ const SocialButton = ({ logo, text, onClick, disabled }) => {
                 />
                 <span>{text}</span>
             </div>
-            <ArrowRightIcon class="h-5 w-5 text-dark/80" />
+            <ArrowRightIcon className="h-5 w-5 text-dark/80" />
         </button>
     );
 };
