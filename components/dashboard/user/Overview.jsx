@@ -19,7 +19,7 @@ const Overview = () => {
 
                         <p className=" text-sm uppercase tracking-tight">Total Savings</p>
 
-                        <h2 className='text-3xl font-semibold pb-3 euclid'>₦2,768 .99</h2>
+                        <h2 className='text-xl sm:text-3xl font-semibold pb-3 euclid'>₦2,768 .99</h2>
 
                         <img src="/images/dashboard/overview_asset.png" className='absolute right-0 bottom-0' alt="" />
 
@@ -29,7 +29,7 @@ const Overview = () => {
 
                         <p className=" text-sm uppercase tracking-tight">Total Savings</p>
 
-                        <h2 className='text-3xl font-semibold pb-3 euclid'>₦00.0</h2>
+                        <h2 className='text-xl sm:text-3xl font-semibold pb-3 euclid'>₦00.0</h2>
 
                         <img src="/images/dashboard/overview_asset.png" className='absolute right-0 bottom-0' alt="" />
 

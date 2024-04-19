@@ -13,8 +13,8 @@ const CompleteAccount = () => {
 
             </div>
 
-            <div className="w-1/2 absolute bottom-0 -right-10 md:-right-2 lg:-right-10">
-                    <Image src='/images/dashboard/complete_account.png' width={150} height={150} className='object-fill md:w-32 lg:w-auto' />
+            <div className="w-1/2 absolute bottom-0 -right-5 md:-right-2 lg:-right-10">
+                    <Image src='/images/dashboard/complete_account.png' width={150} height={150} className='object-fill w-32 md:w-32 lg:w-auto' />
             </div>
 
         </div>
