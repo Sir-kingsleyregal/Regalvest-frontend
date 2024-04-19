@@ -1,6 +1,12 @@
+.sidebar .active {
+  background: #E7EAEE40;
+  margin-right: 0 !important;
+  border-radius: 40px;
+}
+
+
   /* Scroll bar */
-  
-  ::-webkit-scrollbar {
+    ::-webkit-scrollbar {
     width: 5px;
   }
   

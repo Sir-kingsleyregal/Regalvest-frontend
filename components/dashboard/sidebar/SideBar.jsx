@@ -1,0 +1,107 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import SidebarLink from './SidebarLink';
+import DashboardIcon from '@/components/icons/DashboardIcon';
+import WalletIcon from '@/components/icons/WalletIcon';
+import TradeIcon from '@/components/icons/TradeIcon';
+import PayIcon from '@/components/icons/PayIcon';
+import SavingsIcon from '@/components/icons/SavingsIcon';
+import InvestIcon from '@/components/icons/InvestIcon';
+import AcademyIcon from '@/components/icons/AcademyIcon';
+import SettingsIcon from '@/components/icons/SettingsIcon';
+import ExchangeIcon from '@/components/icons/ExchangeIcon';
+
+const SideBar = () => {
+
+    const pathname = usePathname()
+
+    const [open, setOpen] = useState(false)
+
+    const links = [
+        { href: '/dashboard', icon: <DashboardIcon color='#FFF' />, text: 'Dashboard' },
+        { href: '/dashboard/wallet', icon: <WalletIcon color='#FFF' />, text: 'Wallet' },
+        { href: '/dashboard/trade', icon: <TradeIcon color='#FFF' />, text: 'Trade' },
+        { href: '/dashboard/pay', icon: <PayIcon color='#FFF' />, text: 'Pay' },
+        { href: '/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
+        { href: '/dashboard/invest', icon: <InvestIcon color='#FFF' />, text: 'Invest' },
+        { href: '/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange  &  Rates' },
+        { href: '/dashboard/academy', icon: <AcademyIcon color='#FFF' />, text: 'Academy' },
+        { href: '/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
+    ];
+
+    return (
+        <>
+
+            <aside className={`sidebar fixed inset-y-0 left-0 flex-wrap items-center justify-between scrollbar-none overflow-x-hidden block p-0  pb-10 transition-all duration-200 -translate-x-full bg-[#202046] rounded-r-2xl border-0 z-10 ${open && 'translate-x-0'} max-w-64 xl:translate-x-0 w-[270px]`}>
+
+                <div className="sticky top-0 bg-[#202046] w-full z-50 pb-4">
+                    <div className="xl:hidden">
+                        <i className="absolute top-3 right-0 p-4 opacity-50 cursor-pointer fas fa-times text-blue"></i>
+                    </div>
+
+                    <Link href="" className="block px-8 py-8 m-auto text-center text-sm whitespace-nowrap">
+                        <Image
+                            src='/images/logo_2.svg'
+                            width={200}
+                            height={200}
+                            alt="Logo"
+                            className="h-full max-w-full transition-all duration-200 ease-soft-in-out max-h-10 "
+                        />
+                    </Link>
+
+                    <hr className="mb-3 mt-0 border-t border-[#A3AED080]" />
+                </div>
+
+                <div className="pt-4 overflow-y-auto">
+
+                    <div className="items-center block w-full h-auto grow basis-full px-4">
+                        <ul className="flex flex-col pl-0 mb-0 list-none">
+                            {links.map((link, index) => (
+                                <li key={index} className="w-full mb-2.5">
+                                    <SidebarLink
+                                        href={link.href}
+                                        icon={link.icon}
+                                        text={link.text}
+                                        isActive={pathname === link.href}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div className="relative mt-8 px-4">
+
+                        <hr className="mb-4 mt-0 border-t border-[#A3AED080]" />
+
+                        <SidebarLink
+                            href='/dashboard/support'
+                            icon={<ExchangeIcon color='#FFF' />}
+                            text='Support'
+                            isActive={pathname === '/dashboard/support'}
+                        />
+
+                        <button className="btn bg-[#9D91EC70] text-white font-medium flex items-center gap-x-3 mt-5 w-full py-1.5 justify-center">
+                            <svg width="19" height="18" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.168 5.83366L8.0013 10.0003L12.168 14.167" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M8 10L18 10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M8 17.5H4.66667C4.22464 17.5 3.80072 17.3244 3.48816 17.0118C3.1756 16.6993 3 16.2754 3 15.8333L3 4.16667C3 3.72464 3.1756 3.30072 3.48816 2.98816C3.80072 2.6756 4.22464 2.5 4.66667 2.5H8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </>
+    )
+}
+
+export default SideBar
