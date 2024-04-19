@@ -15,11 +15,9 @@ import AcademyIcon from '@/components/icons/AcademyIcon';
 import SettingsIcon from '@/components/icons/SettingsIcon';
 import ExchangeIcon from '@/components/icons/ExchangeIcon';
 
-const SideBar = () => {
+const SideBar = ({ open, setOpen }) => {
 
     const pathname = usePathname()
-
-    const [open, setOpen] = useState(false)
 
     const links = [
         { href: '/dashboard', icon: <DashboardIcon color='#FFF' />, text: 'Dashboard' },
@@ -36,7 +34,14 @@ const SideBar = () => {
     return (
         <>
 
-            <aside className={`sidebar fixed inset-y-0 left-0 flex-wrap items-center justify-between scrollbar-none overflow-x-hidden block p-0  pb-10 transition-all duration-200 -translate-x-full bg-[#202046] rounded-r-2xl border-0 z-10 ${open && 'translate-x-0'} max-w-64 xl:translate-x-0 w-[270px]`}>
+            {open && (
+                <div
+                    className="fixed inset-0 bg-black bg-opacity-50 block lg:hidden z-20"
+                    onClick={() => setOpen(false)}
+                />
+            )}
+
+            <aside className={`sidebar fixed inset-y-0 left-0 flex-wrap items-center justify-between scrollbar-none overflow-x-hidden block p-0  pb-10 transition-all duration-200 -translate-x-full bg-[#202046] rounded-r-2xl border-0 z-10 ${open && 'translate-x-0'} max-w-64 xl:translate-x-0 w-[270px] z-50`}>
 
                 <div className="sticky top-0 bg-[#202046] w-full z-50 pb-4">
                     <div className="xl:hidden">
