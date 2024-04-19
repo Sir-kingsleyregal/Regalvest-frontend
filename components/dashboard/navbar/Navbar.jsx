@@ -9,6 +9,7 @@ const NavBar = ({ open, setOpen }) => {
 
     const pathname = usePathname()
     const trimmedPathname = pathname.substring(1);
+    const pageName = trimmedPathname.startsWith('dashboard/') ? trimmedPathname.substring(10) : trimmedPathname;
 
         return (
             <header className="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full bg-[#FAFAFB] border-b  text-sm py-3 ">
@@ -17,7 +18,7 @@ const NavBar = ({ open, setOpen }) => {
                     <div className="w-full flex items-center ml-auto justify-between sm:gap-x-3 sm:order-3">
 
                         <div className="mr-5 md:mr-8">
-                            <span className="flex-none text-xs sm:text-sm md:text-base font-bold text-black capitalize"> {trimmedPathname}
+                            <span className="flex-none text-xs sm:text-sm md:text-base font-bold text-black capitalize"> {pageName}
                             </span>
                         </div>
 
