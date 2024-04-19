@@ -41,7 +41,7 @@ const NavBar = () => {
                         <input type="search" className="py-2 px-4 pl-11 block w-80 bg-white rounded-xl text-xs border-gray-200" placeholder="Type to search" />
                     </div>
 
-                    <div className="flex flex-row items-center justify-end gap-x-4 -mr-[18px]">
+                    <div className="flex flex-row items-center justify-end gap-x-4 md:-mr-[18px]">
 
                         <LanguageDropdown />
 

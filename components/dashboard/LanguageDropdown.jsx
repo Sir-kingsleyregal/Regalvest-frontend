@@ -42,14 +42,15 @@ const LanguageDropdown = () => {
             
             <div
                 onClick={toggleDropdown}
-                className="flex cursor-pointer justify-center items-center font-medium text-slate-600 hover:text-slate-500 text-xs gap-x-3"
+                className="flex cursor-pointer justify-center items-center font-medium text-slate-600 hover:text-slate-500 text-xs gap-x-1.5 sm:gap-x-3"
             >
                 <img
                     src={selectedCountry.image}
-                    className="w-6 h-6 rounded-full object-fill"
+                    className="sm:w-6 sm:h-6 w-5 h-5 rounded-full object-fill"
                     alt="country"
                 />
-                <span>{selectedCountry.name}</span>
+                <span className='hidden sm:block'>{selectedCountry.name}</span>
+                <span className='block sm:hidden'>{selectedCountry.short_name}</span>
                 {isDropdownOpen ? (
                     <ChevronUpIcon className="h-4 w-4 text-black" />
                 ) : (

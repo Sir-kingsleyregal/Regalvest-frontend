@@ -39,11 +39,13 @@ const ProfileDropdown = () => {
                     <p className='pb-0 font-medium text-xs 2xl:text-sm tracking-tight capitalize'> John Doe </p>
                 </div>
 
-                {open ? (
-                    <ChevronUpIcon className="h-4 w-4 text-black" />
-                ) : (
-                    <ChevronDownIcon className="h-4 w-4 text-black" />
-                )}
+                <div className="hidden sm:block">
+                    {open ? (
+                        <ChevronUpIcon className="h-4 w-4 text-black" />
+                    ) : (
+                        <ChevronDownIcon className="h-4 w-4 text-black" />
+                    )}
+                </div>
 
             </div>
 
