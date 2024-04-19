@@ -88,7 +88,7 @@ const page = () => {
                                     <OtpInput
                                         value={otp}
                                         onChange={setOtp}
-                                        inputType="number"
+                                        inputType="tel"
                                         numInputs={6}
                                         inputStyle={{ width: '50px' }}
                                         containerStyle="flex items-center gap-x-1 sm:gap-x-3 m-auto justify-center"
