@@ -1,0 +1,16 @@
+import React from 'react'
+import Link from 'next/link';
+
+const page = () => {
+  return (
+    <>
+    
+    
+    <div>Dashboard Page</div>
+    <Link href='/auth/signin'>Logout</Link>
+
+    </>
+  )
+}
+
+export default page

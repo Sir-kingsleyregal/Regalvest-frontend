@@ -1,7 +1,6 @@
-import { Inter } from "next/font/google";
-import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
+import '/styles/globals.css'
+import '/styles/style.css'
+import { Toaster } from 'react-hot-toast'
 
 export const metadata = {
   title: "Create Next App",
@@ -10,8 +9,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className='light'>
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/favicon.ico" sizes="any" />
+      </head>
+      <body className={`debug-screens custom-scrollbar `} >
+          {children}
+          <Toaster
+            position="top-center"
+            reverseOrder={false}
+          />
+      </body>
     </html>
   );
 }

@@ -7,12 +7,29 @@ module.exports = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      transitionProperty: {
+        'max-height': 'max-height',
       },
+      colors: {
+        "blue": "#8C48EC",
+        "purple": "#05CD99",
+        "danger": "#EE5D50",
+        "dark": "#1E2B3B",
+        "orange": "#F55425",
+        "secondary": "#A3AED0",
+        "success": "#42BD53"
+      },
+      fontSize: {
+        xs: '13px',
+      },
+      // fontFamily: {
+      //   lora: ['Lora'],
+      // },
     },
   },
-  plugins: [],
+  plugins: [
+    require('tailwindcss-debug-screens'),
+    require('@tailwindcss/forms'),
+    require('tailwind-scrollbar'),
+  ],
 };
