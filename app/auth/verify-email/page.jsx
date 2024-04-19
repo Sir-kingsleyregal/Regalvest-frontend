@@ -89,8 +89,8 @@ const page = () => {
                                         value={otp}
                                         onChange={setOtp}
                                         numInputs={6}
-                                        inputStyle={{ width: '55px' }}
-                                        containerStyle="flex items-center gap-x-3 m-auto justify-center"
+                                        inputStyle={{ width: '50px' }}
+                                        containerStyle="flex items-center gap-x-1 sm:gap-x-3 m-auto justify-center"
                                         renderInput={(props) => <input {...props} className="form-control text-lg font-semibold text-dark bg-[#F1F6FB]" />}
                                     />
 
