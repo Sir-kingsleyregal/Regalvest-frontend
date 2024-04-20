@@ -1,3 +1,4 @@
+import ArrowIcon from '@/components/icons/ArrowIcon'
 import React from 'react'
 
 const Overview = () => {
@@ -11,7 +12,7 @@ const Overview = () => {
 
             </div>
 
-            <div className="pt-5 px-5 text-xs">
+            <div className="pt-8 pb-4 px-5 text-xs">
 
                 <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
 
@@ -19,7 +20,10 @@ const Overview = () => {
 
                         <p className=" text-sm uppercase tracking-tight">Total Savings</p>
 
-                        <h2 className='text-xl sm:text-3xl font-semibold pb-1.5 sm:pb-3 euclid'>₦2,768 .99</h2>
+                        <div className="flex items-center gap-x-0.5">
+                            <ArrowIcon color='#47D16C' />
+                            <h2 className='text-xl sm:text-3xl font-semibold pb-1 euclid'>₦2,768 .99</h2>
+                        </div>
 
                         <img src="/images/dashboard/overview_asset.png" className='absolute right-0 bottom-0' alt="" />
 
@@ -29,7 +33,10 @@ const Overview = () => {
 
                         <p className=" text-sm uppercase tracking-tight">Total Savings</p>
 
-                        <h2 className='text-xl sm:text-3xl font-semibold pb-1.5 sm:pb-3 euclid'>₦00.0</h2>
+                        <div className="flex items-center gap-x-0.5">
+                            <ArrowIcon color='#47D16C' />
+                            <h2 className='text-xl sm:text-3xl font-semibold pb-1 euclid'>₦00.0</h2>
+                        </div>
 
                         <img src="/images/dashboard/overview_asset.png" className='absolute right-0 bottom-0' alt="" />
 
