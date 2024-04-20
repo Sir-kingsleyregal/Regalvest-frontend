@@ -3,11 +3,11 @@ import Image from 'next/image'
 
 const CompleteAccount = () => {
     return (
-        <div className="relative flex items-center justify-between w-full rounded-lg bg-clip-border bg-[#2093F0] px-5 md:py-5 py-10">
+        <div className="relative flex items-center justify-between w-full rounded-lg bg-clip-border bg-[#2093F0] px-5 md:py-5 sm:py-10 py-5">
 
             <div className="w-1/2 space-y-2">
 
-                <p className="md:text-xl text-2xl leading-7 sm:leading-6 tracking-tight text-white font-medium">Complete Account Setup</p>
+                <p className="text-xl leading-7 sm:leading-6 tracking-tight text-white font-medium">Complete Account Setup</p>
 
                 <button className="btn bg-white text-[#2093F0] py-1 font-medium text-xs">Finish</button>
 
