@@ -11,7 +11,7 @@ const PortfolioPerformance = () => {
     return (
         <div className="relative w-full flex flex-col min-w-0 break-words bg-white p-5 shadow-soft-xl rounded-lg bg-clip-border">
 
-            <div className="flex items-center justify-between mb-10">
+            <div className="flex items-center gap-y-3 flex-wrap justify-between mb-10">
 
                 <p className="text-base text-black font-medium">Portfolio Performance</p>
 
