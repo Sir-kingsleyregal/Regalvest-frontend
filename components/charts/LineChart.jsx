@@ -5,13 +5,13 @@ const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 const LineChart = (props) => {
 
-  const { series, options } = props;
+  const { series, options, height } = props;
 
   return (
     <Chart
       options={options}
       type="line"
-      height="100%"
+      height={height}
       series={series}
     />
   );
