@@ -7,7 +7,7 @@ const NewsCard = ({ news }) => {
     return (
         <div className="border rounded-lg p-3">
 
-            <div className="bg-cover bg-center h-32 rounded-xl flex items-center justify-center"
+            <div className="bg-cover bg-center h-36 rounded-xl flex items-center justify-center"
                 style={{ backgroundImage: `url(${image})` }}>
 
                 <div class="bg-white/50 shadow cursor-pointer p-2.5 rounded-full border-2 border-white backdrop-filter backdrop-blur-md">
