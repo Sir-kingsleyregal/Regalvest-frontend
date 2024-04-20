@@ -3,7 +3,7 @@ import '/styles/style.css'
 import { Toaster } from 'react-hot-toast'
 
 export const metadata = {
-  title: "Regal vest",
+  title: "Regal Vest",
   description: "Crypto currency investment platform",
 };
 
