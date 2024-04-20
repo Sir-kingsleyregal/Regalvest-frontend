@@ -9,7 +9,7 @@ const CompleteAccount = () => {
 
                 <p className="text-xl leading-7 sm:leading-6 tracking-tight text-white font-medium">Complete Account Setup</p>
 
-                <button className="btn bg-white text-[#2093F0] py-1 font-medium text-[12px]">Finish</button>
+                <button className="btn bg-white text-[#2093F0] py-0.5 px-4 font-medium text-[11px]">Finish</button>
 
             </div>
 
