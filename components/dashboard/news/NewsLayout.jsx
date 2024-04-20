@@ -1,4 +1,5 @@
 import React from 'react'
+import NewsCard from './NewsCard'
 
 const NewsLayout = () => {
     return (
@@ -10,7 +11,15 @@ const NewsLayout = () => {
 
             </div>
 
-            <div className="pt-8 pb-4 px-5"></div>
+            <div className="pt-8 pb-4 px-5">
+
+                <div className="grid grid-cols-4">
+
+                    <NewsCard />
+
+                </div>
+
+            </div>
 
         </div>
     )

@@ -6,7 +6,7 @@ const EssentialCard = ({ img, title, desc, bg }) => {
     return (
         <div className={`flex items-center border gap-x-3 p-4 2xl:p-8 rounded-lg tracking-tighter ${bg}`}>
 
-                <Image src={img} height={81} width={80} className='object-cover w-24' />
+                <Image src={img} height={81} width={80} className='object-cover w-16 sm:w-24' />
 
             <div className='flex-1'>
                 <h2 className='text-base 2xl:text-lg font-semibold text-black mb-1.5'>{title}</h2>

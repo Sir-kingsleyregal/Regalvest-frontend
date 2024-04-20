@@ -12,7 +12,7 @@ const Spend = () => {
 
             <Link className='text-xs font-bold underline-offset-1 underline text-black' href='#'>Get it now</Link>
 
-            <Image src='/images/dashboard/essentials/spend.png' height={125} width={235} className=' object-cover absolute bottom-0 right-0 w-52'/>
+            <Image src='/images/dashboard/essentials/spend.png' height={125} width={235} className=' object-cover absolute bottom-0 right-0 w-40 sm:w-52'/>
 
         </div>
     )

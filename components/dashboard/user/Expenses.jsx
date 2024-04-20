@@ -38,9 +38,9 @@ const Expenses = () => {
                     <div key={index} className="flex items-center whitespace-nowrap justify-between">
                         <div className="flex items-center gap-x-1.5">
                             <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                            <p className="text-sm tracking-tight text-black font-medium">{item.name}</p>
+                            <p className="text-xs sm:text-sm tracking-tight text-black font-medium">{item.name}</p>
                         </div>
-                        <h2 className="text-black text-base euclid font-semibold">{item.percentage}</h2>
+                        <h2 className="text-black text-sm sm:text-base euclid font-semibold">{item.percentage}</h2>
                     </div>
                 ))}
             </div>
