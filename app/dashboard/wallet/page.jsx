@@ -9,7 +9,7 @@ export default function page() {
 
       <div className="mt-5">
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
 
           <div className="space-y-1.5 sm:space-y-3 relative flex flex-col w-full p-5 bg-primary text-white rounded-lg bg-clip-border">
 
