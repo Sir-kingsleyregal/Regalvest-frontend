@@ -13,7 +13,7 @@ const NewsLayout = () => {
 
             <div className="pt-8 pb-4 px-5">
 
-                <div className="grid grid-cols-4">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
 
                     <NewsCard />
 
