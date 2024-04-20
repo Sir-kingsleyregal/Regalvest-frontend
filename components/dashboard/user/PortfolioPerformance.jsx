@@ -27,7 +27,7 @@ const PortfolioPerformance = () => {
                 <AreaChart
                     options={lineChartOptionsTotalSpent}
                     series={lineChartDataTotalSpent}
-                    height={225}
+                    height={190}
                 />
             </div>
 
