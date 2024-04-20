@@ -17,7 +17,7 @@ const NewsLayout = () => {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
 
                     {news.map((news) => (
-                        <NewsCard news={news} />
+                        <NewsCard news={news} key={news.title} />
                     ))}
 
                 </div>

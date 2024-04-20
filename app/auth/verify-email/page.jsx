@@ -75,10 +75,10 @@ const page = () => {
 
                                     <p className='py-4 font-bold text-lg '>Email verfication</p>
 
-                                    <p className="text-dark/80 text-xs sm:text-sm mb-3 tracking-tight"> We sent a reset passsword link to your email address <span className="font-medium text-blue">{email}</span> </p>
+                                    <p className="text-dark/80 text-xs sm:text-sm mb-3 tracking-tight"> We sent a reset passsword link to your email address <span className="font-medium text-primary">{email}</span> </p>
 
                                     {/* EXPIRES TIMER */}
-                                    <p className="text-dark/80 text-xs sm:text-sm mb-5 tracking-tight"> Expires in 5 minutes: <span className="font-semibold text-blue"> {formattedTime} </span> </p>
+                                    <p className="text-dark/80 text-xs sm:text-sm mb-5 tracking-tight"> Expires in 5 minutes: <span className="font-semibold text-primary"> {formattedTime} </span> </p>
 
                                 </div>
 
@@ -97,7 +97,7 @@ const page = () => {
 
                                     <ButtonOne
                                         type="submit"
-                                        color="btn-primary"
+                                        color="btn-success"
                                         className="mt-8"
                                         onClick={handleSubmit}
                                         disabled={!isOtpValid || loading}
@@ -109,7 +109,7 @@ const page = () => {
                                 </div>
 
                                 <Link className='text-xs pt-3 text-center text-dark' href="#">Didn’t receive the OTP code ? Please check your spam folder or
-                                    try to resend the OTP code. <span onClick={handleResend} className='text-blue font-bold'> Resend code</span> </Link>
+                                    try to resend the OTP code. <span onClick={handleResend} className='text-primary font-bold'> Resend code</span> </Link>
 
                             </div>
 
@@ -136,7 +136,7 @@ const page = () => {
                         closeDialog();
                     }}
                         type="submit"
-                        color="btn-primary"
+                        color="btn-success"
                     >
                         Proceed
                     </ButtonOne>

@@ -31,7 +31,7 @@ const ProfileDropdown = () => {
     return (
         <div ref={profileMenu} className="relative inline-flex">
 
-            <div onClick={toggleDropdown} className="flex items-center gap-x-2.5 border border-gray-300 shadow py-1.5 px-2 rounded-xl text-black cursor-pointer w-full">
+            <div onClick={toggleDropdown} className="flex items-center gap-x-1 bg-white border border-gray-300 py-1.5 px-2 rounded-xl text-black cursor-pointer w-full">
 
                 <img className="inline-block h-[1.5rem] w-[1.5rem] object-cover mb-0 pb-0 rounded-full" src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80' alt="Image Description" />
 
@@ -41,9 +41,9 @@ const ProfileDropdown = () => {
 
                 <div className="hidden sm:block">
                     {open ? (
-                        <ChevronUpIcon className="h-4 w-4 text-black" />
+                        <ChevronUpIcon className="h-3.5 w-3.5 text-black" />
                     ) : (
-                        <ChevronDownIcon className="h-4 w-4 text-black" />
+                        <ChevronDownIcon className="h-3.5 w-3.5 text-black" />
                     )}
                 </div>
 

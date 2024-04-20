@@ -84,7 +84,7 @@ const page = () => {
 
                                                 <ButtonOne
                                                     type="submit"
-                                                    color="btn-primary"
+                                                    color="btn-success"
                                                     className="mt-5"
                                                     loading={loading}
                                                 >
@@ -126,7 +126,7 @@ const page = () => {
                         closeDialog();
                     }}
                         type="submit"
-                        color="btn-primary"
+                        color="btn-success"
                     >
                         Proceed
                     </ButtonOne>

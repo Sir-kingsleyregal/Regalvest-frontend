@@ -26,7 +26,7 @@ body{
     }
 
     .form-control {
-        @apply py-2.5 px-4 focus:outline-none focus:ring-0 block outline-none border border-gray-300 w-full rounded-xl text-xs font-normal text-opacity-80 text-slate-900 focus:bg-white focus:shadow-md focus:border-blue focus:border-2 placeholder:text-xs placeholder:font-light
+        @apply py-2.5 px-4 focus:outline-none focus:ring-0 block outline-none border border-gray-300 w-full rounded-xl text-xs font-normal text-opacity-80 text-slate-900 focus:bg-white focus:shadow-md focus:border-primary focus:border-2 placeholder:text-xs placeholder:font-light
     }
 
     label {
@@ -42,6 +42,14 @@ body{
     }
 
     .btn-primary {
+        @apply bg-primary text-white hover:ring-offset-2 hover:ring-2
+    }
+
+    .btn-blue {
+        @apply bg-primary text-white hover:ring-offset-2 hover:ring-2
+    }
+
+    .btn-success {
         @apply bg-success text-white hover:ring-offset-2 hover:ring-2
     }
 

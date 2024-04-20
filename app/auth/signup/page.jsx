@@ -41,7 +41,7 @@ const SignUpPage = () => {
                             Join RegalVest Today
                         </h2>
 
-                        <Link className='text-xs pt-4' href="signin">Already have an account? <span className='text-blue font-bold'>Sign in</span> </Link> <br /> <br />
+                        <Link className='text-xs pt-4' href="signin">Already have an account? <span className='text-primary font-bold'>Sign in</span> </Link> <br /> <br />
 
                         <div className="main w-full mt-5">
 
@@ -78,7 +78,7 @@ const SignUpPage = () => {
 
                                         <ButtonOne
                                             type="submit"
-                                            color="btn-primary"
+                                            color="btn-success"
                                             className="mt-8"
                                             loading={loading}
                                         >
@@ -124,7 +124,7 @@ const SignUpPage = () => {
                         </div>
 
                         <p className='text-xs text-dark pt-5 tracking-tight'>By signing up, I confirm that I am at least 18 years old, and I agree
-                            to the <Link href="#" className="font-medium text-blue underline">Terms of Use</Link> and <Link href="#" className="font-medium text-blue underline">Privacy Policy</Link>
+                            to the <Link href="#" className="font-medium text-primary underline">Terms of Use</Link> and <Link href="#" className="font-medium text-primary underline">Privacy Policy</Link>
                         </p>
 
                     </div>

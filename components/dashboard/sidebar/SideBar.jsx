@@ -3,7 +3,6 @@
 import { usePathname } from 'next/navigation'
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
 import SidebarLink from './SidebarLink';
 import DashboardIcon from '@/components/icons/DashboardIcon';
 import WalletIcon from '@/components/icons/WalletIcon';
@@ -48,9 +47,9 @@ const SideBar = ({ open, setOpen }) => {
                 />
             )}
 
-            <aside className={`sidebar fixed inset-y-0 left-0 flex-wrap items-center justify-between scrollbar-none overflow-x-hidden block p-0  pb-10 transition-all duration-200 -translate-x-full bg-[#202046] rounded-r-2xl border-0 z-10 ${open && 'translate-x-0'} max-w-64 xl:translate-x-0 w-[270px] z-50`}>
+            <aside className={`sidebar fixed inset-y-0 left-0 flex-wrap items-center justify-between scrollbar-none overflow-x-hidden block p-0  pb-10 transition-all duration-200 -translate-x-full bg-blue rounded-r-2xl border-0 z-10 ${open && 'translate-x-0'} max-w-64 xl:translate-x-0 w-[270px] z-50`}>
 
-                <div className="sticky top-0 bg-[#202046] w-full z-50 pb-4">
+                <div className="sticky top-0 bg-blue w-full z-50 pb-4">
 
                     <div className="xl:hidden" onClick={() => setOpen(false)}>
                         <i className="absolute top-3 right-0 p-4 opacity-50 cursor-pointer text-white"> <XMarkIcon className='h-6 w-6 ' /> </i>

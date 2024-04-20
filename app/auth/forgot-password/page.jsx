@@ -89,7 +89,7 @@ const page = () => {
 
                                                 <ButtonOne
                                                     type="submit"
-                                                    color="btn-primary"
+                                                    color="btn-success"
                                                     className="mt-5"
                                                     loading={loading}
                                                 >
@@ -106,15 +106,15 @@ const page = () => {
 
                                     <div className="m-auto text-center">
 
-                                        <p className="text-dark/80 text-xs sm:text-sm mb-3 tracking-tight"> We sent a reset passsword link to your email address <span className="font-medium text-blue">{email}</span> </p>
+                                        <p className="text-dark/80 text-xs sm:text-sm mb-3 tracking-tight"> We sent a reset passsword link to your email address <span className="font-medium text-primary">{email}</span> </p>
 
                                         {/* EXPIRES TIMER */}
-                                        <p className="text-dark/80 text-xs sm:text-sm mb-5 tracking-tight"> Expires in 5 minutes: <span className="font-semibold text-blue"> {formattedTime} </span> </p>
+                                        <p className="text-dark/80 text-xs sm:text-sm mb-5 tracking-tight"> Expires in 5 minutes: <span className="font-semibold text-primary"> {formattedTime} </span> </p>
 
                                         {/* <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">
                                             <ButtonOne
                                                 type="submit"
-                                                color="btn-primary"
+                                                color="btn-success"
                                                 className="my-7"
                                                 loading={false}
                                             >
@@ -124,14 +124,14 @@ const page = () => {
 
                                         <ButtonOne onClick={() => router.push('reset')}
                                             type="submit"
-                                            color="btn-primary"
+                                            color="btn-success"
                                             className="my-7"
                                             loading={false}
                                         >
                                             Check your email
                                         </ButtonOne>
 
-                                        <Link className='text-sm pt-3 text-center text-dark justify-center items-center m-auto' href="#">Didn’t receive OTP? <span onClick={handleResend} className='text-blue font-bold'> Resend code</span> </Link>
+                                        <Link className='text-sm pt-3 text-center text-dark justify-center items-center m-auto' href="#">Didn’t receive OTP? <span onClick={handleResend} className='text-primary font-bold'> Resend code</span> </Link>
 
                                     </div>
 

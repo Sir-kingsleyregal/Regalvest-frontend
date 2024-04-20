@@ -40,7 +40,7 @@ const SignInPage = () => {
                             Welcome back
                         </h2>
 
-                        <Link className='text-xs pt-4' href="signup">Not registered yet? <span className='text-blue font-bold'>Create an account</span> </Link> <br /> <br />
+                        <Link className='text-xs pt-4' href="signup">Not registered yet? <span className='text-primary font-bold'>Create an account</span> </Link> <br /> <br />
 
                         <div className="main w-full mt-5">
 
@@ -72,18 +72,18 @@ const SignInPage = () => {
                                         <div className="flex items-center justify-between my-5">
 
                                             <div className="flex items-center">
-                                                <input type="checkbox" className="shrink-0 border-gray-200 rounded text-blue cursor-pointer w-4 h-4" id="remember" />
+                                                <input type="checkbox" className="shrink-0 border-gray-200 rounded text-primary cursor-pointer w-4 h-4" id="remember" />
                                                 <label htmlFor="remember" className="text-xs text-dark/80 ml-2 font-medium tracking-tight">Keep me logged In</label>
                                             </div>
 
 
-                                            <Link href='forgot-password' className='text-blue text-xs'>Forget password?</Link>
+                                            <Link href='forgot-password' className='text-primary text-xs'>Forget password?</Link>
 
                                         </div>
 
                                         <ButtonOne
                                             type="submit"
-                                            color="btn-primary"
+                                            color="btn-success"
                                             className="mt-8"
                                             loading={loading}
                                         >
@@ -129,7 +129,7 @@ const SignInPage = () => {
                         </div>
 
                         <p className='text-xs text-dark pt-5 tracking-tight'>By signing in, I confirm that I am at least 18 years old, and I agree
-                            to the <Link href="#" className="font-medium text-blue underline">Terms of Use</Link> and <Link href="#" className="font-medium text-blue underline">Privacy Policy</Link>
+                            to the <Link href="#" className="font-medium text-primary underline">Terms of Use</Link> and <Link href="#" className="font-medium text-primary underline">Privacy Policy</Link>
                         </p>
 
                     </div>

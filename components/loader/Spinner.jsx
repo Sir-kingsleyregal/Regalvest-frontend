@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Spinner = ({ size, color, dark, className, ...rest }) => {
-    const spinnerClasses = `animate-spin inline-block border-[3px] border-current border-t-transparent rounded-full ${color} ${dark ? 'dark:' : ''}text-blue-600 dark:text-blue-500 ${className}`;
+    const spinnerClasses = `animate-spin inline-block border-[3px] border-current border-t-transparent rounded-full ${color} ${dark ? 'dark:' : ''} ${className}`;
 
     return (
         <div
