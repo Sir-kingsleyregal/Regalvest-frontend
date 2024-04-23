@@ -24,3 +24,25 @@ export const ResetPasswordSchema = Yup.object({
     .required('Confirm password is required')
     .oneOf([Yup.ref('password'), null], 'Passwords must match'),
 });
+
+export const DebitCardSchema = Yup.object().shape({
+  name: Yup.string()
+    .required('Cardholder name is required'), // Validate cardholder name as a string and require it
+
+  number: Yup.string()
+    .matches(/^\d{16}$/, 'Card number must be 16 digits') // Validate card number as a 16-digit string
+    .required('Card number is required'),
+
+  year: Yup.number()
+    .min(new Date().getFullYear(), 'Card expiration year must be current year or later') // Validate expiration year as a number, ensuring it's the current year or later
+    .required('Card expiration year is required'),
+
+  month: Yup.number()
+    .min(1, 'Card expiration month must be between 1 and 12')
+    .max(12, 'Card expiration month must be between 1 and 12') // Validate expiration month as a number between 1 and 12
+    .required('Card expiration month is required'),
+
+  cvc: Yup.string()
+    .matches(/^\d{3,4}$/, 'Card CVC must be 3 or 4 digits') // Validate CVC as a 3 or 4-digit string
+    .required('Card CVC is required'),
+});

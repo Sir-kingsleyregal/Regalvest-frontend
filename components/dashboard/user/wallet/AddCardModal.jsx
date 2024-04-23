@@ -1,7 +1,9 @@
 import CustomInput from '@/components/FormElements/CustomInput';
 import CardIcon from '@/components/icons/CardIcon';
+import Button from '@/components/ui/buttons/Button';
 import ButtonOne from '@/components/ui/buttons/ButtonOne';
 import Dialog from '@/components/ui/modals/Dialog';
+import { DebitCardSchema } from '@/utils/schema';
 import { Form, Formik } from 'formik';
 import Image from 'next/image';
 import React from 'react'
@@ -32,12 +34,11 @@ const AddCardModal = ({ open, setOpen }) => {
                     initialValues={{
                         name: '',
                         number: '',
-                        phone: '',
                         year: '',
                         month: '',
                         cvc: '',
                     }}
-                    // validationSchema={DebitCardSchema}
+                    validationSchema={DebitCardSchema}
                     onSubmit={(values, actions) => {
 
                     }}
@@ -46,31 +47,30 @@ const AddCardModal = ({ open, setOpen }) => {
 
                         <Form autoComplete='off'>
 
-                            <div className="flex items-center gap-5">
+                            <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' label="Name on Card" name="name" type="text" />
 
-                                <div className="flex-1 w-[65%]">
-                                    <CustomInput className='py-2 rounded-[8px] text-blue font-medium' label="Name on Card" name="name" type="text" />
-                                </div>
-
-                                <div className="w-[35%]">
-                                    <CustomInput className='py-2 rounded-[8px] text-blue font-medium' label="Name on Card" name="name" type="text" />
-                                </div>
-
-                            </div>
+                            <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' label="Card Number" name="number" type="text" />
 
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-                                <CustomInput className='py-2 rounded-[8px] text-blue font-medium' name="year" label="Expiration Year" placeholder="YYYY" />
+                                <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' name="year" label="Expiration Year" placeholder="YYYY" />
 
-                                <CustomInput className='py-2 rounded-[8px] text-blue font-medium' name="month" label="Expiration Month" placeholder="MM" />
+                                <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' name="month" label="Expiration Month" placeholder="MM" />
 
-                                <CustomInput className='py-2 rounded-[8px] text-blue font-medium' name="cvc" label="CVC" placeholder="455" />
+                                <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' name="cvc" label="CVC" placeholder="455" />
 
                             </div>
 
 
-                            <div className="flex items-center gap-x-3 justify-end">
+                            <div className="flex items-center gap-x-5 justify-end mt-4">
 
+                                <Button onClick={closeDialog} type="button" className="btn-outline w-full">
+                                    Cancel
+                                </Button>
+
+                                <Button type="submit" className="btn-primary w-full">
+                                    Save
+                                </Button>
 
                             </div>
 

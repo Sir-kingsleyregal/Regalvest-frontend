@@ -15,7 +15,7 @@ module.exports = {
         "success": "#42BD53",
         "blue": "#202046",
         "danger": "#EE5D50",
-        "dark": "#1E2B3B",
+        "dark": "#344054",
         "orange": "#F55425",
         "secondary": "#A3AED0",
       },
