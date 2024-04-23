@@ -35,7 +35,9 @@ const RecentTransactions = () => {
                     <DashboardFilter active={active} statuses={statuses} onFilterChange={handleFilterChange} />
                 </div>
 
-                <RecentTransactionTable selectedStatus={activeTab} />
+                <div className="px-1">
+                    <RecentTransactionTable selectedStatus={activeTab} />
+                </div>
 
                 <Pagination />
 
