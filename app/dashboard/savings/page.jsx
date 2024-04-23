@@ -11,11 +11,6 @@ export default function page() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
 
-          <FlatWallet />
-
-          <CrytoWallet />
-
-          <CompleteAccount />
 
         </div>
 
