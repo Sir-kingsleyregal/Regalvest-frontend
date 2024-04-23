@@ -1,3 +1,4 @@
+import BreadChrumb from "@/components/dashboard/BreadChrumb";
 import ContainerCard from "@/components/ui/cards/ContainerCard";
 import TradeCard from "@/components/ui/cards/TradeCard";
 import trades from '@/jsons/trade'
@@ -7,10 +8,12 @@ export default function page() {
   return (
     <>
 
-      <ContainerCard title="Trade" desc="Lorem ipsum dolor sit amet consectetur. Adipiscing tellus est eros justo ultrices. Amet dictum turpis ut metus. Ut orci senectus eu a massa arcu non in lorem.">
+      <BreadChrumb title='Trade' desc='Designed to help you own your future' />
+
+      <ContainerCard title="Trade" desc="We help you invest and manage your money into a portfolio of expertly selected US stocks based on their long-term growth opportunities and quality earnings">
 
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
 
           <EachElement of={trades} render={(item, index) => (
             <TradeCard bg='#F4F6F6' title={item.title} desc={item.desc} comingsoon={item.comingsoon} />

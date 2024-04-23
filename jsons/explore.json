@@ -1,0 +1,27 @@
+[
+    { 
+        "title": "Academy",
+        "desc": "Lorem ipsum dolor sit amet.",
+        "comingsoon": true
+    },
+    { 
+        "title": "Podcasts",
+        "desc": "Lorem ipsum dolor sit amet.",
+        "comingsoon": true
+    },
+    { 
+        "title": "Learn",
+        "desc": "Lorem ipsum dolor sit amet.",
+        "comingsoon": true
+    },
+    { 
+        "title": "News and Markets",
+        "desc": "Lorem ipsum dolor sit amet.",
+        "comingsoon": true
+    },
+    { 
+        "title": "Earn",
+        "desc": "Lorem ipsum dolor sit amet.",
+        "comingsoon": true
+    }
+]

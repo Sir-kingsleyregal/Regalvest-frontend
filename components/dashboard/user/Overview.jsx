@@ -22,7 +22,7 @@ const Overview = () => {
 
                         <div className="flex items-center gap-x-0.5">
                             <ArrowIcon color='#47D16C' />
-                            <h2 className='text-xl sm:text-3xl font-semibold pb-1 euclid'>₦2,768 .99</h2>
+                            <h2 className='text-2xl sm:text-3xl font-semibold euclid'>₦2,768 .99</h2>
                         </div>
 
                         <img src="/images/dashboard/overview_asset.png" className='absolute right-0 bottom-0' alt="" />
@@ -35,7 +35,7 @@ const Overview = () => {
 
                         <div className="flex items-center gap-x-0.5">
                             <ArrowIcon color='#47D16C' />
-                            <h2 className='text-xl sm:text-3xl font-semibold pb-1 euclid'>₦00.0</h2>
+                            <h2 className='text-2xl sm:text-3xl font-semibold euclid'>₦00.0</h2>
                         </div>
 
                         <img src="/images/dashboard/overview_asset.png" className='absolute right-0 bottom-0' alt="" />

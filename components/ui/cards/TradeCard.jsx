@@ -17,18 +17,16 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
         color = '#42BD53'
     } else if (bg === '#F9FEED') {
         color = '#8BBE1B'
-    } else if (bg === '#EFF5F5') {
-        color = '#42BD53'
     }
 
     return (
-        <div className='relative p-5 2xl:p-6 rounded-lg tracking-tighter flex flex-col justify-center' style={{ backgroundColor: bg }}>
+        <div className='flex-1 h-full relative p-5 2xl:p-6 rounded-lg tracking-tighter flex flex-col justify-center' style={{ backgroundColor: bg }}>
 
             <div className="w-[80%]">
 
                 <h2 className='text-lg 2xl:text-xl font-semibold text-[#71717A] pb-1' style={{ color: color }}> {title} </h2>
 
-                <p className={`text-xs 2xl:text-sm leading-4 ${comingsoon && 'mb-2'} `}> {desc} </p>
+                <p className={`text-[12px] 2xl:text-xs leading-[17.5px] ${comingsoon && 'mb-2'} `}> {desc} </p>
 
             </div>
 

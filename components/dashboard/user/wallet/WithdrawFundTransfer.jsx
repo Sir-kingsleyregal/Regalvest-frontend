@@ -10,7 +10,7 @@ const WithdrawFundTransfer = () => {
             {/* WITHDRAW */}
             <div className="flex items-center flex-col space-y-2 cursor-pointer">
 
-                <div className="bg-[#F1F3F5] p-2 sm:p-3.5 rounded-full flex items-center justify-center">
+                <div className="bg-[#F1F3F5] p-2 md:p-3.5 rounded-full flex items-center justify-center">
                     <BankIcon color='#28303F' width={18} height={18} />
                 </div>
 
@@ -21,7 +21,7 @@ const WithdrawFundTransfer = () => {
             {/* FUND */}
             <div className="flex items-center flex-col space-y-2 cursor-pointer">
 
-                <div className="bg-success p-2 sm:p-3.5 rounded-full flex items-center justify-center">
+                <div className="bg-success p-2 md:p-3.5 rounded-full flex items-center justify-center">
                     <AddIcon color='#FFF' />
                 </div>
 
@@ -32,7 +32,7 @@ const WithdrawFundTransfer = () => {
             {/* TRANSER */}
             <div className="flex items-center flex-col space-y-2 cursor-pointer">
 
-                <div className="bg-[#F1F3F5] p-2 sm:p-3.5 rounded-full flex items-center justify-center">
+                <div className="bg-[#F1F3F5] p-2 md:p-3.5 rounded-full flex items-center justify-center">
                     <TransferIcon color='#28303F' width={18} height={18} />
                 </div>
 

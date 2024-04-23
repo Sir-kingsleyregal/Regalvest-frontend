@@ -1,0 +1,32 @@
+[
+    { 
+        "title": "Cards",
+        "desc": "You can spend both fiat and crypto using a virtual card or request for a Physical Card that works on all ATMs worldwide, powered by Visa and Mastercard.",
+        "link": ""
+    },
+    { 
+        "title": "Bills & Utilities",
+        "desc": "Lorem ipsum dolor sit amet consectetur. Tellus sodales orci malesuada eget. Et eu dignissim pulvinar amet nec. Cursus aliquet.",
+        "link": ""
+    },
+    { 
+        "title": "Remittance",
+        "desc": "Send money around the world FAST. Send funds globally. Make SEPA / ACH / SWIFT payments easily.",
+        "link": ""
+    },
+    { 
+        "title": "Merchant AP",
+        "desc": "With our MERCHANT API, businesses can accept crypto payments from customers by integrating our API into their websites",
+        "link": ""
+    },
+    { 
+        "title": "Loans",
+        "desc": "Borrow funds for your needs & pay later.We allow borrowers to use their crypto- currency holdings as collateral for the loan.",
+        "link": ""
+    },
+    { 
+        "title": "Betting",
+        "desc": "You can always stake your bets with crypto or fiat.",
+        "link": ""
+    }
+]

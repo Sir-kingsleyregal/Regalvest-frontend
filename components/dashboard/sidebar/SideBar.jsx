@@ -27,7 +27,7 @@ const SideBar = ({ open, setOpen }) => {
         { href: '/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
         { href: '/dashboard/invest', icon: <InvestIcon color='#FFF' />, text: 'Invest' },
         { href: '/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange  &  Rates' },
-        { href: '/dashboard/academy', icon: <AcademyIcon color='#FFF' />, text: 'Academy' },
+        { href: '/dashboard/explore', icon: <AcademyIcon color='#FFF' />, text: 'Explore' },
         { href: '/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
     ];
 
