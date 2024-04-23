@@ -1,0 +1,32 @@
+[
+    { 
+        "title": "Buy & Sell Assets",
+        "desc": "Buy & Sell crypto with your local currency.",
+        "comingsoon": true
+    },
+    { 
+        "title": "Swap Coins",
+        "desc": "Exchange crypto for one another",
+        "comingsoon": true
+    },
+    { 
+        "title": "Gift Cards",
+        "desc": "Sell Gift Cards.",
+        "comingsoon": true
+    },
+    { 
+        "title": "Staking",
+        "desc": "Lock assets to earn rewards or interest.",
+        "comingsoon": true
+    },
+    { 
+        "title": "P2P",
+        "desc": "Our peer-to-peer crypto trading platform allows you to safely trade with millions of users around the world.",
+        "comingsoon": false
+    },
+    { 
+        "title": "Convert",
+        "desc": "Convert money from one currency to another.",
+        "comingsoon": true
+    }
+]
