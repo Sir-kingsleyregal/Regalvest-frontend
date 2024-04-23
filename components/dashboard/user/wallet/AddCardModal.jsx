@@ -1,17 +1,15 @@
 import CustomInput from '@/components/FormElements/CustomInput';
 import CardIcon from '@/components/icons/CardIcon';
 import Button from '@/components/ui/buttons/Button';
-import ButtonOne from '@/components/ui/buttons/ButtonOne';
 import Dialog from '@/components/ui/modals/Dialog';
 import { DebitCardSchema } from '@/utils/schema';
 import { Form, Formik } from 'formik';
-import Image from 'next/image';
 import React from 'react'
 
 const AddCardModal = ({ open, setOpen }) => {
 
     const closeDialog = () => {
-        setOpen(False)
+        setOpen(false)
     }
 
     return (
