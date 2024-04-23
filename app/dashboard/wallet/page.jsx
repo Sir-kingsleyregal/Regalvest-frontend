@@ -6,6 +6,7 @@ import FlatWallet from '@/components/dashboard/user/wallet/FlatWallet';
 import LinkCard from '@/components/dashboard/user/wallet/LinkCard';
 import WhyRegalVideo from '@/components/dashboard/user/wallet/WhyRegalVideo';
 import WithdrawFundTransfer from '@/components/dashboard/user/wallet/WithdrawFundTransfer';
+import RecentTransactions from '@/components/dashboard/user/wallet/transactions/RecentTransactions';
 
 export default function page() {
   return (
@@ -45,6 +46,7 @@ export default function page() {
 
 
       {/* CARD DETAILS AND WHY REGAL */}
+
       <div className="flex flex-wrap mt-3 -mx-1.5">
 
         <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[65%] md:flex-none flex">
@@ -61,6 +63,8 @@ export default function page() {
 
       </div>
 
+      {/* TRANSCATIONS */}
+      <RecentTransactions />
 
     </>
   );
