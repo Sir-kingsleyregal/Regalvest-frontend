@@ -15,7 +15,7 @@ const AddCardModal = ({ open, setOpen }) => {
     return (
         <Dialog open={open} onClose={closeDialog} backdropClick={false} size="medium" >
 
-            <div className="flex flex-col justify-start">
+            <div className="flex flex-col justify-start py-3">
 
                 <div className="bg-[#f4edfc7c] p-2 h-16 w-16 rounded-full flex items-center justify-center mb-5">
                     <div className="bg-[#f2e8ff] p-1.5 h-12 w-12 rounded-full flex items-center justify-center">
@@ -49,7 +49,7 @@ const AddCardModal = ({ open, setOpen }) => {
 
                             <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' label="Card Number" name="number" type="text" />
 
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4">
 
                                 <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' name="year" label="Expiration Year" placeholder="YYYY" />
 
