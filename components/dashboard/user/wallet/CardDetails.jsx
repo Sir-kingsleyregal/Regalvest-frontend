@@ -19,7 +19,7 @@ const CardDetails = () => {
                             <Image src={MasterCard} height={19} width={30} className='object-cover w-9' />
                         </div>
 
-                        <div className="bg-[#F1F3F5] p-4 w-full rounded-lg flex items-center sm:justify-between tracking-tight flex-wrap gap-3">
+                        <div className="bg-[#F1F3F5] p-4 w-full rounded-lg flex items-center sm:justify-between tracking-tight flex-wrap gap-5">
 
                                 <div className="flex flex-col space-y-0.5 sm:space-y-3">
                                     <p className="text-[11px] lg:text-sm uppercase">NUMBER</p>
