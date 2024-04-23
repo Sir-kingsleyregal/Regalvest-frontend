@@ -19,26 +19,26 @@ const CardDetails = () => {
                             <Image src={MasterCard} height={19} width={30} className='object-cover w-9' />
                         </div>
 
-                        <div className="bg-[#F1F3F5] p-4 w-full rounded-lg flex items-center justify-between tracking-tight">
+                        <div className="bg-[#F1F3F5] p-4 w-full rounded-lg flex items-center justify-between tracking-tight flex-wrap gap-3">
 
-                                <div className="flex flex-col space-y-3">
-                                    <p className="text-xs lg:text-sm uppercase">NUMBER</p>
-                                    <h2 className='text-sm lg:text-base font-semibold'>*************1828</h2>
+                                <div className="flex flex-col space-y-0.5 sm:space-y-3">
+                                    <p className="text-[11px] lg:text-sm uppercase">NUMBER</p>
+                                    <h2 className='text-xs lg:text-base font-semibold'>*************1828</h2>
                                 </div>
 
-                                <div className="flex flex-col space-y-3">
-                                    <p className="text-xs lg:text-sm uppercase">EXPIRE DATE</p>
-                                    <h2 className='text-sm lg:text-base font-semibold'>08/27</h2>
+                                <div className="flex flex-col space-y-0.5 sm:space-y-3">
+                                    <p className="text-[11px] lg:text-sm uppercase">EXPIRE DATE</p>
+                                    <h2 className='text-xs lg:text-base font-semibold'>08/27</h2>
                                 </div>
 
-                                <div className="flex flex-col space-y-3">
-                                    <p className="text-xs lg:text-sm uppercase">CVC</p>
-                                    <h2 className='text-sm lg:text-base font-semibold'>***</h2>
+                                <div className="flex flex-col space-y-0.5 sm:space-y-3">
+                                    <p className="text-[11px] lg:text-sm uppercase">CVC</p>
+                                    <h2 className='text-xs lg:text-base font-semibold'>***</h2>
                                 </div>
 
-                                <div className="flex flex-col space-y-3">
-                                    <p className="text-xs lg:text-sm uppercase">STATUS</p>
-                                    <h2 className='text-sm lg:text-base font-semibold'>Active</h2>
+                                <div className="flex flex-col space-y-0.5 sm:space-y-3">
+                                    <p className="text-[11px] lg:text-sm uppercase">STATUS</p>
+                                    <h2 className='text-xs lg:text-base font-semibold'>Active</h2>
                                 </div>
 
                         </div>
