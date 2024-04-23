@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-function Dialog({ open, onClose, size, children, backdropClick = true, scroll = true }) {
+function Dialog({ open, onClose, size, children, backdropClick = true, scroll }) {
     
     useEffect(() => {
         if (scroll) {

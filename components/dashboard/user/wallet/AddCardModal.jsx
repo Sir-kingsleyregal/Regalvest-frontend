@@ -13,7 +13,7 @@ const AddCardModal = ({ open, setOpen }) => {
     }
 
     return (
-        <Dialog open={open} onClose={closeDialog} backdropClick={false} size="medium" >
+        <Dialog open={open} onClose={closeDialog} backdropClick={true} scroll={false} size="medium" >
 
             <div className="flex flex-col justify-start py-3">
 
