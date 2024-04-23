@@ -53,7 +53,7 @@ const DashboardFilter = ({ statuses, onFilterChange, active, setFilterOpen }) =>
                 </div>
             </div>
 
-            <div className="flex items-center flex-wrap gap-x-4">
+            <div className="flex items-center flex-wrap gap-x-4 gap-y-3">
 
                 <div className="relative">
                     <div className="absolute inset-y-0 left-0 flex items-center pointer-events-none z-20 pl-4">
@@ -63,7 +63,7 @@ const DashboardFilter = ({ statuses, onFilterChange, active, setFilterOpen }) =>
                         onChange={handleSearchChange} />
                 </div>
 
-                <button type='submit' className="border border-gray-200 px-4 py-2 rounded-lg flex items-center gap-x-1.5 shaodw-sm border-lg text-xs">
+                <button type='submit' className="border border-gray-200 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-lg flex items-center gap-x-1.5 shaodw-sm border-lg text-xs">
                     <FilterIcon height={17} width={17} color='#344054' />
                     Filters
                 </button>
