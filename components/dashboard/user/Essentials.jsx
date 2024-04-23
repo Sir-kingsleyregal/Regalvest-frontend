@@ -13,7 +13,7 @@ const Essentials = () => {
 
             </div>
 
-            <div className="pt-8 pb-4 px-5">
+            <div className="pt-5 pb-1 px-5">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
 

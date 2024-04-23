@@ -12,7 +12,7 @@ const Overview = () => {
 
             </div>
 
-            <div className="pt-8 pb-4 px-5 text-xs">
+            <div className="pt-5 pb-1 px-5 text-xs">
 
                 <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
 

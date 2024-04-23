@@ -1,0 +1,37 @@
+[
+    {
+        "id": "0",
+        "name": "Nigerian Naira - NGN",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    },
+    {
+        "id": "1",
+        "name": "United States Dollar - USD",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    },
+    {
+        "id": "2",
+        "name": "British Pound Sterling - GBP",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    },
+    {
+        "id": "3",
+        "name": "European Euro - EUR",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    },
+    {
+        "id": "4",
+        "name": "Japanese Yen - JPY",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    },
+    {
+        "id": "5",
+        "name": "South African Rand - ZAR",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    },
+    {
+        "id": "6",
+        "name": "Rwandan Franc - RWF",
+        "image": "https://s3-alpha-sig.figma.com/img/9778/6896/d4f88101b30e102ba4fab7a6e829b8c2?Expires=1714348800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=IrKA5ycXzRuyX8ZWwGSzCslSej4nzElC47xz27Ul3oCy8lJZXS49rVMn7FTnV-J9gCMw2VmOS~YlHyU-y~dqMJcLSv1vTTmQNAjgw0pwZXyXVZVU2KpN5TAVWgh6ZnTiL8p4tWXIEyDPEVfwEyk2TuNUUVVtaSDa6pXM0DaTPLOKytT-nnuYp2NL~iD5GrC7Oeu06TYgLqDjn6NorpRmT9TLZ6NIStzIl~fuXQLBRE2Q~yjSEhl~-D2CCtmbjJy3R96nybSjzts73zhyGQih7Pu9o-kus3R2afNyJWkmp3-5S1FAs8pd1eroRfL6lDhfzqU~DZicIYGb1uC4I6GnKw__"
+    }
+]

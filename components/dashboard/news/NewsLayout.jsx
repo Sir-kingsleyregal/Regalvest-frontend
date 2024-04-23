@@ -12,7 +12,7 @@ const NewsLayout = () => {
 
             </div>
 
-            <div className="pt-8 pb-4 px-5">
+            <div className="pt-5 pb-1 px-5">
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
 

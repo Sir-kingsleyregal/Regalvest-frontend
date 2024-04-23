@@ -15,7 +15,7 @@ const page = () => {
 
       {/* FIRST ROW */}
 
-      <div className="flex flex-wrap mt-5 -mx-1.5">
+      <div className="flex flex-wrap -mx-1.5">
 
         <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[60%] md:flex-none flex gap-y-4">
 
