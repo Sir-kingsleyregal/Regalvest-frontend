@@ -8,20 +8,20 @@
 
 html,
 body {
-    font-family: 'Lufga', sans-serif !important;                                              
+    font-family: 'Lufga', sans-serif !important;
 }
 
-body{
+body {
     overflow-x: hidden !important;
 }
 
-.euclid{
+.euclid {
     font-family: 'Euclid Circular A', sans-serif !important;
 }
 
 @layer base {
 
-    body{
+    body {
         @apply m-0 p-0 box-border overflow-x-hidden
     }
 
@@ -31,13 +31,13 @@ body{
 
     label {
         @apply inline-block
-      }
-  
-      .form-label {
-          @apply mb-[.5rem] text-xs font-medium text-[#1E2B3B]
-      }
+    }
 
-      .btn {
+    .form-label {
+        @apply mb-[.5rem] text-xs font-medium text-[#1E2B3B]
+    }
+
+    .btn {
         @apply disabled:opacity-75 disabled:pointer-events-auto inline-block py-3 px-6 bg-transparent cursor-pointer rounded transition ease-in-out text-sm hover:ring-0;
     }
 
@@ -46,7 +46,7 @@ body{
     }
 
     .btn-outline {
-        @apply border text-dark border-[#D0D5DD]  hover:ring-offset-2 hover:ring-2
+        @apply border text-dark border-[#D0D5DD] hover:ring-offset-2 hover:ring-2
     }
 
     .btn-blue {
@@ -63,11 +63,11 @@ body{
         border: none;
         outline: none;
         font-size: 13px !important;
-        background: none !important ;
+        background: none !important;
     }
 
-    .PhoneInput .PhoneInputCountrySelectArrow{
-        @apply mr-2 ml-3 
+    .PhoneInput .PhoneInputCountrySelectArrow {
+        @apply mr-2 ml-3
     }
 
     .PhoneInput .PhoneInputCountryIconImg {
@@ -80,11 +80,11 @@ body{
     }
 
     .PhoneInput input[type='tel']:focus {
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
     }
-    
+
 
     .PhoneInput .PhoneInputCountryIcon {
         background-color: transparent !important;
@@ -94,6 +94,12 @@ body{
     .form-control.is-invalid,
     .was-validated .form-control:invalid {
         @apply border-red-600
+    }
+
+    .shadow-soft-xl {
+        --tw-shadow: 0 20px 27px 0 rgba(0, 0, 0, .05);
+        --tw-shadow-colored: 0 20px 27px 0 var(--tw-shadow-color);
+        box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
     }
 
 }

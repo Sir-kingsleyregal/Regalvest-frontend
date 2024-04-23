@@ -5,7 +5,7 @@ import CryptoWalletDropdown from './CryptoWalletDropdown'
 
 const CrytoWallet = () => {
   return (
-    <div className="space-y-2 bg-white tracking-tight relative flex flex-col w-full p-5  rounded-lg bg-clip-border">
+    <div className="space-y-2 bg-white tracking-tight relative flex flex-col w-full p-5  rounded-lg bg-clip-border ">
 
       <div className="flex items-center justify-between">
         <h2 className='uppercase text-xs text-gray-500'>Crypto Wallet</h2>

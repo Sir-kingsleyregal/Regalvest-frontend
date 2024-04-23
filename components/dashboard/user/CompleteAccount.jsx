@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 const CompleteAccount = () => {
     return (
-        <div className="relative flex items-center justify-between w-full rounded-lg bg-clip-border bg-[#2093F0] px-5 md:py-5 sm:py-10 py-8">
+        <div className="relative flex items-center justify-between w-full rounded-lg bg-clip-border bg-[#2093F0] px-5 md:py-5 sm:py-10 py-8 2xl:py-8">
 
             <div className="w-1/2 space-y-2">
 

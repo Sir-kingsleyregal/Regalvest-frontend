@@ -27,7 +27,7 @@ export default function page() {
 
       {/* WITHDRAWAL || TRANSFER || FUND */}
 
-      <div className="flex flex-wrap mt-5 -mx-1.5">
+      <div className="flex flex-wrap mt-3 -mx-1.5">
 
         <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[55%] md:flex-none flex">
 
@@ -45,7 +45,7 @@ export default function page() {
 
 
       {/* CARD DETAILS AND WHY REGAL */}
-      <div className="flex flex-wrap mt-5 -mx-1.5">
+      <div className="flex flex-wrap mt-3 -mx-1.5">
 
         <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[65%] md:flex-none flex">
 

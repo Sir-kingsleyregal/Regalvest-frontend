@@ -5,7 +5,7 @@ import EssentialCard from './essentials/EssentialCard'
 const Essentials = () => {
 
     return (
-        <div className="relative w-full flex flex-col min-w-0 break-words py-5 bg-white shadow-soft-xl rounded-lg bg-clip-border mt-4">
+        <div className="relative w-full flex flex-col min-w-0 break-words py-5 bg-white shadow-soft-xl rounded-lg bg-clip-border mt-3">
 
             <div className="px-5 border-b pb-3">
 
