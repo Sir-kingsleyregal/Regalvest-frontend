@@ -2,7 +2,7 @@ import React from 'react'
 
 const WhyRegalVideo = () => {
   return (
-    <div className="flex-1 bg-[url('/images/dashboard/why.png')] relative bg-cover bg-center rounded-xl flex items-center flex-col justify-center">
+    <div className="h-52 lg:h-full flex-1 bg-[url('/images/dashboard/why.png')] relative bg-cover bg-center rounded-xl flex items-center flex-col justify-center">
 
       <div className="absolute left-0 bottom-0 bg-black opacity-50 rounded-xl w-full h-full"></div>
 
@@ -12,7 +12,7 @@ const WhyRegalVideo = () => {
         </svg>
       </div>
 
-      <h2 className="font-semibold text-xs absolute bottom-6 text-white">Why RegalVest investment Is Charging Up ?</h2>
+      <h2 className="font-semibold text-xs md:text-[11px] lg:text-xs absolute bottom-6 text-white">Why RegalVest investment Is Charging Up ?</h2>
 
     </div>
   )

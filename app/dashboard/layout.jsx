@@ -17,7 +17,7 @@ const DashboardLayout = ({ children }) => {
 
                 <NavBar open={open} setOpen={setOpen} />
 
-                <div className="w-full p-3 md:p-6 mx-auto bg-[#F4F7FE]">
+                <div className="w-full p-3 md:p-6 m-auto overflow-x-hidden bg-[#F4F7FE]">
                     {children}
                 </div>
                 

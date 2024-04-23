@@ -17,7 +17,7 @@ module.exports = {
         "danger": "#EE5D50",
         "dark": "#344054",
         "orange": "#F55425",
-        "secondary": "#A3AED0",
+        "secondary": "#667085",
       },
       fontSize: {
         xs: '13px',

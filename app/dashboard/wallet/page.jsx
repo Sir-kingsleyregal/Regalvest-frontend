@@ -1,3 +1,4 @@
+'use client'
 import BreadChrumb from '@/components/dashboard/BreadChrumb';
 import CompleteAccount from '@/components/dashboard/user/CompleteAccount';
 import CardDetails from '@/components/dashboard/user/wallet/CardDetails';
@@ -55,7 +56,7 @@ export default function page() {
 
         </div>
 
-        <div className="w-full flex-col px-1.5 md:w-[35%] md:flex-none flex">
+        <div className="w-full flex-col px-1.5 md:w-[35%]">
 
           <WhyRegalVideo />
 
