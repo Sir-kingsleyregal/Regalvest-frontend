@@ -5,7 +5,7 @@ const ContainerCard = ({ children, title, desc }) => {
         <div className="flex-1 w-full flex flex-col min-w-0 break-words py-5 bg-white rounded-lg bg-clip-border mt-4">
 
             <div className="px-5 border-b pb-3">
-                <div className="w-1/2">
+                <div className="w-full md:w-1/2">
                     <div className="flex items-center flex-wrap gap-x-3 gap-y.1">
                         <p className="text-base text-black font-medium"> {title} </p>
                     </div>

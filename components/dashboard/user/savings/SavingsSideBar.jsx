@@ -9,6 +9,7 @@ import { savingsSchema } from '@/utils/schema'
 import { Form, Formik } from 'formik'
 import React, { useRef, useState } from 'react'
 import date from '@/jsons/date'
+import SavingsModal from './SavingsModal'
 
 const SavingsSideBar = ({ open, setOpen, data }) => {
 
@@ -38,7 +39,12 @@ const SavingsSideBar = ({ open, setOpen, data }) => {
     const startRange = generateDateRange(0, 30);
     const endRange = generateDateRange(31, 500);
 
+    // MODAL FUNCTIONS
+    const [ modalOpen, setModalOpen ] = useState(false)
+
     return (
+        <>
+
         <Slider open={open} setOpen={setOpen} onClose={closeDialog}>
 
             <div className="py-5 px-7">
@@ -75,6 +81,8 @@ const SavingsSideBar = ({ open, setOpen, data }) => {
                         setLoading(true)
                         setTimeout(() => {
                             setLoading(false)
+                            setModalOpen(true)
+                            setOpen(false)
                         }, 1000);
                     }}
                 >
@@ -174,6 +182,10 @@ const SavingsSideBar = ({ open, setOpen, data }) => {
             </div>
 
         </Slider>
+
+        <SavingsModal open={modalOpen} setOpen={setModalOpen} data={data} />
+
+        </>
     )
 }
 

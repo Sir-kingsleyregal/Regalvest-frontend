@@ -1,5 +1,4 @@
 import React from "react";
-import transactions from '@/jsons/transactions'
 
 const getStatusStyles = (status) => {
     let textColor, bgColor, dotColor;
@@ -25,18 +24,18 @@ const getStatusStyles = (status) => {
     return { textColor, bgColor, dotColor };
 };
 
-const RecentTransactionTable = ({ selectedStatus }) => {
+const RecentTransactionTable = ({  transactions, selectedStatus }) => {
 
     const filteredData = selectedStatus === 'view all'
         ? transactions
         : transactions.filter((transaction) => transaction.status.toLowerCase() === selectedStatus);
 
     return (
-        <div className="mx-auto">
+        <div className="">
             <div className="flex flex-col">
                 <div className="-m-1.5 overflow-x-auto scrollbar-thin">
                     <div className="p-1.5 min-w-full inline-block align-middle">
-                        <table className="min-w-full divide-y divide-gray-200">
+                        <table className="min-w-full divide-b divide-gray-200">
 
                             <thead className="bg-stone-50 rounded-tl-lg rounded-tr-lg border-y text-secondary uppercase font-medium">
                                 <tr>

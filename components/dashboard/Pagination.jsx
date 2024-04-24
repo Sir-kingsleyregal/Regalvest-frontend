@@ -10,9 +10,9 @@ const Pagination = () => {
 
             <div className="flex items-center gap-x-3">
 
-                <button className="btn btn-outline rounded-lg py-1.5 px-3 text-xs">Previous</button>
+                <button className="btn btn-outline rounded-md py-1 px-2 text-xs font-medium tracking-tighter">Previous</button>
 
-                <button className="btn btn-outline rounded-lg py-1.5 px-3 text-xs">Previous</button>
+                <button className="btn btn-outline rounded-md py-1 px-2 text-xs font-medium tracking-tighter">Next</button>
 
             </div>
 

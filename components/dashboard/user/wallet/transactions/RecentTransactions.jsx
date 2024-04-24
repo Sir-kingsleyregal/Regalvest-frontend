@@ -2,6 +2,8 @@ import DashboardFilter from '@/components/dashboard/DashboardFilter'
 import React, { useState } from 'react'
 import RecentTransactionTable from './RecentTransactionTable';
 import Pagination from '@/components/dashboard/Pagination';
+import transactions from '@/jsons/transactions'
+import TransferIcon from '@/components/icons/TransferIcon';
 
 const RecentTransactions = () => {
 
@@ -31,15 +33,37 @@ const RecentTransactions = () => {
 
             <div className="pt-5 pb-1 text-xs">
 
-                <div className="px-5 mb-5">
+                <div className="px-5 border-b pb-5">
                     <DashboardFilter active={active} statuses={statuses} onFilterChange={handleFilterChange} />
                 </div>
 
-                <div className="px-1">
-                    <RecentTransactionTable selectedStatus={activeTab} />
-                </div>
+                <div className="min-h-40 px-1 flex justify-center flex-col">
 
-                <Pagination />
+                    {!transactions.length ? (
+
+                        <div className="flex items-center flex-col space-y-2 cursor-pointer">
+
+                            <div className="bg-[#F1F3F5] p-3.5 rounded-full flex items-center justify-center">
+                                <TransferIcon color='#28303F' width={18} height={18} />
+                            </div>
+
+                            <p className='text-xs text-gray-400 text-center tracking-tight'>Your transactions will appear here.</p>
+
+                        </div>
+
+                    ) : (
+
+                        <>
+
+                            <RecentTransactionTable transactions={transactions} selectedStatus={activeTab} />
+
+                            <Pagination />
+
+                        </>
+
+                    )}
+
+                </div>
 
             </div>
 
