@@ -81,6 +81,7 @@ const SignUpPage = () => {
                                             color="btn-success"
                                             className="mt-8"
                                             loading={loading}
+                                            iconColor='text-success'
                                         >
                                             Sign up on RegalVest
                                         </ButtonOne>

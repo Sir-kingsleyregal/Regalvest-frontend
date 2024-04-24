@@ -26,15 +26,15 @@ body {
     }
 
     .form-control {
-        @apply py-2.5 px-4 focus:outline-none focus:ring-0 block outline-none border border-gray-300 w-full rounded-xl text-xs font-normal text-opacity-80 text-slate-900 focus:bg-white focus:shadow-md focus:border-primary focus:border-2 placeholder:text-xs placeholder:font-light
+        @apply py-2.5 px-4 focus:outline-none focus:ring-0 block outline-none border tracking-tight border-gray-300 w-full rounded-xl text-xs font-normal text-opacity-80 text-slate-900 focus:bg-white focus:shadow-md focus:border-primary focus:border-2 placeholder:text-xs placeholder:font-light
     }
 
     label {
-        @apply inline-block
+        @apply inline-block tracking-tight
     }
 
     .form-label {
-        @apply mb-[.5rem] text-xs font-medium text-[#1E2B3B]
+        @apply mb-[.5rem] text-xs font-medium text-dark
     }
 
     .btn {

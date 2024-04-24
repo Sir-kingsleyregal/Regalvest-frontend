@@ -103,6 +103,7 @@ const page = () => {
                                         onClick={handleSubmit}
                                         disabled={!isOtpValid || loading}
                                         loading={loading}
+                                        iconColor='text-success'
                                     >
                                         Proceed
                                     </ButtonOne>
@@ -138,6 +139,7 @@ const page = () => {
                     }}
                         type="submit"
                         color="btn-success"
+                        iconColor='text-success'
                     >
                         Proceed
                     </ButtonOne>

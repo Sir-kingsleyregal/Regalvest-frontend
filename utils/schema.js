@@ -46,3 +46,14 @@ export const DebitCardSchema = Yup.object().shape({
     .matches(/^\d{3,4}$/, 'Card CVC must be 3 or 4 digits') // Validate CVC as a 3 or 4-digit string
     .required('Card CVC is required'),
 });
+
+export const savingsSchema = Yup.object().shape({
+  currency: Yup.string().required('Currency is required'),
+  amount: Yup.number().required('Amount is required'),
+  name: Yup.string().required('Name is required'),
+  source: Yup.string().required('Source is required'),
+  start: Yup.date().required('Start date is required'),
+  payback: Yup.date().required('Payback date is required'),
+  time: Yup.string().required('Time is required'),
+  autosave: Yup.boolean()
+});

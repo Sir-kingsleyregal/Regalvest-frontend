@@ -92,6 +92,7 @@ const page = () => {
                                                     color="btn-success"
                                                     className="mt-5"
                                                     loading={loading}
+                                                    iconColor='text-success'
                                                 >
                                                     Proceed
                                                 </ButtonOne>

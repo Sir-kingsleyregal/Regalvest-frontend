@@ -86,6 +86,7 @@ const SignInPage = () => {
                                             color="btn-success"
                                             className="mt-8"
                                             loading={loading}
+                                            iconColor='text-success'
                                         >
                                             Login to your account
                                         </ButtonOne>

@@ -6,7 +6,7 @@ function CustomInput({ label, className, formGroupClass, ...props }) {
 
     return (
         <div className={`form-group ${formGroupClass || 'mb-4'} `}>
-            <label className="form-label text-xs sm:text-sm mb-1"> {label} </label>
+            <label className="form-label text-xs  mb-1"> {label} </label>
             <input
                 className={`form-control shadow-none ${meta.touched && meta.error && 'is-invalid'} ${className || ''}`}
                 {...field}
