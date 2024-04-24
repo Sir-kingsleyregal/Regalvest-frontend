@@ -39,6 +39,7 @@ const page = () => {
         setLoading(true)
         setTimeout(() => {
             setOpen(true)
+            setLoading(false)
         }, 1000);
     };
 
@@ -123,9 +124,9 @@ const page = () => {
 
             </div>
 
-            <Dialog open={open} onClose={closeDialog} backdropClick={false} size="medium" >
+            <Dialog open={open} onClose={closeDialog} backdropClick={false} size="small" >
 
-                <div className="flex justify-center flex-col gap-y-5 text-center p-5">
+                <div className="flex justify-center flex-col gap-y-5 text-center p-10">
 
                     <Image src='/images/auth/success.png' width={68} height={68} className='m-auto object-cover' />
 

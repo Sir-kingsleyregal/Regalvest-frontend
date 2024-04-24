@@ -1,12 +1,15 @@
+'use client'
 import BreadChrumb from '@/components/dashboard/BreadChrumb';
 import NewsLayout from '@/components/dashboard/news/NewsLayout';
 import CompleteAccount from '@/components/dashboard/user/CompleteAccount';
 import Balance from '@/components/dashboard/user/savings/Balance';
 import Roi from '@/components/dashboard/user/savings/Roi';
 import SavingsCard from '@/components/dashboard/user/savings/SavingsCard';
+import SavingsSideBar from '@/components/dashboard/user/savings/SavingsSideBar';
 import ContainerCard from '@/components/ui/cards/ContainerCard';
 import savings from '@/jsons/savings'
 import { EachElement } from "@/utils/Each";
+import { useState } from 'react';
 
 export default function page() {
 
@@ -17,6 +20,19 @@ export default function page() {
     { background: '#E8F6FF', },
     { background: '#42BD53', },
   ];
+
+  const [ open, setOpen ] = useState(false)
+  const [selectedSavings, setSelectedSavings] = useState({})
+
+  const handleCardClick = (index) => {
+    const colorIndex = index % cardBg.length;
+    const cardColor = cardBg[colorIndex];
+    setSelectedSavings({
+      bg: cardColor.background,
+      ...savings[index]
+    });
+    setOpen(true)
+  };
 
   return (
     <>
@@ -45,7 +61,7 @@ export default function page() {
             const cardColor = cardBg[colorIndex];
 
             return (
-                <SavingsCard bg={cardColor.background} title={item.title} desc={item.desc} />
+              <SavingsCard onClick={() => handleCardClick(index)} bg={cardColor.background} title={item.title} desc={item.desc} />
             )
 
           }} />
@@ -57,6 +73,8 @@ export default function page() {
       {/* NEWS */}
 
       <NewsLayout />
+
+      <SavingsSideBar open={open} setOpen={setOpen} data={selectedSavings} />
 
     </>
   );

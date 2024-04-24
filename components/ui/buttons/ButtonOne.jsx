@@ -3,7 +3,7 @@ import { ArrowRightIcon } from '@heroicons/react/24/solid';
 import Spinner from '@/components/loader/Spinner';
 
 const ButtonOne = ({ type, disabled, onClick, color, bg, className, children, loading, ...rest }) => {
-    const buttonClasses = `disabled:opacity-65 disabled:cursor-not-allowed py-1 px-1 cursor-pointer transition ease-in-out text-sm pl-6 ${color} ${bg} rounded-full ring-0 hover:ring-0 hover:opacity-90 w-full mb-4 flex ${className} items-center justify-between`;
+    const buttonClasses = `disabled:opacity-65 disabled:cursor-not-allowed py-1 px-1 cursor-pointer transition ease-in-out text-sm pl-6 ${color} ${bg} rounded-full ring-0 hover:ring-0 hover:opacity-90 w-full flex ${className} items-center justify-between`;
 
     return (
         <button

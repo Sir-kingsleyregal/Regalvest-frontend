@@ -13,9 +13,9 @@ const AddCardModal = ({ open, setOpen }) => {
     }
 
     return (
-        <Dialog open={open} onClose={closeDialog} backdropClick={true} scroll={false} size="medium" >
+        <Dialog open={open} onClose={closeDialog} backdropClick={false} size="medium" >
 
-            <div className="flex flex-col justify-start py-3">
+            <div className="flex flex-col justify-start p-8">
 
                 <div className="bg-[#f4edfc7c] p-2 h-16 w-16 rounded-full flex items-center justify-center mb-5">
                     <div className="bg-[#f2e8ff] p-1.5 h-12 w-12 rounded-full flex items-center justify-center">

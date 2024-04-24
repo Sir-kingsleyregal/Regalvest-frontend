@@ -1,6 +1,6 @@
 import React from 'react'
 
-const SavingsCard = ({ bg, title, desc }) => {
+const SavingsCard = ({ bg, title, desc, onClick }) => {
 
     let color
     let text
@@ -24,7 +24,7 @@ const SavingsCard = ({ bg, title, desc }) => {
 
 
     return (
-        <div className='flex-1  relative p-8 2xl:p-10 h-[250px] rounded-lg tracking-tighter cursor-pointer' style={{ backgroundColor: bg }}>
+        <div onClick={onClick} className='flex-1  relative p-8 2xl:p-10 h-[250px] rounded-lg tracking-tighter cursor-pointer' style={{ backgroundColor: bg }}>
 
             <div className="pb-5">
 
