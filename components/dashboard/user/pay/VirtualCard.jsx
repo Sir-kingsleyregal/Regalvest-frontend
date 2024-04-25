@@ -13,7 +13,7 @@ const VirtualCard = () => {
 
             <Image src={AtmCard} height={222} width={348} className='object-fill' alt='debit_card' />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 m-auto mt-5 ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-5 m-auto mt-5 ">
 
                 <EachElement of={cards} render={(item, index) => (
 
