@@ -7,6 +7,8 @@ import Roi from '@/components/dashboard/user/invest/Roi';
 import WealthCard from '@/components/dashboard/user/invest/WealthCard';
 import Portfolio from '@/components/dashboard/user/invest/portfolio/Portfolio';
 import ContainerCard from '@/components/ui/cards/ContainerCard';
+import investjson from '@/jsons/invest'
+import { EachElement } from '@/utils/Each';
 
 export default function page() {
 
@@ -42,13 +44,11 @@ export default function page() {
 
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3 md:gap-5">
 
-          <WealthCard />
+          <EachElement of={investjson} render={(item, index) => (
 
-          <WealthCard />
+            <WealthCard item={item} />
 
-          <WealthCard />
-
-          <WealthCard />
+          )} />
 
         </div>
 
