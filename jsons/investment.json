@@ -1,0 +1,20 @@
+[
+    {
+        "slug": "real-estate",
+        "name": "Real Estate",
+        "desc": "This medium-risk investment plan gives you access to a portfolio of high-demand rental properties in both locally and international ...like Nigeria, Dubai, US, Canada, etc",
+        "plans": []
+    },
+    {
+        "slug": "crypto",
+        "name": "Crypto",
+        "desc": "Lorem ipsum dolor sit amet consectetur. Mus dictum pellentesque sem in arcu lobortis nisl. Placerat ullamcorper aliquam ornare purus. Nam nunc velit odio amet eget.",
+        "plans": []
+    },
+    {
+        "slug": "farm",
+        "name": "Farm",
+        "desc": "A low-risk asset perfect for anyone who wants to protect their money in a secure, appreciating opportunity i.e. Maize farm, Palm Oil investment, Cashew Nut investment, Casava farm, Sweet Potato farm, Pig farm, Cattle Header Stock program investment, Mixed Crop..Maize/Tomato, Rice farm, sesame seed farm investment.",
+        "plans": []
+    }
+]
