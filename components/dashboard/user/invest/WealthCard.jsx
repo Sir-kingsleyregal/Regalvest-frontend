@@ -13,7 +13,7 @@ const WealthCard = ({ item }) => {
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-dark"></div>
 
                 {/* Content */}
-                <h2 className="text-white absolute bottom-6 text-base font-bold">{name}</h2>
+                <h2 className="text-white absolute bottom-3 sm:bottom-6 text-base font-bold">{name}</h2>
 
             </div>
 
