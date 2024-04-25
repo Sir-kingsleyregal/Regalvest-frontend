@@ -34,7 +34,7 @@ const PhysicalCard = () => {
 
                 </div>
 
-                <div className="flex items-center gap-x-4 cursor-pointer pt-2">
+                <div className="flex items-center gap-x-4 cursor-pointer">
 
                     <div className="bg-[#F1F3F5] p-3 rounded-full flex items-center justify-center">
                         <BankIcon color='#28303F' width={18} height={18} />
@@ -44,7 +44,7 @@ const PhysicalCard = () => {
 
                 </div>
 
-                <div className="flex items-center pt-4 tracking-tight pb-8">
+                <div className="flex items-center pt-4 tracking-tight pb-6">
                     <input type="checkbox" className="shrink-0 border-gray-200 rounded text-primary cursor-pointer w-5 h-5" id="remember" />
                     <label htmlFor="remember" className="text-sm text-dark/80 ml-2 font-medium tracking-tight">Click the button below to accept <Link href='#' className='text-success'> Terms & Conditions  </Link> </label>
                 </div>
