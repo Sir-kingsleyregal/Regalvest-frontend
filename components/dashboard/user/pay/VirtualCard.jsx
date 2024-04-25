@@ -1,5 +1,5 @@
 import React from 'react'
-import AtmCard from '@/public/images/dashboard/atm_card.png'
+import AtmCard from '@/public/images/dashboard/debit_card.png'
 import Image from 'next/image'
 import BankIcon from '@/components/icons/BankIcon'
 import { ChevronRightIcon } from '@heroicons/react/24/solid'
@@ -11,7 +11,7 @@ const VirtualCard = () => {
     return (
         <div className="w-full sm:w-[90%] m-auto flex flex-col items-center justify-center my-5">
 
-            <Image src={AtmCard} height={222} width={348} className='object-fill' />
+            <Image src={AtmCard} height={222} width={348} className='object-fill' alt='debit_card' />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 m-auto mt-5 ">
 

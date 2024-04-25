@@ -1,5 +1,5 @@
 import React from 'react'
-import AtmCard from '@/public/images/dashboard/atm_card.png'
+import AtmCard from '@/public/images/dashboard/debit_card.png'
 import Image from 'next/image'
 import BankIcon from '@/components/icons/BankIcon'
 import Link from 'next/link'
@@ -10,7 +10,7 @@ const PhysicalCard = () => {
     return (
         <div className="w-full sm:w-[70%] m-auto flex flex-col items-center justify-center my-5">
 
-            <Image src={AtmCard} height={222} width={348} className='object-fill' />
+            <Image src={AtmCard} height={222} width={348} className='object-fill' alt='debit_card' />
 
             <div className="pt-4 tracking-tight space-y-8 sm:space-y-5 flex items-center justify-center flex-col">
 
