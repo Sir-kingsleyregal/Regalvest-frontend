@@ -10,6 +10,8 @@ const VirtualCard = () => {
 
             <div className="pt-4 tracking-tight space-y-8 sm:space-y-5 flex items-center justify-center flex-col">
 
+                <div className="grid grid-col-4"></div>
+
             </div>
 
         </div>
