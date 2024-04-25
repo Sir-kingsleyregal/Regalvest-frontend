@@ -4,6 +4,7 @@ import RecentTransactionTable from './RecentTransactionTable';
 import Pagination from '@/components/dashboard/Pagination';
 import transactions from '@/jsons/transactions'
 import TransferIcon from '@/components/icons/TransferIcon';
+import Empty from '@/components/dashboard/Empty';
 
 const RecentTransactions = () => {
 
@@ -41,15 +42,7 @@ const RecentTransactions = () => {
 
                     {!transactions.length ? (
 
-                        <div className="flex items-center flex-col space-y-2 cursor-pointer">
-
-                            <div className="bg-[#F1F3F5] p-3.5 rounded-full flex items-center justify-center">
-                                <TransferIcon color='#28303F' width={18} height={18} />
-                            </div>
-
-                            <p className='text-xs text-gray-400 text-center tracking-tight'>Your transactions will appear here.</p>
-
-                        </div>
+                            <Empty content='Your transactions will appear here' />
 
                     ) : (
 

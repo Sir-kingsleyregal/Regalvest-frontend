@@ -1,0 +1,22 @@
+[
+    {
+        "type": "Real Estate",
+        "plan": "EMERGENCY PLAN",
+        "price": "NGN50,000"
+    },
+    {
+        "type": "Stock",
+        "plan": "EMERGENCY PLAN",
+        "price": "NGN50,000"
+    },
+    {
+        "type": "Crypto",
+        "plan": "EMERGENCY PLAN",
+        "price": "NGN50,000"
+    },
+    {
+        "type": "Farm",
+        "plan": "EMERGENCY PLAN",
+        "price": "NGN50,000"
+    }
+]
