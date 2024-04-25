@@ -5,7 +5,7 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
 
     let color
 
-    if (bg === '#F4F6F6') {
+    if (bg === '#E7EAEE40') {
         color = '#202046';
     } else if (bg === '#FFD7F1') {
         color = '#DE4897'
@@ -17,6 +17,8 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
         color = '#42BD53'
     } else if (bg === '#F9FEED') {
         color = '#8BBE1B'
+    } else if(bg === '#F4F6F6') {
+        color = '#8E48EF'
     }
 
     return (

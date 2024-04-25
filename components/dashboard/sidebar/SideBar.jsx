@@ -20,7 +20,6 @@ const SideBar = ({ open, setOpen }) => {
     const pathname = usePathname()
 
     const links = [
-        { href: '/dashboard', icon: <DashboardIcon color='#FFF' />, text: 'Dashboard' },
         { href: '/dashboard/wallet', icon: <WalletIcon color='#FFF' />, text: 'Wallet' },
         { href: '/dashboard/trade', icon: <TradeIcon color='#FFF' />, text: 'Trade' },
         { href: '/dashboard/pay', icon: <PayIcon color='#FFF' />, text: 'Pay' },
@@ -72,17 +71,29 @@ const SideBar = ({ open, setOpen }) => {
 
                     <div className="items-center block w-full h-auto grow basis-full px-4">
                         <ul className="flex flex-col pl-0 mb-0 list-none">
+
+                            <li className="w-full mb-2.5">
+                                <SidebarLink
+                                    href='/dashboard'
+                                    icon={<DashboardIcon color='#FFF' />}
+                                    text='Dashboard'
+                                    isActive={pathname === '/dashboard'}
+                                    onClick={handleLinkClick}
+                                />
+                            </li>
+
                             {links.map((link, index) => (
                                 <li key={index} className="w-full mb-2.5">
                                     <SidebarLink
                                         href={link.href}
                                         icon={link.icon}
                                         text={link.text}
-                                        isActive={pathname === link.href}
+                                        isActive={pathname.startsWith(link.href)}
                                         onClick={handleLinkClick}
                                     />
                                 </li>
                             ))}
+
                         </ul>
                     </div>
 

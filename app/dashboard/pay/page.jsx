@@ -13,7 +13,7 @@ export default function page() {
     { background: '#E8F6FF', },
     { background: '#EFF5F5', },
     { background: '#F9FEED', },
-    { background: '#EFF5F5', }
+    { background: '#F4F6F6', }
   ];
 
   return (
@@ -31,7 +31,7 @@ export default function page() {
             const cardColor = cardBg[colorIndex];
 
             return (
-              <Link href={item.link} key={index}>
+              <Link href={`${item.link}`} key={index}>
                 <TradeCard bg={cardColor.background} title={item.title} desc={item.desc} />
               </Link>
             )

@@ -2,12 +2,12 @@
     { 
         "title": "Cards",
         "desc": "You can spend both fiat and crypto using a virtual card or request for a Physical Card that works on all ATMs worldwide, powered by Visa and Mastercard.",
-        "link": ""
+        "link": "pay/card"
     },
     { 
         "title": "Bills & Utilities",
         "desc": "Lorem ipsum dolor sit amet consectetur. Tellus sodales orci malesuada eget. Et eu dignissim pulvinar amet nec. Cursus aliquet.",
-        "link": ""
+        "link": "pay/bills"
     },
     { 
         "title": "Remittance",
