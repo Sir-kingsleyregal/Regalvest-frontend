@@ -1,5 +1,6 @@
 import ButtonOne from '@/components/ui/buttons/ButtonOne'
 import DialogContainer from '@/components/ui/modals/Dialog'
+import { XCircleIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
 import React from 'react'
 
@@ -30,7 +31,7 @@ const SavingsModal = ({ open, setOpen, data }) => {
         text = 'text-white'
     }
     return (
-        <DialogContainer open={open} onClose={closeDialog} backdropClick={true} size="medium" >
+        <DialogContainer open={open} onClose={closeDialog} backdropClick={false} size="medium" >
 
             <div className="py-2">
 
@@ -39,6 +40,10 @@ const SavingsModal = ({ open, setOpen, data }) => {
                     <div className="flex items-center justify-between border-b pb-4 mb-6">
 
                         <h2 className="font-semibold sm:text-lg"> {data.title} </h2>
+
+                        <div className='cursor-pointer' onClick={closeDialog}>
+                            <XCircleIcon className='h-8 w-8 text-[#D4D4D8]' />
+                        </div>
 
                     </div>
 

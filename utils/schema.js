@@ -57,3 +57,9 @@ export const savingsSchema = Yup.object().shape({
   time: Yup.string().required('Time is required'),
   autosave: Yup.boolean()
 });
+
+export const investmentSchema = Yup.object().shape({
+  currency: Yup.string().required('Currency is required'),
+  slot: Yup.string().required('Slot is required'),
+  source: Yup.string().required('Source is required'),
+});

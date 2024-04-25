@@ -3,6 +3,7 @@ import ContainerCard from '@/components/ui/cards/ContainerCard'
 import React from 'react'
 import data from '@/jsons/investment'
 import InvestmentCard from '@/components/dashboard/user/invest/InvestmentCard'
+import { EachElement } from '@/utils/Each'
 
 const page = ({ params }) => {
 
@@ -23,13 +24,11 @@ const page = ({ params }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-          <InvestmentCard />
+          <EachElement of={plans} render={(item, index) => (
 
-          <InvestmentCard />
+            <InvestmentCard item={item} />
 
-          <InvestmentCard />
-
-          <InvestmentCard />
+          )} />
 
         </div>
 

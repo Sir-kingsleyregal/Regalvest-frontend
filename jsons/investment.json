@@ -3,18 +3,81 @@
         "slug": "real-estate",
         "name": "Real Estate",
         "desc": "This medium-risk investment plan gives you access to a portfolio of high-demand rental properties in both locally and international ...like Nigeria, Dubai, US, Canada, etc",
-        "plans": []
+        "plans": [
+            { 
+                "name": "Regalvest Digiassets Basic",
+                "desc": "With a minimum of $50 and maximum of $1,000 you can partner with us to be at the forefront of disruption in the real estate industry and digital assets ecosystem, leveraging on our wealth of knowledge to invest in real estate and digital assets. Earn up to 300% returns on partnership (ROP) in 24 months. At the end of duration of the deal, you can either request a cashback or convert to land ownership in a one of our choice locations!",
+                "roi": "300%",
+                "price": " $1,000",
+                "months": "12",
+                "investors": "2249",
+                "status": "Available",
+                "image": "/images/dashboard/invest/estate_1.png"
+             },
+            { 
+                "name": "Regalvest Digiassets Home-Ownership Scheme",
+                "desc": "This gives you the opportunity to partner with us with the sum of N7.5m ($4k) and you could become a landlord within 36 months guaranteed. A 3bedroom affordable luxury apartment in one of our choice locations, offer available to only few select members of our community.",
+                "roi": "200%",
+                "price": " $900",
+                "months": "24",
+                "investors": "23487",
+                "status": "Available",
+                "image": "/images/dashboard/invest/estate_2.png"
+             }
+        ]
     },
     {
         "slug": "crypto",
         "name": "Crypto",
         "desc": "Lorem ipsum dolor sit amet consectetur. Mus dictum pellentesque sem in arcu lobortis nisl. Placerat ullamcorper aliquam ornare purus. Nam nunc velit odio amet eget.",
-        "plans": []
+        "plans": [
+            { 
+                "name": "Regalvest Crypto Trading partnership:",
+                "desc": "Reach your financial goals with our time-tested partnership plan which comes with flexibility and profitability in mind. This allows you partner with us with a minimum of $1k and a maximum of $100m for a period of 12-24 months with good return on partnership (ROP). At the end of agreed trading period, the profit will be shared; 70% of the trading profit goes to our partners with capital returned, while we receive 30%. ",
+                "roi": "300%",
+                "price": " $1,000",
+                "months": "13 - 26",
+                "investors": "2423",
+                "status": "Available",
+                "image": "/images/dashboard/invest/crypto_1.png"
+             },
+            { 
+                "name": "Regalvest Retirement CryptoSave",
+                "desc": "Start planning towards your retirement with our Build Wealth plan. This simple plan lets you build long-term wealth by investing at consistent intervals into highly vetted digital assets. You get an automated, personalised, and globally diversified portfolio that boosts your returns and protects you from unnecessary risk. Our time-tested strategies build wealth for you.",
+                "roi": "200%",
+                "price": " $9000",
+                "months": "5 - 10",
+                "investors": "23487",
+                "status": "Available",
+                "image": "/images/dashboard/invest/crypto_1.png"
+             }
+        ]
     },
     {
         "slug": "farm",
         "name": "Farm",
         "desc": "A low-risk asset perfect for anyone who wants to protect their money in a secure, appreciating opportunity i.e. Maize farm, Palm Oil investment, Cashew Nut investment, Casava farm, Sweet Potato farm, Pig farm, Cattle Header Stock program investment, Mixed Crop..Maize/Tomato, Rice farm, sesame seed farm investment.",
-        "plans": []
+        "plans": [
+            { 
+                "name": "Maize Farm",
+                "desc": "Lorem ipsum dolor sit amet consectetur. Et at leo amet turpis at mauris. Condimentum enim tincidunt odio nec est leo lectus mi auctor. Hac magna at adipiscing elementum sollicitudin. Orci pellentesque urna massa curabitur pellentesque maecenas. In risus dictumst vitae lacinia tortor elementum sed malesuada faucibus.Tincidunt sed auctor blandit blandit. Non tellus a enim suspendisse neque suspendisse.",
+                "roi": "300%",
+                "price": " $1,000",
+                "months": "13 - 26",
+                "investors": "2423",
+                "status": "Sold out",
+                "image": "/images/dashboard/invest/farm_1.png"
+             },
+            { 
+                "name": "Mixed Crop. Maize/Tomato",
+                "desc": "Start planning towards your retirement with our Build Wealth plan. This simple plan lets you build long-term wealth by investing at consistent intervals into highly vetted digital assets. You get an automated, personalised, and globally diversified portfolio that boosts your returns and protects you from unnecessary risk. Our time-tested strategies build wealth for you.",
+                "roi": "200%",
+                "price": " $8609",
+                "months": "5 - 10",
+                "investors": "23487",
+                "status": "Available",
+                "image": "/images/dashboard/invest/farm_2.png"
+             }
+        ]
     }
 ]
