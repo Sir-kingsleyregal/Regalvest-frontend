@@ -49,7 +49,7 @@ const PhysicalCard = () => {
                     <label htmlFor="remember" className="text-sm text-dark/80 ml-2 font-medium tracking-tight">Click the button below to accept <Link href='#' className='text-success'> Terms & Conditions  </Link> </label>
                 </div>
 
-                <ButtonOne type='button' className='btn-primary w-full sm:w-[350px]' iconColor='text-primary' >
+                <ButtonOne type='button' className='btn-primary w-full sm:w-[450px]' iconColor='text-primary' >
                     Get It Now
                 </ButtonOne>
 

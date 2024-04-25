@@ -12,7 +12,7 @@ const Tabs = ({ tabs, active, setActive }) => {
                             className={`${tab.value == active
                                 ? 'bg-white'
                                 : 'bg-transparent'
-                                } tracking-tight text-gray-700 py-1 w-full rounded-lg transition-all`}
+                                } tracking-tight text-gray-700 py-1 w-full rounded-lg font-medium transition-all`}
                             onClick={() => setActive(tab.value)}
                         >
                             {tab.label}
