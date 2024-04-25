@@ -12,7 +12,7 @@ const PhysicalCard = () => {
 
             <Image src={AtmCard} height={222} width={348} className='object-fill' alt='debit_card' />
 
-            <div className="pt-4 tracking-tight space-y-8 sm:space-y-5 flex items-center justify-center flex-col">
+            <div className="pt-4 tracking-tight space-y-5 flex items-center justify-center flex-col">
 
                 <div className="flex items-center gap-x-4 cursor-pointer">
 
