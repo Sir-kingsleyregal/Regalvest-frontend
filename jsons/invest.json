@@ -1,18 +1,22 @@
 [
     {
         "name": "Real Estate",
-        "bg": "/images/dashboard/invest/estate.png"
+        "bg": "/images/dashboard/invest/estate.png",
+        "link": "invest/real-estate"
     },
     {
         "name": "Stock",
-        "bg": "/images/dashboard/invest/stock.png"
+        "bg": "/images/dashboard/invest/stock.png",
+        "link": "invest/stock"
     },
     {
         "name": "Crypto",
-        "bg": "/images/dashboard/invest/crypto.png"
+        "bg": "/images/dashboard/invest/crypto.png",
+        "link": "invest/crypto"
     },
     {
         "name": "Farm",
-        "bg": "/images/dashboard/invest/farm.png"
+        "bg": "/images/dashboard/invest/farm.png",
+        "link": "invest/farm"
     }
 ]

@@ -7,7 +7,7 @@ const ContainerCard = ({ children, title, desc }) => {
             <div className="px-5 border-b pb-3">
                 <div className="w-full md:w-[65%]">
                     <div className="flex items-center flex-wrap gap-x-3 gap-y.1">
-                        <p className="text-base text-black font-medium"> {title} </p>
+                        <p className="text-base text-black font-medium capitalize"> {title} </p>
                     </div>
                     <p className="text-dark/70 text-xs 2xl:text-sm pt-1 leading-5 "> {desc} </p>
                 </div>
