@@ -35,7 +35,7 @@ const Account = () => {
 
                     <Form autoComplete='off'>
 
-                        <div className="border border-gray-300 p-5 rounded-lg mb-5">
+                        <div className="border border-gray-300 p-3 md:p-5 rounded-lg mb-5">
 
                             <h1 className='text-blue font-semibold mb-3'>General Information</h1>
 

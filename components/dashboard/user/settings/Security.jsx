@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import { Form, Formik } from "formik";
 import CustomPassword from '@/components/FormElements/CustomPassword';
-import { MerchantPasswordSchema } from '@/utils/schema';
-import { PencilSquareIcon } from '@heroicons/react/24/solid';
 import Button from '@/components/ui/buttons/Button';
 import EditIcon from '@/components/icons/EditIcon';
+import { PasswordChangeSchema } from '@/utils/schema';
 
 const Security = () => {
 
@@ -20,7 +19,7 @@ const Security = () => {
           current_password: '',
           confirm_password: ''
         }}
-        validationSchema={MerchantPasswordSchema}
+        validationSchema={PasswordChangeSchema}
         onSubmit={(values, actions) => {
 
         }}

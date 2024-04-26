@@ -63,3 +63,14 @@ export const investmentSchema = Yup.object().shape({
   slot: Yup.string().required('Slot is required'),
   source: Yup.string().required('Source is required'),
 });
+
+export const PasswordChangeSchema = Yup.object({
+  password: Yup.string()
+    .required('Password is required')
+    .min(6, 'Password must be at least 6 characters'),
+  oldPassword: Yup.string()
+    .required('Old password is required'),
+  confirm_password: Yup.string()
+    .required('Confirm password is required')
+    .oneOf([Yup.ref('password'), null], 'Passwords must match'),
+});
