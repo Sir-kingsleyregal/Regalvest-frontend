@@ -50,7 +50,7 @@ body {
     }
 
     .btn-blue {
-        @apply bg-primary text-white hover:ring-offset-2 hover:ring-2
+        @apply bg-blue text-white hover:ring-offset-2 hover:ring-2
     }
 
     .btn-success {
