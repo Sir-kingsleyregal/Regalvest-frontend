@@ -1,8 +1,10 @@
 'use client'
 import BreadChrumb from "@/components/dashboard/BreadChrumb";
 import General from "@/components/dashboard/user/settings/General/General";
+import KYC from "@/components/dashboard/user/settings/KYC";
 import Notifications from "@/components/dashboard/user/settings/Notification/Notifications";
 import Security from "@/components/dashboard/user/settings/Security";
+import Support from "@/components/dashboard/user/settings/Support";
 import { useState } from "react";
 
 export default function page() {
@@ -61,7 +63,7 @@ export default function page() {
           {activeTab === 'account' && <General />}
 
           {/* KYC */}
-          {activeTab === 'kyc' && 'KYC' }
+          {activeTab === 'kyc' && <KYC /> }
 
           {/* SECURITY */}
           {activeTab === 'security' && <Security />}
@@ -73,7 +75,7 @@ export default function page() {
           {activeTab === 'faq' && 'Faq' }
 
           {/* Support */}
-          {activeTab === 'support' && 'Support' }
+          {activeTab === 'support' && <Support /> }
 
           {/* NOTIFICATION */}
           {activeTab === 'notification' && <Notifications />}
