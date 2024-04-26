@@ -1,10 +1,11 @@
-import Link from 'next/link';
+import BreadChrumb from "@/components/dashboard/BreadChrumb";
 
 export default function page() {
   return (
-    <div className="">
-      <h2 className="text-black text-4xl ">Settings Page</h2>
-      <Link href="/dashboard">Dashboard</Link>
-    </div>
+    <>
+     
+     <BreadChrumb title="Settings" desc="Designed to help you own your future" />
+    
+    </>
   );
 }

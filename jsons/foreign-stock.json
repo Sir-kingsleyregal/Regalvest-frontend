@@ -1,0 +1,50 @@
+[
+    {
+        "logo": "/images/dashboard/invest/stocks/google.png",
+        "company": "Google LLC",
+        "name": "google",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/alibaba.png",
+        "company": "Alibaba Group Holding Limited",
+        "name": "Alibaba",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/apple.png",
+        "company": "Apple Inc",
+        "name": "Apple",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/tesla.png",
+        "company": "Tesla, Inc.",
+        "name": "Tesla",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/google.png",
+        "company": "Google LLC",
+        "name": "google",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/alibaba.png",
+        "company": "Alibaba Group Holding Limited",
+        "name": "Alibaba",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/apple.png",
+        "company": "Apple Inc",
+        "name": "Apple",
+        "amount": "+NGN0 (00%)"
+    },
+    {
+        "logo": "/images/dashboard/invest/stocks/tesla.png",
+        "company": "Tesla, Inc.",
+        "name": "Tesla",
+        "amount": "+NGN0 (00%)"
+    }
+]

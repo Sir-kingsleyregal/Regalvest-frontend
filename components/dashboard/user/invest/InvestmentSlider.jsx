@@ -5,6 +5,7 @@ import { Form, Formik } from 'formik'
 import React, { useRef, useState } from 'react'
 import InvestmentModal from './InvestmentModal'
 import { investmentSchema } from '@/utils/schema'
+import InvestmentFaq from './InvestmentFaq'
 
 const InvestmentSlider = ({ open, setOpen, data }) => {
 
@@ -20,12 +21,15 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
     // MODAL FUNCTIONS
     const [modalOpen, setModalOpen] = useState(false)
 
+    // FAQ MODAL
+    const [ faqOpen, setFaqOpen ] = useState(false)
+
     return (
         <>
 
         <Slider open={open} setOpen={setOpen} onClose={closeDialog}>
 
-            <div className="py-5 px-7">
+            <div className="py-5 px-7 min-h-[720px]">
 
                 <h2 className="font-semibold text-base"> {name} </h2>
 
@@ -92,6 +96,8 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
                     )}
                 </Formik>
 
+                <p className="text-xs font-medium tracking-tight mt-5">Need more clarity? <span onClick={() => setFaqOpen(true)} className="text-primary cursor-pointer">Read the FAQs</span></p>
+
             </div>
 
             <div className="border-t border py-5">
@@ -109,6 +115,8 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
         </Slider>
 
         <InvestmentModal open={modalOpen} setOpen={setModalOpen} data={data} />
+
+        <InvestmentFaq open={faqOpen} setOpen={setFaqOpen} />
 
         </>
     )

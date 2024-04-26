@@ -1,0 +1,149 @@
+[
+    {
+        "slug": "nigeria",
+        "name": "Nigerian Stocks",
+        "desc": "We help you invest and manage your money into a portfolio of expertly selected US stocks based on their long-term growth opportunities and quality earnings",
+        "datas": [
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Available",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Available",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Available",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/access.png",
+                "asset": "Access",
+                "status": "Mkt-Closed",
+                "price": "50",
+                "percentage": "NG0 (+0%)"
+            }
+        ]
+    },
+    {
+        "slug": "foreign",
+        "name": "Foreign Stocks",
+        "desc": "We help you invest and manage your money into a portfolio of expertly selected US stocks based on their long-term growth opportunities and quality earnings",
+        "datas": [
+            {
+                "logo": "/images/dashboard/invest/stocks/google.png",
+                "asset": "Google",
+                "status": "Mkt-Closed",
+                "price": "1000",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/alibaba.png",
+                "asset": "Alibaba",
+                "status": "Mkt-Closed",
+                "price": "100",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/apple.png",
+                "asset": "Apple",
+                "status": "Available",
+                "price": "7000",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/tesla.png",
+                "asset": "Tesla",
+                "status": "Available",
+                "price": "23059",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/google.png",
+                "asset": "Google",
+                "status": "Mkt-Closed",
+                "price": "1000",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/alibaba.png",
+                "asset": "Alibaba",
+                "status": "Mkt-Closed",
+                "price": "100",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/apple.png",
+                "asset": "Apple",
+                "status": "Available",
+                "price": "7000",
+                "percentage": "NG0 (+0%)"
+            },
+            {
+                "logo": "/images/dashboard/invest/stocks/tesla.png",
+                "asset": "Tesla",
+                "status": "Available",
+                "price": "23059",
+                "percentage": "NG0 (+0%)"
+            }
+        ]
+    }
+]

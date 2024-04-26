@@ -1,11 +1,28 @@
+import { EachElement } from '@/utils/Each'
 import React from 'react'
+import StockCard from './StockCard'
+import Link from 'next/link'
+import { ArrowRightIcon } from '@heroicons/react/24/solid'
+import stocks from '@/jsons/foreign-stock'
 
 const ForeignStock = () => {
     return (
         <>
 
-            <h2 className='text-base text-black font-medium capitalize'>Nigerian Stocks</h2>
-            
+            <h2 className='text-base text-black font-medium capitalize'>Foreign Stocks</h2>
+
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3 mt-5">
+
+                <EachElement of={stocks} render={(item, index) => (
+                    <StockCard item={item} />
+                )} />
+
+            </div>
+
+            <Link href="stock/foreign" className='flex items-center justify-center tracking-tight gap-x-2 text-primary text-xs font-semibold text-center mt-6'>
+                <span>View all Foreign Assets</span>
+                <ArrowRightIcon className='h-4 w-4' />
+            </Link>
 
         </>
     )

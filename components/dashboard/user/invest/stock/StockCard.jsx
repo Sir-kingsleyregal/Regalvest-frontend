@@ -1,19 +1,20 @@
 import React from 'react'
-import Access from '@/public/images/dashboard/invest/stocks/access.png'
 import Image from 'next/image';
 
-const StockCard = () => {
+const StockCard = ({ item }) => {
+
+    const { logo, company, name, amount } = item
     
     return (
-        <div className="p-3 rounded-lg space-y-0.5 border border-black/12 tracking-tight">
+        <div className="p-3 rounded-lg border border-black/12 tracking-tight">
 
-            <Image src={Access} height={45} width={45} className='object-cover' alt='Stock' />
+            <Image src={logo} height={45} width={45} className='object-fill mb-2' alt='Stock' />
 
-            <p className='text-xs text-[#71717A] uppercase font-medium'>ACCESS BANK  PLC.</p>
+            <p className='text-xs text-[#71717A] capitalize font-medium'> { company } </p>
 
-            <h4 className="font-bold text-xs uppercase">ACCESS</h4>
+            <h4 className="font-bold text-xs uppercase"> { name } </h4>
 
-            <p className="text-xs text-success">+NGN0 (00%)</p>
+            <p className="text-xs text-success"> { amount } </p>
 
         </div>
     )
