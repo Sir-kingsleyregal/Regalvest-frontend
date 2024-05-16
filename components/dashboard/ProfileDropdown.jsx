@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid';
+import Link from 'next/link';
 
 const ProfileDropdown = () => {
 
@@ -27,6 +28,11 @@ const ProfileDropdown = () => {
         };
     }, []);
 
+    const closeDropdown = () => {
+        setTimeout(() => {
+            setOpen(false);
+        }, 300);
+    };
 
     return (
         <div ref={profileMenu} className="relative inline-flex">
@@ -49,8 +55,24 @@ const ProfileDropdown = () => {
 
             </div>
 
-            <div className={`z-10 duration-300 ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 pointer-events-none -translate-y-2'}  right-1 top-12 bg-white divide-y divide-gray-100 rounded-lg shadow w-80 absolute p-5`}>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati officiis tempora est molestiae, voluptatibus at
+            <div className={`z-10 duration-300 ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 pointer-events-none -translate-y-2'}  right-1 top-12 bg-white rounded-lg text-xs shadow min-w-52 absolute py-4`}>
+
+                <div className="px-4 space-y-3">
+
+                    <Link onClick={closeDropdown} href="#" class="block w-full cursor-pointer">
+                        Account Settings
+                    </Link>
+
+                    <Link onClick={closeDropdown} href="#" class="block w-full cursor-pointer">
+                        Help Desk
+                    </Link>
+
+                    <Link onClick={closeDropdown} href="#" class="block w-full cursor-pointer">
+                        Sign Out
+                    </Link>
+
+                </div>
+
             </div>
 
         </div>
