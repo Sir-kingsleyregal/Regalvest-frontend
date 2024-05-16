@@ -21,7 +21,7 @@ export default function page() {
     { name: 'Notifications', value: 'notification' },
     { name: 'Community', value: 'community' },
   ];
-  const [activeTab, setActiveTab] = useState(statuses[6].value);
+  const [activeTab, setActiveTab] = useState(statuses[0].value);
 
   const handleTabClick = (status) => {
     setActiveTab(status);
