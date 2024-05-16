@@ -3,7 +3,7 @@ import Image from 'next/image'
 import CompleteAccountImage from '@/public/images/dashboard/complete_account.png'
 
 const CompleteAccount = () => {
-
+    
     return (
         <div className="relative flex items-center justify-between w-full rounded-lg bg-clip-border bg-[#1BB580] px-5 py-3">
 
@@ -16,7 +16,7 @@ const CompleteAccount = () => {
             </div>
 
             <div className="w-full bg-white flex items-center justify-center p-3 rounded-lg">
-                <Image src={CompleteAccountImage} width={500} height={100} className='w-40' />
+                <Image src={CompleteAccountImage} width={139} height={79} className='w-36 sm:w-40' />
             </div>
 
         </div>
