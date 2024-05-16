@@ -1,8 +1,11 @@
 'use client'
 import BreadChrumb from "@/components/dashboard/BreadChrumb";
+import Community from "@/components/dashboard/user/settings/Community";
+import FaqPage from "@/components/dashboard/user/settings/FaqPage";
 import General from "@/components/dashboard/user/settings/General/General";
 import KYC from "@/components/dashboard/user/settings/KYC";
 import Notifications from "@/components/dashboard/user/settings/Notification/Notifications";
+import Referral from "@/components/dashboard/user/settings/Referral";
 import Security from "@/components/dashboard/user/settings/Security";
 import Support from "@/components/dashboard/user/settings/Support";
 import { useState } from "react";
@@ -11,15 +14,14 @@ export default function page() {
 
   const statuses = [
     { name: 'Account', value: 'account' },
-    { name: 'KYC', value: 'kyc' },
-    { name: 'Security', value: 'security' },
+    { name: 'Privacy & Security', value: 'security' },
     { name: 'Referral', value: 'referral' },
     { name: 'FAQs', value: 'faq' },
     { name: 'Support', value: 'support' },
     { name: 'Notifications', value: 'notification' },
     { name: 'Community', value: 'community' },
   ];
-  const [activeTab, setActiveTab] = useState(statuses[0].value);
+  const [activeTab, setActiveTab] = useState(statuses[6].value);
 
   const handleTabClick = (status) => {
     setActiveTab(status);
@@ -69,10 +71,10 @@ export default function page() {
           {activeTab === 'security' && <Security />}
 
           {/* Referral */}
-          {activeTab === 'referral' && 'Referral' }
+          {activeTab === 'referral' && <Referral /> }
 
           {/* Faqs */}
-          {activeTab === 'faq' && 'Faq' }
+          {activeTab === 'faq' && <FaqPage /> }
 
           {/* Support */}
           {activeTab === 'support' && <Support /> }
@@ -81,7 +83,7 @@ export default function page() {
           {activeTab === 'notification' && <Notifications />}
 
           {/* Community */}
-          {activeTab === 'community' && 'Community' }
+          {activeTab === 'community' && <Community /> }
 
         </div>
 

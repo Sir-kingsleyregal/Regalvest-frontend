@@ -6,7 +6,7 @@ export const lineChartDataTotalSpent = [
   },
   {
     name: "Revenue",
-    data: [11, 32, 45, 32, 34, 52, 41, 34, 25, 23, 45, 19],
+    data: [11, 32, 45, 32, 34, 52, 41, 34, 25, 23, 45, 45],
     color: "#22C55E",
   }
 ];
@@ -36,7 +36,7 @@ export const lineChartOptionsTotalSpent = {
   },
   tooltip: {
     style: {
-      fontSize: "12px",
+      fontSize: "10px",
       fontFamily: 'Euclid Circular A',
       backgroundColor: "#000000"
     },
@@ -59,7 +59,7 @@ export const lineChartOptionsTotalSpent = {
     labels: {
       style: {
         colors: "#000",
-        fontSize: "12px",
+        fontSize: "10px",
         fontWeight: "500",
         fontFamily: 'Euclid Circular A',
       },

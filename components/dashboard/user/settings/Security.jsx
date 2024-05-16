@@ -36,15 +36,15 @@ const Security = () => {
 
                   <h1 className='text-blue font-semibold mb-5'>Update password</h1>
 
-                  <CustomPassword className='py-2 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Current Password" name="current_password" placeholder="Enter current password" />
+                  <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Current Password" name="current_password" placeholder="Enter current password" />
 
-                  <CustomPassword className='py-2 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="New Password" name="password" placeholder="Enter new password" />
+                  <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="New Password" name="password" placeholder="Enter new password" />
 
-                  <CustomPassword className='py-2 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Confirm New Password" name="confirm_password" placeholder="Confirm new password" />
+                  <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Confirm New Password" name="confirm_password" placeholder="Confirm new password" />
 
-                  <Button type='submit' className='btn-blue'>
+                  <Button type='submit' className='btn-blue w-full text-xs'>
                     <EditIcon className='w-4 h-4' />
-                    <span>Update Password</span>
+                    <span className='text-xs'>Update Password</span>
                   </Button>
 
                 </div>

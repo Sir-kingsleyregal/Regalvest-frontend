@@ -17,7 +17,7 @@ const PortfolioPerformance = () => {
 
                 <div className="flex items-center gap-x-1">
                     {durations.map((duration) => (
-                        <button onClick={() => setActive(duration)} className={`btn px-2.5 text-[11px] ${duration === active ? 'border border-gray-300 rounded-lg py-1.5 text-black' : 'text-gray-600'} `}>  {duration} </button>
+                        <button onClick={() => setActive(duration)} className={`btn px-2 py-1 text-[11px] ${duration === active ? 'border rounded-lg text-black' : 'text-gray-600'} `}>  {duration} </button>
                     ))}
                 </div>
 
