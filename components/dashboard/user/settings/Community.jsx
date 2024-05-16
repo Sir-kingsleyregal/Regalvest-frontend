@@ -28,31 +28,31 @@ const Community = () => {
                         <div className="flex items-center gap-x-7 mt-3">
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={X} width={36} height={37} className='w-10' />
+                                <Image src={X} width={36} height={37}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Linkedin} width={36} height={37} className='w-10' />
+                                <Image src={Linkedin} width={36} height={37}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Telegram} width={36} height={37} className='w-10' />
+                                <Image src={Telegram} width={36} height={37}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Facebook} width={36} height={37} className='w-10' />
+                                <Image src={Facebook} width={36} height={37}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Instagram} width={36} height={37} className='w-10' />
+                                <Image src={Instagram} width={36} height={37}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Thread} width={36} height={37} className='w-10' />
+                                <Image src={Thread} width={36} height={37}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Whatsapp} width={36} height={37} className='w-10' />
+                                <Image src={Whatsapp} width={36} height={37}  />
                             </a>
 
                         </div>
