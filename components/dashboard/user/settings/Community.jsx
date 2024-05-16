@@ -25,7 +25,7 @@ const Community = () => {
 
                         <p className="text-xs text-blue font-medium">Connect with us</p>
 
-                        <div className="flex items-center gap-x-7 mt-3">
+                        <div className="flex items-center flex-wrap gap-5 xl:gap-x-7 mt-3">
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
                                 <Image src={X} width={30} height={31}  />
