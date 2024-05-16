@@ -9,9 +9,9 @@ const CompleteAccount = () => {
 
             <div className="w-full space-y-2">
 
-                <p className="text-xl sm:text-2xl lg:text-xl 2xl:text-2xl md:text-lg md:leading-5 leading-6 tracking-tight text-white">Complete <br /> Account Setup</p>
+                <p className="text-lg sm:text-2xl lg:text-xl 2xl:text-2xl md:text-lg md:leading-5 leading-6 tracking-tight text-white">Complete <br /> Account Setup</p>
 
-                <button className="btn bg-white text-black py-2 rounded-lg px-4 font-medium text-xs">Complete now</button>
+                <button className="btn bg-white text-black py-2 rounded-lg px-3 font-medium text-xs">Complete now</button>
 
             </div>
 

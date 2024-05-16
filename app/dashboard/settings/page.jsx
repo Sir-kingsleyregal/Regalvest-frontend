@@ -41,10 +41,10 @@ export default function page() {
                 {statuses.map((status) => (
                   <div
                     key={status}
-                    className={`cursor-pointer ${activeTab === status.value
-                      ? 'bg-[#E0E5F2] text-blue rounded-lg px-3 transition-all duration-300'
+                    className={`cursor-pointer text-[12px] ${activeTab === status.value
+                      ? 'bg-[#E0E5F2] text-blue rounded-lg px-2 transition-all duration-300'
                       : 'bg-white text-[#A3AED0]'
-                      } p-2 text-xs transition-all duration-300 font-medium`}
+                      } p-2 transition-all duration-300 font-medium`}
                     onClick={() => handleTabClick(status.value)}
                   >
                     {status.name.charAt(0).toUpperCase() + status.name.slice(1)}

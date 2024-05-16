@@ -24,7 +24,7 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
     return (
         <div className='flex-1 h-full relative p-5 2xl:p-6 rounded-lg tracking-tighter flex flex-col justify-center' style={{ backgroundColor: bg }}>
 
-            <div className="w-[80%]">
+            <div className="w-[75%] md:w-[80%]">
 
                 <h2 className='text-lg 2xl:text-xl font-semibold text-[#71717A] pb-1' style={{ color: color }}> {title} </h2>
 
