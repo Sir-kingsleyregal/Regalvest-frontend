@@ -14,7 +14,7 @@ const SidebarLink = ({ href, icon, text, isActive, onClick }) => {
             <div className="stroke-none text-lg flex items-center justify-center p-2.5 text-center">
                 {icon}
             </div>
-            <span className="ml-1 duration-300 opacity-100 pointer-events-none text-xs sm:text-sm ease-soft">{text}</span>
+            <span className="ml-1 duration-300 opacity-100 pointer-events-none text-xs ease-soft">{text}</span>
         </Link>
     )
 };

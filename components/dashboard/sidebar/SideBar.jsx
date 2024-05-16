@@ -25,7 +25,7 @@ const SideBar = ({ open, setOpen }) => {
         { href: '/dashboard/pay', icon: <PayIcon color='#FFF' />, text: 'Pay' },
         { href: '/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
         { href: '/dashboard/invest', icon: <InvestIcon color='#FFF' />, text: 'Invest' },
-        { href: '/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange  &  Rates' },
+        { href: '/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange' },
         { href: '/dashboard/explore', icon: <AcademyIcon color='#FFF' />, text: 'Explore' },
         { href: '/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
     ];
@@ -54,7 +54,7 @@ const SideBar = ({ open, setOpen }) => {
                         <i className="absolute top-3 right-0 p-4 opacity-50 cursor-pointer text-white"> <XMarkIcon className='h-6 w-6 ' /> </i>
                     </div>
 
-                    <Link href="/dashboard" className="block px-8 py-8 m-auto -ml-4 text-center text-sm whitespace-nowrap" onClick={handleLinkClick}>
+                    <Link href="/dashboard" className="block px-8 py-8 m-auto -ml-4 text-center whitespace-nowrap" onClick={handleLinkClick}>
                         <Image
                             src='/images/logo_2.svg'
                             width={200}

@@ -16,7 +16,7 @@ export default function page() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
 
           <EachElement of={trades} render={(item, index) => (
-            <TradeCard bg='#F4F6F6' title={item.title} desc={item.desc} comingsoon={item.comingsoon} />
+            <TradeCard bg='#E7EAEE40' title={item.title} desc={item.desc} comingsoon={item.comingsoon} />
           )} />
 
         </div>

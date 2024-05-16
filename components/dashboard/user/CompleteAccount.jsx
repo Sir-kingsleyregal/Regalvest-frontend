@@ -1,9 +1,9 @@
 import React from 'react'
 import Image from 'next/image'
-import CompleteAccountImage from '@/public/images/dashboard/complete_account.png'
+import CompleteAccountImage from '@/public/images/dashboard/complete_account.svg'
 
 const CompleteAccount = () => {
-    
+
     return (
         <div className="relative flex items-center justify-between w-full rounded-lg bg-clip-border bg-[#1BB580] px-5 py-3">
 
@@ -11,7 +11,7 @@ const CompleteAccount = () => {
 
                 <p className="text-xl sm:text-2xl lg:text-xl 2xl:text-2xl md:text-lg md:leading-5 leading-6 tracking-tight text-white">Complete <br /> Account Setup</p>
 
-                <button className="btn bg-white text-[#2093F0] py-0.5 px-4 font-medium text-[11px]">Finish</button>
+                <button className="btn bg-white text-black py-2 rounded-lg px-4 font-medium text-xs">Complete now</button>
 
             </div>
 
