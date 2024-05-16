@@ -12,14 +12,14 @@ const Community = () => {
 
     return (
         <div className="w-full tracking-tight">
-            <div className="border border-gray-200 py-5 rounded-lg mb-5">
+            <div className="border border-gray-300 py-5 rounded-lg mb-5">
                 <div className="md:px-5 px-3">
                     <h1 className='text-blue font-semibold text-base pb-2'>Explore our channels across  the digital space</h1>
                 </div>
 
                 <hr className="w-full mt-3 mb-7" />
 
-                <div className="md:px-5 px-3 w-1/2">
+                <div className="md:px-5 px-3 w-full sm:w-[70%] lg:w-1/2">
 
                     <div className="bg-[#F6F8FA] p-3 rounded">
 
@@ -28,31 +28,31 @@ const Community = () => {
                         <div className="flex items-center gap-x-7 mt-3">
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={X} width={20} height={21}  />
+                                <Image src={X} width={30} height={31}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Linkedin} width={20} height={21}  />
+                                <Image src={Linkedin} width={30} height={31}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Telegram} width={20} height={21}  />
+                                <Image src={Telegram} width={30} height={31}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Facebook} width={20} height={21}  />
+                                <Image src={Facebook} width={30} height={31}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Instagram} width={20} height={21}  />
+                                <Image src={Instagram} width={30} height={31}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Thread} width={20} height={21}  />
+                                <Image src={Thread} width={30} height={31}  />
                             </a>
 
                             <a href="http://" target="_blank" rel="noopener noreferrer">
-                                <Image src={Whatsapp} width={20} height={21}  />
+                                <Image src={Whatsapp} width={30} height={31}  />
                             </a>
 
                         </div>
