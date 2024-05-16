@@ -36,7 +36,7 @@ export default function page() {
 
         <div className="border-b pb-3">
 
-          <div className="px-5 flex items-center justify-between flex-wrap">
+          <div className="p-3 md:p-5 flex items-center justify-between flex-wrap">
 
             <div className="bg-white border border-[#A3AED0] mb-3 md:mb-0 w-[100%] md:max-w-max p-1 rounded-lg">
               <div className="flex flex-wrap space-x-1">
@@ -59,7 +59,7 @@ export default function page() {
 
         </div>
 
-        <div className="pt-5 pb-1 px-5">
+        <div className="pt-5 pb-1 p-3 md:p-5">
 
           {/* GENERAL */}
           {activeTab === 'account' && <General />}

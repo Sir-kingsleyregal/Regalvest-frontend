@@ -46,7 +46,7 @@ const NextOfKin = () => {
 
                     <Form autoComplete='off'>
 
-                        <div className="border border-gray-300 p-5 rounded-lg mb-5 w-full">
+                        <div className="border border-gray-300 p-3 md:p-5 rounded-lg mb-5 w-full">
 
                             <p className="text-xs tracking-tight text-gray-500 mb-5"> <span className="font-semibold text-black">Next Of kin Information -</span> We collect your information to protect you from fraud as well as to comply with local laws and regulations. </p>
 
