@@ -1,4 +1,4 @@
-import Header from '@/components/user/Header';
+import Header from '@/components/user/nav/Header';
 
 export default function Home() {
   return (
