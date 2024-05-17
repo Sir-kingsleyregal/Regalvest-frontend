@@ -5,16 +5,20 @@ import React from "react";
 const MobileNav = ({ open, setOpen }) => {
     return (
         <>
-
-
             {open && (
-                <div onClick={() => setOpen(false)} className="absolute inset-0 z-50 bg-slate-900/25 backdrop-blur-sm transition-opacity opacity-100"></div>
+                <div
+                    onClick={() => setOpen(false)}
+                    className="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-sm transition-opacity opacity-100"
+                ></div>
             )}
 
-            <div className={`fixed inset-0 z-50 flex items-start justify-end overflow-y-auto transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
-
-                <div className="min-h-full w-[min(18rem,calc(100vw-theme(spacing.10)))] bg-white shadow-2xl ring-1 ring-black/10 transform transition-transform duration-300 ease-in-out">
-
+            <div
+                className={`fixed inset-0 z-50 flex items-start justify-end overflow-y-auto transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}
+            >
+                <div
+                    className="min-h-full w-[min(18rem,calc(100vw-theme(spacing.10)))] bg-white shadow-2xl ring-1 ring-black/10 transform transition-transform duration-300 ease-in-out"
+                    onClick={(e) => e.stopPropagation()}
+                >
                     <button
                         type="button"
                         className="absolute right-6 top-5 flex h-8 w-8 items-center justify-center"
@@ -32,7 +36,6 @@ const MobileNav = ({ open, setOpen }) => {
                     </button>
 
                     <nav className="divide-y divide-slate-900/10 text-base leading-7 text-slate-900">
-
                         <div className="px-8 py-6">
                             <Link href="/">
                                 <Image
@@ -46,23 +49,17 @@ const MobileNav = ({ open, setOpen }) => {
                         </div>
 
                         <div className="px-8 py-6">
-
                             <div className="-my-2 items-start text-xs space-">
-
                                 <a className="block w-full" href="/components">
                                     Components
                                 </a>
-
                                 <a className="block w-full" href="/templates">
                                     Templates
                                 </a>
-
                                 <a className="block w-full" href="/documentation">
                                     Documentation
                                 </a>
-
                             </div>
-
                         </div>
 
                         <div className="px-8 py-6">
@@ -80,12 +77,9 @@ const MobileNav = ({ open, setOpen }) => {
                                 </a>
                             </div>
                         </div>
-
                     </nav>
                 </div>
-
             </div>
-
         </>
     );
 };
