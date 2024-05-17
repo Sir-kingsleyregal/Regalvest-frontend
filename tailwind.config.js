@@ -18,6 +18,7 @@ module.exports = {
         "dark": "#344054",
         "orange": "#F55425",
         "secondary": "#667085",
+        "grayColor": "#F5F8FA",
       },
       fontSize: {
         xs: '13px',

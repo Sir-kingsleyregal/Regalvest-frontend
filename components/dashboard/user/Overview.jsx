@@ -16,7 +16,7 @@ const Overview = () => {
 
                 <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
 
-                    <div className="space-y-1.5 sm:space-y-3 relative flex flex-col w-full p-5 bg-primary text-white rounded-lg bg-clip-border py-8">
+                    <div className="space-y-1.5 sm:space-y-3 relative flex flex-col w-full p-5 bg-primary text-white rounded-lg bg-clip-border py-6">
 
                         <p className=" text-sm uppercase tracking-tight">Total Savings</p>
 
@@ -29,7 +29,7 @@ const Overview = () => {
 
                     </div>
 
-                    <div className="space-y-1.5 sm:space-y-3 relative flex flex-col w-full p-5 bg-blue text-white rounded-lg bg-clip-border py-8">
+                    <div className="space-y-1.5 sm:space-y-3 relative flex flex-col w-full p-5 bg-blue text-white rounded-lg bg-clip-border py-6">
 
                         <p className=" text-sm uppercase tracking-tight">Total Savings</p>
 
