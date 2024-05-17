@@ -51,19 +51,18 @@ const Header = () => {
 
                     <div className="flex items-center gap-x-3 shrink-0">
 
+                        <button
+                            type="button"
+                            className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center border border-blue/30"
+                        >
+                            <span className="pr-2.5 text-xs">Sign in</span>
+                            <div className='rounded-full bg-success p-2'>
+                                <ArrowRightIcon className='h-4 w-4 text-white' />
+                            </div>
+                        </button>
+
                         <div className="hidden lg:block">
                             <button
-                                type="button"
-                                className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center border border-blue/30"
-                            >
-                                <span className="pr-2.5 text-xs">Sign in</span>
-                                <div className='rounded-full bg-success p-2'>
-                                    <ArrowRightIcon className='h-4 w-4 text-white' />
-                                </div>
-                            </button>
-                        </div>
-
-                        <button
                                 type="button"
                                 className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center btn-blue"
                             >
@@ -72,6 +71,7 @@ const Header = () => {
                                     <ArrowRightIcon className='h-4 w-4 text-blue' />
                                 </div>
                             </button>
+                        </div>
 
                         <div className="-mr-1 lg:hidden">
                             <div data-headlessui-state="">
