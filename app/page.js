@@ -1,5 +1,6 @@
 import Banner from '@/components/user/Banner';
 import Header from '@/components/user/nav/Header';
+import Container from '@/containers/Container';
 
 export default function Home() {
 
@@ -10,7 +11,12 @@ export default function Home() {
 
       <Banner />
 
-      <div className="bg-blue p-10"></div>
+      <div className="bg-blue py-10">
+        <Container>
+
+
+        </Container>
+      </div>
 
     </>
   );

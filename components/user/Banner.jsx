@@ -8,13 +8,13 @@ import ArrayLine from '@/public/images/lines_banner.svg'
 
 const Banner = () => {
     return (
-        <div class="relative overflow-hidden bg-grayColor lg:overflow-auto pb-12">
+        <div class="relative bg-grayColor pb-32">
 
             <Container>
 
                 <div class="relative z-10">
 
-                    <div class="lg:flex lg:items-center space-y-8 pt-14 sm:pt-20 lg:pt-16 xl:pt-10">
+                    <div class="lg:flex lg:items-center space-y-8 pt-8 sm:pt-10 lg:pt-5 xl:pt-0 2xl:pt-10">
 
                         <div class="text-center m-auto lg:text-left lg:w-1/2">
 
@@ -74,7 +74,7 @@ const Banner = () => {
 
             </Container>
 
-            <div className="absolute -bottom-10 right-0 left-0">
+            <div className="absolute bottom-0 right-0 left-0">
                 <Image src={ArrayLine} width={1440} height={128} className='w-full' />
             </div>
 
