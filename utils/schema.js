@@ -47,6 +47,14 @@ export const DebitCardSchema = Yup.object().shape({
     .required('Card CVC is required'),
 });
 
+export const ContactSchema = Yup.object().shape({
+  name: Yup.string()
+    .required('Name is required'),
+  message: Yup.string()
+    .required('Message is required'),
+  email: Yup.string().email('Email address is invalid').required('Email address is required'),
+});
+
 export const savingsSchema = Yup.object().shape({
   currency: Yup.string().required('Currency is required'),
   amount: Yup.number().required('Amount is required'),
