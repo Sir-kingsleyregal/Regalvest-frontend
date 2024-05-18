@@ -35,7 +35,7 @@ const page = () => {
 
                         <div className="mb-7">
                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium text-blue">Schedule a counsultation</h2>
-                            <p className="text-base text-dark pt-3">Book a free, no-obligation consultation with our experts and Discuss your expansion plans and discover how we can help.</p>
+                            <p className="text-sm md:text-base text-dark pt-3">Book a free, no-obligation consultation with our experts and Discuss your expansion plans and discover how we can help.</p>
                         </div>
 
                         <Formik
