@@ -9,6 +9,7 @@ import { CheckCircleIcon } from '@heroicons/react/24/solid';
 import { CheckCircleIcon as CheckCircleIcon2 } from '@heroicons/react/24/outline';
 import assets from '@/jsons/assets'
 import { EachElement } from '@/utils/Each';
+import Footer from '@/components/user/Footer';
 
 export default function Home() {
 
@@ -334,6 +335,8 @@ export default function Home() {
         </Container>
 
       </div>
+
+      <Footer />
 
     </>
   );
