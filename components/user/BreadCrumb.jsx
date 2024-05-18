@@ -4,7 +4,7 @@ const BreadCrumb = ({ title, desc }) => {
   return (
     <div className="bg-grayColor py-10 md:py-16">
 
-      <div className="w-[80%] sm:max-w-xl mx-auto text-center space-y-5">
+      <div className="w-[80%] sm:max-w-2xl mx-auto text-center space-y-5">
 
 
         <h3 className="text-3xl  font-medium text-black lg:text-5xl tracking-tight"> { title } </h3>
