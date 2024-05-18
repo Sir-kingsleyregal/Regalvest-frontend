@@ -261,7 +261,7 @@ export default function Home() {
 
           <div className="max-w-2xl m-auto text-center space-y-5 mb-12">
 
-            <p className="text-sm font-medium text-primary uppercase">2,157 people have said how good RegalVest</p>
+            <p className="text-xs font-medium text-primary uppercase">2,157 people have said how good RegalVest</p>
 
             <h3 className="text-2xl font-medium text-black lg:text-4xl tracking-tight">What our user says about us</h3>
 
