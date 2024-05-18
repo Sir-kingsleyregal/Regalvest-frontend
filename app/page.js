@@ -54,17 +54,17 @@ export default function Home() {
 
         <Container>
 
-          <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
+          <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
 
-            <div class="relative lg:w-[60%[">
-              <Image class="" src="/images/01.svg" alt="stats illustration" width="652" height="463" />
+            <div className="relative lg:w-[60%[">
+              <Image className="" src="/images/01.svg" alt="stats illustration" width="652" height="463" />
             </div>
 
-            <div class="h-full lg:w-[40%]">
+            <div className="h-full lg:w-[40%]">
 
-              <h3 class="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Invest to build wealth</h3>
+              <h3 className="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Invest to build wealth</h3>
 
-              <p class="text-dark text-xs sm:text-sm lg:leading-7 mb-8">
+              <p className="text-dark text-xs sm:text-sm lg:leading-7 mb-8">
                 Designed to help you own your future. Tell us how wealthy you want to be at retirement and we'll build a personalized investment plan for you.
               </p>
 
@@ -125,17 +125,17 @@ export default function Home() {
 
         <Container>
 
-          <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
+          <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
 
-            <div class="relative lg:w-[60%[">
-              <Image class="" src="/images/03.svg" alt="stats illustration" width="550" height="463" />
+            <div className="relative lg:w-[60%[">
+              <Image className="" src="/images/03.svg" alt="stats illustration" width="550" height="463" />
             </div>
 
-            <div class="h-full lg:w-[40%]">
+            <div className="h-full lg:w-[40%]">
 
-              <h3 class="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Stocks and NTFs</h3>
+              <h3 className="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Stocks and NTFs</h3>
 
-              <p class="text-dark text-xs sm:text-sm lg:leading-7">
+              <p className="text-dark text-xs sm:text-sm lg:leading-7">
                 We help you invest and manage your money into a portfolio of expertly selected US stocks based on their long-term growth opportunities and quality earnings.
               </p>
 
@@ -171,19 +171,19 @@ export default function Home() {
 
         <Container>
 
-          <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-12 gap-y-12 py-12">
+          <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-12 gap-y-12 py-12">
 
-            <div class="relative lg:w-[30%[">
-              <Image class="w-80 lg:w-full" src="/images/04.svg" alt="stats illustration" width="420" height="624" />
+            <div className="relative lg:w-[30%[">
+              <Image className="w-80 lg:w-full" src="/images/04.svg" alt="stats illustration" width="420" height="624" />
             </div>
 
-            <div class="h-full lg:w-[60%]">
+            <div className="h-full lg:w-[60%]">
 
               <div className="max-w-2xl">
 
-                <h3 class="text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalVest</h3>
+                <h3 className="text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalVest</h3>
 
-                <p class="text-dark text-xs sm:text-sm lg:leading-7">
+                <p className="text-dark text-xs sm:text-sm lg:leading-7">
                   Lorem ipsum dolor sit amet consectetur. Sagittis elit nunc ut at enim adipiscing pretium aliquam. Massa ac ultrices vestibulum in quis purus id urna. Malesuada pellentesque consequat interdum egestas.
                 </p>
 
@@ -222,7 +222,7 @@ export default function Home() {
 
             <p className="text-sm font-medium text-primary">PRODUCT FEATURES</p>
 
-            <h3 class="text-3xl font-medium text-black lg:text-5xl tracking-tight">Do more with your money with RegalVest</h3>
+            <h3 className="text-3xl font-medium text-black lg:text-5xl tracking-tight">Do more with your money with RegalVest</h3>
 
             <p className="text-sm text-dark">
               Lorem ipsum dolor sit amet consectetur. Sagittis elit nunc ut at enim adipiscing pretium aliquam. Massa ac ultrices vestibulum in quis purus id urna.
@@ -258,15 +258,80 @@ export default function Home() {
 
         <Container>
 
-          <div className="max-w-2xl m-auto text-center space-y-5">
+          <div className="max-w-2xl m-auto text-center space-y-5 mb-16">
 
             <p className="text-sm font-medium text-primary uppercase">2,157 people have said how good RegalVest</p>
 
-            <h3 class="text-3xl font-medium text-black lg:text-5xl tracking-tight">What our user says about us</h3>
+            <h3 className="text-2xl font-medium text-black lg:text-4xl tracking-tight">What our user says about us</h3>
 
           </div>
 
-          </Container>
+          <div className="flex items-center flex-wrap gap-5">
+
+            <div className="relative flex h-full flex-col space-y-4 rounded-md bg-white p-5">
+
+              <Image src='/images/star.svg' width={85} height={16} />
+
+              <p className='text-xs 2xl:text-sm leading-6 text-blue'>“You made it so simple. My new site is so much faster and easier to work with than my old site. I just choose the page, make the change.”</p>
+
+              <div className="flex items-center gap-x-2 pt-4">
+
+                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
+
+                <div>
+                  <h3 className="text-sm font-medium text-blue">Leslie Alexander</h3>
+                  <p className="text-[12px] text-gray-600">Freelance React Developer</p>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="relative flex h-full flex-col space-y-4 rounded-md bg-white p-5">
+
+              <Image src='/images/star.svg' width={85} height={16} />
+
+              <p className='text-xs 2xl:text-sm leading-6 text-blue'>“You made it so simple. My new site is so much faster and easier to work with than my old site. I just choose the page, make the change.”</p>
+
+              <div className="flex items-center gap-x-2 pt-4">
+
+                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
+
+                <div>
+                  <h3 className="text-sm font-medium text-blue">Leslie Alexander</h3>
+                  <p className="text-[12px] text-gray-600">Freelance React Developer</p>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="relative flex h-full flex-col space-y-4 rounded-md bg-white p-5">
+
+              <Image src='/images/star.svg' width={85} height={16} />
+
+              <p className='text-xs 2xl:text-sm leading-6 text-blue'>“You made it so simple. My new site is so much faster and easier to work with than my old site. I just choose the page, make the change.”</p>
+
+              <div className="flex items-center gap-x-2 pt-4">
+
+                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
+
+                <div>
+                  <h3 className="text-sm font-medium text-blue">Leslie Alexander</h3>
+                  <p className="text-[12px] text-gray-600">Freelance React Developer</p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div className="m-auto mt-8 text-center">
+            <Link href="#" className='text-xs font-medium text-center m-auto text-blue border-b border-blue pb-1' >Check all 2,157 reviews</Link>
+          </div>
+
+        </Container>
 
       </div>
 
