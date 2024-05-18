@@ -195,8 +195,8 @@ export default function Home() {
                       <div className="flex gap-x-2 items-start tracking-tight">
                         <CheckCircleIcon2 className='w-5 h-5 text-success' />
                         <div className="flex-1">
-                          <h2 className="text-sm font-semibold pb-0.5"> { item.name } </h2>
-                          <p className="text-xs text-dark"> { item.des } </p>
+                          <h2 className="text-sm font-semibold pb-0.5"> {item.name} </h2>
+                          <p className="text-xs text-dark"> {item.des} </p>
                         </div>
                       </div>
                     </div>
@@ -214,7 +214,45 @@ export default function Home() {
 
       </div>
 
+      <div className="bg-white pb-8 pt-14">
 
+        <Container>
+
+          <div className="max-w-xl m-auto text-center space-y-5">
+
+            <p className="text-sm font-medium text-primary">PRODUCT FEATURES</p>
+
+            <h3 class="text-3xl font-medium text-black lg:text-5xl tracking-tight">Do more with your money with RegalVest</h3>
+
+            <p className="text-sm text-dark">
+              Lorem ipsum dolor sit amet consectetur. Sagittis elit nunc ut at enim adipiscing pretium aliquam. Massa ac ultrices vestibulum in quis purus id urna.
+            </p>
+
+          </div>
+
+          <div className="max-w-5xl mx-auto pt-12">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+              <EachElement of={assets} render={(item, index) => (
+                <div className="bg-[#F6F7F9] p-3 rounded-lg">
+                  <div className="flex gap-x-2 items-start tracking-tight">
+                    <CheckCircleIcon2 className='w-5 h-5 text-primary' />
+                    <div className="flex-1">
+                      <h2 className="text-sm font-semibold pb-0.5"> {item.name} </h2>
+                      <p className="text-xs text-dark"> {item.des} </p>
+                    </div>
+                  </div>
+                </div>
+              )} />
+
+            </div>
+
+          </div>
+
+        </Container>
+
+      </div>
 
     </>
   );
