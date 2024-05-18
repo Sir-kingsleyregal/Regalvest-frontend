@@ -1,16 +1,40 @@
 'use client'
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRightIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import MobileNav from "./MobileNav";
+import ProductMegaMenu from "./ProductMegaMenu";
 
 const Header = () => {
 
     const [open, setOpen] = useState(false)
 
+    const [isMegaMenuVisible, setMegaMenuVisible] = useState(false);
+    const megaMenuRef = useRef(null);
+
+    // Close the mega menu when clicking outside of it
+    const handleClickOutside = (event) => {
+        if (megaMenuRef.current && !megaMenuRef.current.contains(event.target)) {
+            setMegaMenuVisible(false);
+        }
+    };
+
+    useEffect(() => {
+        // Add event listener to detect clicks outside of the mega menu
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            // Remove the event listener when the component unmounts
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
+    const handleMegaMenuOpen = () => {
+        setMegaMenuVisible(!isMegaMenuVisible);
+    };
+
     return (
-        <>
+        <div className="relative">
 
             <header className="py-4 bg-grayColor">
 
@@ -31,8 +55,9 @@ const Header = () => {
 
                             <div className="hidden lg:flex lg:gap-x-2 text-xs font-medium">
 
-                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="#features" >
-                                    Products
+                                <Link onMouseEnter={handleMegaMenuOpen} className="flex items-center gap-x-1 rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="javascript:void(0)" >
+                                    <span>Products</span>
+                                    <ChevronDownIcon className="w-4 h-4" />
                                 </Link>
 
                                 <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="#features" >
@@ -118,7 +143,11 @@ const Header = () => {
 
             <MobileNav open={open} setOpen={setOpen} />
 
-        </>
+            <div ref={megaMenuRef}>
+                <ProductMegaMenu open={isMegaMenuVisible} />
+            </div>
+
+        </div>
     );
 };
 

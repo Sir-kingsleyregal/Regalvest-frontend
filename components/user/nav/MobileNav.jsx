@@ -1,10 +1,14 @@
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 
 const MobileNav = ({ open, setOpen }) => {
+    const [drop, setDrop] = useState(false);
+
     return (
-        <>
+        <div className="block lg:hidden">
             {open && (
                 <div
                     onClick={() => setOpen(false)}
@@ -12,8 +16,9 @@ const MobileNav = ({ open, setOpen }) => {
                 ></div>
             )}
 
-            <div
-                className={`fixed inset-0 z-50 flex items-start justify-end overflow-y-auto transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}
+            <aside
+                className={`fixed inset-0 z-50 flex items-start justify-end overflow-y-auto transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"
+                    }`}
             >
                 <div
                     className="min-h-full w-[min(18rem,calc(100vw-theme(spacing.10)))] bg-white shadow-2xl ring-1 ring-black/10 transform transition-transform duration-300 ease-in-out"
@@ -50,37 +55,108 @@ const MobileNav = ({ open, setOpen }) => {
 
                         <div className="px-8 py-6">
                             <div className="-my-2 items-start text-xs space-">
-                                <a className="block w-full" href="/components">
-                                    Components
-                                </a>
-                                <a className="block w-full" href="/templates">
-                                    Templates
-                                </a>
-                                <a className="block w-full" href="/documentation">
-                                    Documentation
-                                </a>
+                                <div className="flex flex-col text-xs gap-y-2 font-medium">
+                                    <div className="relative px-2">
+                                        <button
+                                            onClick={() => setDrop(!drop)}
+                                            className="flex items-center justify-between gap-x-1 rounded-lg py-1 text-blue hover:text-blue/80 w-full"
+                                        >
+                                            <span>Products</span>
+                                            <ChevronDownIcon
+                                                className={`w-4 h-4 transition-transform duration-300 ${drop ? "rotate-180" : ""
+                                                    }`}
+                                            />
+                                        </button>
+
+                                        <div className={`transition-all duration-300 ${drop ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                                                } overflow-hidden`}
+                                        >
+                                            <div className="bg-white text-xs mt-2 border-y py-2 px-2 flex flex-col">
+
+                                                <Link className="inline-block rounded-lg px-2 py-0.5 text-blue hover:text-blue/80"  href="#features">
+                                                    Save
+                                                </Link>
+
+                                                <Link className="inline-block rounded-lg px-2 py-0.5 text-blue hover:text-blue/80"  href="#features">
+                                                    Invest
+                                                </Link>
+
+                                                <Link className="inline-block rounded-lg px-2 py-0.5 text-blue hover:text-blue/80"  href="#features">
+                                                    Trade
+                                                </Link>
+
+                                                <Link className="inline-block rounded-lg px-2 py-0.5 text-blue hover:text-blue/80"  href="#features">
+                                                    NFTs
+                                                </Link>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <Link
+                                        className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
+                                        href="#features"
+                                    >
+                                        About us
+                                    </Link>
+
+                                    <Link
+                                        className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
+                                        href="#features"
+                                    >
+                                        News
+                                    </Link>
+
+                                    <Link
+                                        className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
+                                        href="#features"
+                                    >
+                                        FAQs
+                                    </Link>
+
+                                    <Link
+                                        className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
+                                        href="#features"
+                                    >
+                                        Contact
+                                    </Link>
+                                </div>
                             </div>
                         </div>
 
+                        {/* BUTTON */}
+
                         <div className="px-8 py-6">
-                            <div className="-my-2 space-y-4">
-                                <a className="block w-full py-2 font-semibold" href="/login">
-                                    Sign in
-                                </a>
-                                <a
-                                    className="inline-flex justify-center rounded-lg text-sm font-semibold py-3 px-4 bg-slate-900 text-white hover:bg-slate-700 w-full"
-                                    href="/all-access"
-                                >
-                                    <span>
-                                        Get all-access <span aria-hidden="true">→</span>
-                                    </span>
-                                </a>
+                            <div className="-my-2 flex flex-col gap-y-4">
+                                <Link href="/auth/signin">
+                                    <button
+                                        type="button"
+                                        className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center justify-between border border-blue/30 w-full"
+                                    >
+                                        <span className="pr-2.5 text-xs">Sign in</span>
+                                        <div className="rounded-full bg-success p-2">
+                                            <ArrowRightIcon className="h-4 w-4 text-white" />
+                                        </div>
+                                    </button>
+                                </Link>
+
+                                <Link href="/auth/signup">
+                                    <button
+                                        type="button"
+                                        className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center btn-blue w-full justify-between"
+                                    >
+                                        <span className="pr-2.5 text-xs">Create an account</span>
+                                        <div className="rounded-full bg-white p-2">
+                                            <ArrowRightIcon className="h-4 w-4 text-blue" />
+                                        </div>
+                                    </button>
+                                </Link>
                             </div>
                         </div>
                     </nav>
                 </div>
-            </div>
-        </>
+            </aside>
+        </div>
     );
 };
 
