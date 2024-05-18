@@ -11,7 +11,7 @@ const Footer = () => {
 
       <div className="py-7">
 
-        <div className="bg-primary p-8 sm:p-12 rounded-t-3xl">
+        <div className="bg-primary p-6 sm:p-12 rounded-t-3xl">
 
           <div className="flex items-start flex-wrap lg:flex-nowrap justify-between">
 
@@ -36,7 +36,7 @@ const Footer = () => {
 
         </div>
 
-        <div className="bg-[#1C1C3D] p-8 sm:p-12 rounded-b-3xl">
+        <div className="bg-[#1C1C3D] p-6 sm:p-12 rounded-b-3xl">
 
           <div className="grid  lg:grid-cols-6 gap-4">
 
