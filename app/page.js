@@ -3,7 +3,7 @@ import Header from '@/components/user/nav/Header';
 import Container from '@/containers/Container';
 import { PaperAirplaneIcon, WalletIcon, GlobeAltIcon, ArrowLongRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
-import FirstImage from '@/public/images/01.svg'
+import FirstImage from '@/public/images/02.svg'
 import Image from 'next/image';
 
 export default function Home() {
@@ -52,7 +52,7 @@ export default function Home() {
 
         <Container>
 
-          <div class="flex flex-col items-center justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
+        <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
 
             <div class="relative lg:w-[60%[">
               <Image class="" src="/images/01.svg" alt="stats illustration" width="652" height="463" />
@@ -62,8 +62,9 @@ export default function Home() {
 
               <h3 class="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Invest to build wealth</h3>
 
-              <p class="text-dark text-xs sm:text-sm leading-6 mb-8">
+              <p class="text-dark text-xs sm:text-sm lg:leading-7 mb-8">
                 Designed to help you own your future. Tell us how wealthy you want to be at retirement and we'll build a personalized investment plan for you.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto aperiam quibusdam deserunt? Nulla asperiores autem labore vel non voluptatum possimus!
               </p>
 
               <Link href="" className='flex items-center gap-x-2 text-black font-semibold text-xs tracking-tight'>
@@ -72,6 +73,39 @@ export default function Home() {
               </Link>
 
 
+            </div>
+
+          </div>
+
+        </Container>
+
+      </div>
+
+      <div className="bg-[#F8FAFC]">
+
+        <Container>
+
+          <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
+
+            <div class="h-full lg:w-[50%]">
+
+              <h3 class="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Savings</h3>
+
+              <p class="text-dark text-xs sm:text-sm lg:leading-7 mb-8">
+                Set money aside & Lock the funds to achieve future goals. Upfront interest. Up to 40% p.a
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure porro deserunt sapiente atque sunt cum possimus vel iusto sint nostrum nobis nulla fugit reiciendis dolor, nihil vitae dolorum! Pariatur, molestiae.
+              </p>
+
+              <Link href="" className='flex items-center gap-x-2 text-black font-semibold text-xs tracking-tight'>
+                Explore our saving plans
+                <ArrowLongRightIcon className='h-3 w-3' />
+              </Link>
+
+
+            </div>
+
+            <div class="relative lg:w-[40%]">
+              <Image class="" src="/images/02.svg" alt="stats illustration" width="490" height="486" />
             </div>
 
           </div>
