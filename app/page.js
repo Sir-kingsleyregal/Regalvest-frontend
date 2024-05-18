@@ -214,7 +214,7 @@ export default function Home() {
 
       </div>
 
-      <div className="bg-white pb-8 pt-14">
+      <div className="bg-white py-12">
 
         <Container>
 
@@ -251,6 +251,11 @@ export default function Home() {
           </div>
 
         </Container>
+
+      </div>
+
+      <div className="bg-[#F6F7F9] py-12">
+
 
       </div>
 
