@@ -3,13 +3,14 @@ import Header from '@/components/user/nav/Header';
 import Container from '@/containers/Container';
 import { PaperAirplaneIcon, WalletIcon, GlobeAltIcon, ArrowLongRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
-import FirstImage from '@/public/images/02.svg'
+import FirstImage from '@/public/images/04.svg'
 import Image from 'next/image';
 import { CheckCircleIcon } from '@heroicons/react/24/solid';
+import { CheckCircleIcon as CheckCircleIcon2 } from '@heroicons/react/24/outline';
+import assets from '@/jsons/assets'
+import { EachElement } from '@/utils/Each';
 
 export default function Home() {
-
-  console.log(FirstImage);
 
   return (
     <>
@@ -165,6 +166,55 @@ export default function Home() {
         </Container>
 
       </div>
+
+      <div className="bg-white">
+
+        <Container>
+
+          <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-12 gap-y-12 py-12">
+
+            <div class="relative lg:w-[30%[">
+              <Image class="w-80 lg:w-full" src="/images/04.svg" alt="stats illustration" width="420" height="624" />
+            </div>
+
+            <div class="h-full lg:w-[60%]">
+
+              <div className="max-w-2xl">
+
+                <h3 class="text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalVest</h3>
+
+                <p class="text-dark text-xs sm:text-sm lg:leading-7">
+                  Lorem ipsum dolor sit amet consectetur. Sagittis elit nunc ut at enim adipiscing pretium aliquam. Massa ac ultrices vestibulum in quis purus id urna. Malesuada pellentesque consequat interdum egestas.
+                </p>
+
+                {/* ASSETS */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-8">
+
+                  <EachElement of={assets} render={(item, index) => (
+                    <div className="bg-[#F6F7F9] p-3 rounded-lg">
+                      <div className="flex gap-x-2 items-start tracking-tight">
+                        <CheckCircleIcon2 className='w-5 h-5 text-success' />
+                        <div className="flex-1">
+                          <h2 className="text-sm font-semibold pb-0.5"> { item.name } </h2>
+                          <p className="text-xs text-dark"> { item.des } </p>
+                        </div>
+                      </div>
+                    </div>
+                  )} />
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </Container>
+
+      </div>
+
+
 
     </>
   );

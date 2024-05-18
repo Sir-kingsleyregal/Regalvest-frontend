@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Buy Asset",
+        "des": "Buy crypto with your local currency."
+    },
+    {
+        "name": "Set Asset",
+        "des": "Sell crypto with your local currency."
+    },
+    {
+        "name": "Swap Coins",
+        "des": "Exchange crypto for one another"
+    },
+    {
+        "name": "Gift Cards",
+        "des": "Sell Gift Cards"
+    },
+    {
+        "name": "Fiat Transfer",
+        "des": "Exchange traditional fiat currency"
+    },
+    {
+        "name": "Loans",
+        "des": "Borrow funds for your needs & pay later."
+    }
+]
