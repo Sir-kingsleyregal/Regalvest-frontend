@@ -128,13 +128,14 @@ const MobileNav = ({ open, setOpen }) => {
 
                         <div className="px-8 py-6">
                             <div className="-my-2 flex flex-col gap-y-4">
+
                                 <Link href="/auth/signin">
                                     <button
                                         type="button"
                                         className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center justify-between border border-blue/30 w-full"
                                     >
                                         <span className="pr-2.5 text-xs">Sign in</span>
-                                        <div className="rounded-full bg-success p-2">
+                                        <div className="rounded-full bg-success p-3">
                                             <ArrowRightIcon className="h-4 w-4 text-white" />
                                         </div>
                                     </button>
@@ -146,11 +147,12 @@ const MobileNav = ({ open, setOpen }) => {
                                         className="p-0.5 cursor-pointer transition ease-in-out text-xs rounded-full ring-0 hover:ring-0 pl-3 hover:opacity-90 flex items-center btn-blue w-full justify-between"
                                     >
                                         <span className="pr-2.5 text-xs">Create an account</span>
-                                        <div className="rounded-full bg-white p-2">
+                                        <div className="rounded-full bg-white p-3">
                                             <ArrowRightIcon className="h-4 w-4 text-blue" />
                                         </div>
                                     </button>
                                 </Link>
+
                             </div>
                         </div>
                     </nav>
