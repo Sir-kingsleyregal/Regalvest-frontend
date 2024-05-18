@@ -36,7 +36,7 @@ const Header = () => {
     return (
         <div className="relative">
 
-            <header className="py-4 bg-grayColor">
+            <header className="py-4 bg-grayColor shadow-lg">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -60,19 +60,19 @@ const Header = () => {
                                     <ChevronDownIcon className="w-4 h-4" />
                                 </Link>
 
-                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="#features" >
+                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="/about" >
                                     About us
                                 </Link>
 
-                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="#features" >
+                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="/news" >
                                     News
                                 </Link>
 
-                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="#features" >
+                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="/faqs" >
                                     FAQs
                                 </Link>
 
-                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="#features" >
+                                <Link className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="/contact" >
                                     Contact
                                 </Link>
 

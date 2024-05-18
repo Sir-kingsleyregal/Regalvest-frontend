@@ -56,6 +56,7 @@ const MobileNav = ({ open, setOpen }) => {
                         <div className="px-8 py-6">
                             <div className="-my-2 items-start text-xs space-">
                                 <div className="flex flex-col text-xs gap-y-2 font-medium">
+
                                     <div className="relative px-2">
                                         <button
                                             onClick={() => setDrop(!drop)}
@@ -95,28 +96,28 @@ const MobileNav = ({ open, setOpen }) => {
 
                                     <Link
                                         className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
-                                        href="#features"
+                                        href="/about"
                                     >
                                         About us
                                     </Link>
 
                                     <Link
                                         className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
-                                        href="#features"
+                                        href="/news"
                                     >
                                         News
                                     </Link>
 
                                     <Link
                                         className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
-                                        href="#features"
+                                        href="/faqs"
                                     >
                                         FAQs
                                     </Link>
 
                                     <Link
                                         className="inline-block rounded-lg px-2 py-1 text-blue hover:text-blue/80"
-                                        href="#features"
+                                        href="/contact"
                                     >
                                         Contact
                                     </Link>
