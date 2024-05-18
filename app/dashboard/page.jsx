@@ -21,11 +21,11 @@ const page = () => {
         <div className="flex items-center gap-x-2 justify-end">
 
           <a href="http://" target="_blank" rel="noopener noreferrer">
-            <Image src={PlayStore} width={90} height={34} className='object-fill w-28' />
+            <Image src={PlayStore} width={90} height={34} className='object-fill w-24' />
           </a>
 
           <a href="http://" target="_blank" rel="noopener noreferrer">
-            <Image src={AppStore} width={90} height={34} className='object-fill w-28' />
+            <Image src={AppStore} width={90} height={34} className='object-fill w-24' />
           </a> 
 
         </div>
