@@ -14,7 +14,7 @@ const Banner = () => {
 
                 <div class="relative z-10">
 
-                    <div class="lg:flex lg:items-center space-y-8 pt-20 lg:pt-16 xl:pt-10">
+                    <div class="lg:flex lg:items-center space-y-8 pt-14 sm:pt-20 lg:pt-16 xl:pt-10">
 
                         <div class="text-center m-auto lg:text-left lg:w-1/2">
 
