@@ -51,7 +51,7 @@ const Footer = () => {
                   className="h-full max-w-full transition-all duration-200 ease-soft-in-out max-h-10" />
               </Link>
 
-              <p className='text-sm text-white/50 pt-4'>Make your complicated finance <br /> more simple.</p>
+              <p className='text-sm text-white/50 lg:pt-4'>Make your complicated finance <br /> more simple.</p>
 
             </div>
 
