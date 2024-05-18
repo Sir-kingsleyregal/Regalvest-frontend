@@ -258,7 +258,7 @@ export default function Home() {
 
         <Container>
 
-          <div className="max-w-2xl m-auto text-center space-y-5 mb-16">
+          <div className="max-w-2xl m-auto text-center space-y-5 mb-12">
 
             <p className="text-sm font-medium text-primary uppercase">2,157 people have said how good RegalVest</p>
 
@@ -266,28 +266,9 @@ export default function Home() {
 
           </div>
 
-          <div className="flex items-center flex-wrap gap-5">
+          <div className="flex flex-wrap lg:flex-nowrap gap-3 m-auto justify-center">
 
-            <div className="relative flex h-full flex-col space-y-4 rounded-md bg-white p-5">
-
-              <Image src='/images/star.svg' width={85} height={16} />
-
-              <p className='text-xs 2xl:text-sm leading-6 text-blue'>“You made it so simple. My new site is so much faster and easier to work with than my old site. I just choose the page, make the change.”</p>
-
-              <div className="flex items-center gap-x-2 pt-4">
-
-                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
-
-                <div>
-                  <h3 className="text-sm font-medium text-blue">Leslie Alexander</h3>
-                  <p className="text-[12px] text-gray-600">Freelance React Developer</p>
-                </div>
-
-              </div>
-
-            </div>
-
-            <div className="relative flex h-full flex-col space-y-4 rounded-md bg-white p-5">
+            <div className="space-y-4 rounded-md bg-white p-5 w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.25rem)]">
 
               <Image src='/images/star.svg' width={85} height={16} />
 
@@ -306,7 +287,26 @@ export default function Home() {
 
             </div>
 
-            <div className="relative flex h-full flex-col space-y-4 rounded-md bg-white p-5">
+            <div className="space-y-4 rounded-md bg-white p-5 w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.25rem)]">
+
+              <Image src='/images/star.svg' width={85} height={16} />
+
+              <p className='text-xs 2xl:text-sm leading-6 text-blue'>“You made it so simple. My new site is so much faster and easier to work with than my old site. I just choose the page, make the change.”</p>
+
+              <div className="flex items-center gap-x-2 pt-4">
+
+                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
+
+                <div>
+                  <h3 className="text-sm font-medium text-blue">Leslie Alexander</h3>
+                  <p className="text-[12px] text-gray-600">Freelance React Developer</p>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="space-y-4 rounded-md bg-white p-5 w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.25rem)]">
 
               <Image src='/images/star.svg' width={85} height={16} />
 
