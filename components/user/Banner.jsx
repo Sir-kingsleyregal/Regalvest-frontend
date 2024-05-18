@@ -8,7 +8,7 @@ import ArrayLine from '@/public/images/lines_banner.svg'
 
 const Banner = () => {
     return (
-        <div class="relative overflow-hidden bg-grayColor lg:overflow-auto pb-24">
+        <div class="relative overflow-hidden bg-grayColor lg:overflow-auto pb-12">
 
             <Container>
 

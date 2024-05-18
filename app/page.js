@@ -10,6 +10,8 @@ export default function Home() {
 
       <Banner />
 
+      <div className="bg-blue p-10"></div>
+
     </>
   );
 }
