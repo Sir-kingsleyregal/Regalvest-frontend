@@ -8,7 +8,7 @@ const ProductMegaMenu = ({ open }) => {
 
     return (
 
-        <div className={`shadow-soft-xl absolute duration-500 border-t ${open ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'} hidden lg:block top-full right-0  overflow-hidden bg-grayColor max-w-7xl mx-auto left-0`}>
+        <div className={`shadow-soft-xl absolute duration-500 border-t ${open ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'} hidden lg:block top-full right-0  overflow-hidden bg-grayColor max-w-7xl mx-auto left-0 z-20`}>
 
             <Container>
 
