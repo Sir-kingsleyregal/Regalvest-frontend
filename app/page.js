@@ -256,6 +256,17 @@ export default function Home() {
 
       <div className="bg-[#F6F7F9] py-12">
 
+        <Container>
+
+          <div className="max-w-2xl m-auto text-center space-y-5">
+
+            <p className="text-sm font-medium text-primary uppercase">2,157 people have said how good RegalVest</p>
+
+            <h3 class="text-3xl font-medium text-black lg:text-5xl tracking-tight">What our user says about us</h3>
+
+          </div>
+
+          </Container>
 
       </div>
 
