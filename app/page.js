@@ -56,11 +56,11 @@ export default function Home() {
                 <div className="flex items-center justify-center lg:justify-start gap-x-2 mt-8">
 
                   <a href="http://" target="_blank" rel="noopener noreferrer">
-                    <Image src={PlayStore} width={90} height={34} className='object-fill w-32 sm:w-40' />
+                    <Image src={PlayStore} width={90} height={34} className='object-fill w-40' />
                   </a>
 
                   <a href="http://" target="_blank" rel="noopener noreferrer">
-                    <Image src={AppStore} width={90} height={34} className='object-fill w-32 sm:w-40' />
+                    <Image src={AppStore} width={90} height={34} className='object-fill w-40' />
                   </a>
 
                 </div>
