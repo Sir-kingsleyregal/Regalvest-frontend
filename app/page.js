@@ -5,6 +5,7 @@ import { PaperAirplaneIcon, WalletIcon, GlobeAltIcon, ArrowLongRightIcon } from 
 import Link from 'next/link';
 import FirstImage from '@/public/images/02.svg'
 import Image from 'next/image';
+import { CheckCircleIcon } from '@heroicons/react/24/solid';
 
 export default function Home() {
 
@@ -83,21 +84,86 @@ export default function Home() {
       <div className="bg-[#F8FAFC]">
         <Container>
           <div className="flex flex-col-reverse lg:flex-row items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:gap-32 py-12">
-            <div className="h-full lg:w-[50%]">
+
+            <div className="h-full lg:w-[40%]">
+
               <h3 className="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Savings</h3>
+
               <p className="text-dark text-xs sm:text-sm lg:leading-7 mb-8">
                 Set money aside & Lock the funds to achieve future goals. Upfront interest. Up to 40% p.a
               </p>
+
+              <div className="mt-2 mb-9 space-y-4">
+
+                <div className="flex items-center gap-x-2">
+                  <CheckCircleIcon className='h-4 w-4' />
+                  <p className="text-xs">Accept any method of payment</p>
+                </div>
+
+                <div className="flex items-center gap-x-2">
+                  <CheckCircleIcon className='h-4 w-4' />
+                  <p className="text-xs">Apply discounts and issue refunds</p>
+                </div>
+
+              </div>
+
               <Link href="" className="flex items-center gap-x-2 text-black font-semibold text-xs tracking-tight">
                 Explore our saving plans
                 <ArrowLongRightIcon className="h-3 w-3" />
               </Link>
+
             </div>
             <div className="relative lg:w-[40%]">
               <Image className="" src="/images/02.svg" alt="stats illustration" width="490" height="486" />
             </div>
           </div>
         </Container>
+      </div>
+
+      <div className="bg-white">
+
+        <Container>
+
+          <div class="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
+
+            <div class="relative lg:w-[60%[">
+              <Image class="" src="/images/03.svg" alt="stats illustration" width="550" height="463" />
+            </div>
+
+            <div class="h-full lg:w-[40%]">
+
+              <h3 class="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight">Stocks and NTFs</h3>
+
+              <p class="text-dark text-xs sm:text-sm lg:leading-7">
+                We help you invest and manage your money into a portfolio of expertly selected US stocks based on their long-term growth opportunities and quality earnings.
+              </p>
+
+              <div className="mt-6 mb-9 space-y-4">
+
+                <div className="flex items-center gap-x-2">
+                  <CheckCircleIcon className='h-4 w-4' />
+                  <p className="text-xs text-dark">Run loyalty program to reward customers</p>
+                </div>
+
+                <div className="flex items-center gap-x-2">
+                  <CheckCircleIcon className='h-4 w-4' />
+                  <p className="text-xs text-dark">Keep notes on valuable customer preferences</p>
+                </div>
+
+              </div>
+
+              <Link href="" className='flex items-center gap-x-2 text-black font-semibold text-xs tracking-tight'>
+                Explore stock options
+                <ArrowLongRightIcon className='h-3 w-3' />
+              </Link>
+
+
+            </div>
+
+          </div>
+
+        </Container>
+
       </div>
 
     </>
