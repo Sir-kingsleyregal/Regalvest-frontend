@@ -45,8 +45,8 @@ const Footer = () => {
               <Link href="/">
                 <Image
                   src='/images/logo_2.svg'
-                  width={180}
-                  height={180}
+                  width={150}
+                  height={150}
                   alt="Logo"
                   className="h-full max-w-full transition-all duration-200 ease-soft-in-out max-h-10" />
               </Link>
@@ -57,7 +57,7 @@ const Footer = () => {
 
             <div className="w-full pt-2">
 
-              <h2 className="text-base font-medium text-white mb-4">Products</h2>
+              <h2 className="text-sm md:text-base font-medium text-white mb-4">Products</h2>
 
               <ul className='text-white/50 space-y-3 font-light list-none text-xs'>
 
