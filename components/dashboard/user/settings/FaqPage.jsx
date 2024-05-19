@@ -1,5 +1,5 @@
-import Accordion from '@/components/Accordion'
 import React from 'react'
+import Accordion from '../Accordion';
 
 const FaqPage = () => {
 
