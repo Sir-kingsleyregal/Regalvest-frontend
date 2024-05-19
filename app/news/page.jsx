@@ -20,7 +20,31 @@ const page = () => {
 
                 <Container>
 
+                    {/* RECENT POSTS */}
+                    <div className="w-full mb-8 border-b pb-10">
+
+                        <h2 className="text-lg mb-5 font-semibold tracking-tight">Recent news posts</h2>
+
+                        <div className="grid md:grid-cols-2 gap-5">
+
+                            <NewsCard item={{
+                                "author": "Demi Wilkinson",
+                                "date": "2022-01-16",
+                                "title": "PM Mental Models ",
+                                "desc": "The rise of RESTful APIs has been met by a rise in tools for creating, testing, and manag... The rise of RESTful APIs has been met by a rise in tools for creating, testing, and manag...",
+                                "tags": [
+                                    "Product",
+                                    "Research",
+                                    "Frameworks"
+                                ]
+                            }} />
+
+                        </div>
+
+                    </div>
+
                     {/* ALL POST */}
+
                     <div className="w-full">
 
                         <h2 className="text-lg mb-5 font-semibold tracking-tight">All news posts</h2>

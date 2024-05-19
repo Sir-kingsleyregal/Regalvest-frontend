@@ -12,7 +12,7 @@ const NewsCard = ({ item }) => {
 
                 <h4 className="text-xs text-primary font-medium"> {item.author} • {item.date} </h4>
 
-                <div className="flex items-center justify-between w-full max-w-xs gap-x-5">
+                <div className="flex items-center justify-between w-full gap-x-5">
                     <h1 className="text-base font-semibold overflow-hidden line-clamp-1 leading-5">
                         {item.title}
                     </h1>
