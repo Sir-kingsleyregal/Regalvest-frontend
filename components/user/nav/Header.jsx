@@ -55,7 +55,7 @@ const Header = () => {
 
                             <div className="hidden lg:flex lg:gap-x-2 text-xs font-medium">
 
-                                <Link onMouseEnter={handleMegaMenuOpen} className="flex items-center gap-x-1 rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="javascript:void(0)" >
+                                <Link onMouseEnter={handleMegaMenuOpen} className="flex items-center gap-x-1 rounded-lg px-2 py-1 text-blue hover:text-blue/80" href="/products" >
                                     <span>Products</span>
                                     <ChevronDownIcon className="w-4 h-4" />
                                 </Link>

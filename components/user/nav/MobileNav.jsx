@@ -58,7 +58,7 @@ const MobileNav = ({ open, setOpen }) => {
                                 <div className="flex flex-col text-xs gap-y-2 font-medium">
 
                                     <div className="relative px-2">
-                                        <button
+                                        <Link href="javascript:void(0)"
                                             onClick={() => setDrop(!drop)}
                                             className="flex items-center justify-between gap-x-1 rounded-lg py-1 text-blue hover:text-blue/80 w-full"
                                         >
@@ -67,7 +67,7 @@ const MobileNav = ({ open, setOpen }) => {
                                                 className={`w-4 h-4 transition-transform duration-300 ${drop ? "rotate-180" : ""
                                                     }`}
                                             />
-                                        </button>
+                                        </Link>
 
                                         <div className={`transition-all duration-300 ${drop ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                                                 } overflow-hidden`}
