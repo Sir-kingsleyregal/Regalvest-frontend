@@ -1,0 +1,195 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import ButtonOne from '@/components/ui/buttons/ButtonOne';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import OtpInput from 'react-otp-input';
+import { destroyCookie, getCookie, setCookie } from '@/lib';
+import { CountdownTimer } from "nextjs-countdown-timer";
+import authService from '@/services/authService';
+import { getErrorMessage } from '@/utils/errorUtils';
+import toast from 'react-hot-toast';
+
+const VerifyOtp = () => {
+
+    const counts = 60;
+    const [countdown, setCountdown] = useState(counts);
+    const router = useRouter()
+
+    const [loading, setLoading] = useState(false)
+    const [email, setEmail] = useState("")
+    const [showResend, setShowResend] = useState(false);
+
+    useEffect(() => {
+        async function getEmail() {
+            let email = await getCookie("email");
+            if (!email) {
+                router.push("reset-password",);
+            } else {
+                setEmail(email);
+            }
+        }
+        getEmail();
+    }, [router]);
+
+    useEffect(() => {
+        if (countdown > 0) {
+            const counter = setInterval(() => {
+                setCountdown(countdown - 1);
+            }, 1000);
+
+            return () => clearInterval(counter);
+        }
+    }, [countdown]);
+
+    const handleTimerEnd = () => {
+        setTimeout(() => {
+            setShowResend(true);
+        }, 0);
+    };
+
+    // HANDLE RESEND
+    const handleResend = async () => {
+
+        setShowResend(false);
+
+        try {
+
+            const response = await authService.resendOtp({ email });
+            toast.success(response.message);
+            setOtp("");
+            setCountdown(counts);
+
+        } catch (error) {
+
+            const message = getErrorMessage(error);
+            toast.error(message);
+
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    // OPT
+    const [otp, setOtp] = useState('');
+    const isOtpValid = otp.length === 6;
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true)
+
+        try {
+
+            const response = await authService.verifyResetPassword(email, otp);
+            const { message, data } = response
+            await setCookie("reset_token", data?.token);
+            await destroyCookie('email')
+            toast.success(message);
+
+            router.push('#password')
+
+        } catch (error) {
+
+            const message = getErrorMessage(error);
+            toast.error(message);
+
+        } finally {
+            setOtp("");
+            setLoading(false);
+        }
+
+    };
+
+    return (
+        <>
+
+            <div className="relative flex items-center p-0 overflow-hidden bg-center bg-cover">
+
+                <div className="container mx-auto z-1">
+
+                    <div className="relative flex flex-wrap">
+
+                        <div className="relative flex flex-col w-full max-w-full px-6 mx-auto lg:mx-12 py-5 min-h-screen">
+
+                            <div className="mb-4">
+                                <a onClick={() => router.back()} className='flex items-center text-sm text-dark' href='javascript:void(0)'> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-4 h-4 mr-2">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                                </svg>
+                                    <span className=' tracking-tight'>Back to previous page</span> </a>
+                            </div>
+
+                            <div className="relative shrink-0 md:flex-0 w-full md:w-6/12 lg:w-[30%] m-auto flex justify-center flex-col sm:pt-10 min-w-0 break-words bg-transparent border-0 shadow-none py-10">
+
+                                <div className="pb-3 items-center text-center m-auto">
+                                    <Image
+                                        src='/images/logo.svg'
+                                        width={120}
+                                        height={120}
+                                        alt="Logo"
+                                        className='text-center m-auto'
+                                    />
+
+                                    <p className='py-4 font-bold text-lg '>Verify Reset Password OTP</p>
+
+                                    <p className="text-dark/80 text-xs sm:text-sm mb-3 tracking-tight"> We sent a verify code to your email address <span className="font-medium text-primary">{email}</span> </p>
+
+                                </div>
+
+
+                                <div className="main mb-4">
+
+                                    <OtpInput
+                                        value={otp}
+                                        onChange={setOtp}
+                                        inputType="tel"
+                                        numInputs={6}
+                                        inputStyle={{ width: '50px' }}
+                                        containerStyle="flex items-center gap-x-1 sm:gap-x-3 m-auto justify-center"
+                                        renderInput={(props) => <input {...props} className="form-control text-lg font-semibold text-dark bg-[#F1F6FB]" />}
+                                    />
+
+                                    <ButtonOne
+                                        type="submit"
+                                        color="btn-success"
+                                        className="mt-8"
+                                        onClick={handleSubmit}
+                                        disabled={!isOtpValid || loading}
+                                        loading={loading}
+                                        iconColor='text-success'
+                                    >
+                                        Proceed
+                                    </ButtonOne>
+
+                                </div>
+
+                                {showResend ? (
+                                    <Link className='text-xs pt-3 text-center text-dark' href="javascript:void(0)">Didn’t receive the OTP code ? Please check your spam folder or
+                                        try to resend the OTP code. <span onClick={handleResend} className='text-primary font-bold'> Resend code</span> </Link>
+                                ) : (
+                                    <div className='text-center text-xs'>
+                                        Resending verification code in{" "}
+                                        <span className="text-primary font-bold"><CountdownTimer
+                                            initialSeconds={counts}
+                                            onTimerEnd={handleTimerEnd}
+                                        /></span>
+                                    </div>
+                                )}
+
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </>
+    );
+};
+
+export default VerifyOtp;

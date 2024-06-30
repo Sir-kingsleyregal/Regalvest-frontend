@@ -6,6 +6,8 @@ import Button from '@/components/ui/buttons/Button';
 import EditIcon from '@/components/icons/EditIcon';
 import CustomSelect from '@/components/FormElements/CustomSelect';
 import TextArea from '@/components/FormElements/TextArea';
+import kyc from '@/jsons/kyc'
+import { EachElement } from '@/utils/Each';
 
 const KYC = () => {
 
@@ -13,7 +15,6 @@ const KYC = () => {
         name: Yup.string().required('Full name is required'),
         email: Yup.string().email('Invalid email address').required('Email is required'),
         phone: Yup.string().matches(/^[0-9]+$/, 'Phone number must be digits only').required('Phone number is required'),
-        password: Yup.string().min(8, 'Password must be at least 8 characters long').required('Password is required'),
         country: Yup.string().required('Country is required'),
         state: Yup.string().required('State is required'),
         city: Yup.string().required('City is required'),
@@ -89,6 +90,9 @@ const KYC = () => {
 
                                 <CustomSelect className='py-0 h-[45px] rounded-[8px] text-blue bg-[#F4F6FB]' name="type" label="Document Type*">
                                     <option value="" selected disabled> Select Document Type </option>
+                                    <EachElement of={kyc} render={(item, index) => (
+                                        <option value={item} className='capitalize'> {item} </option>
+                                    )} />
                                 </CustomSelect>
 
                                 <CustomInput className='py-1.5 rounded-[8px] text-blue bg-[#F4F6FB]' label="Proof of ID*" name="file" type="file" />

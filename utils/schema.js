@@ -12,7 +12,7 @@ export const RegisterSchema = Yup.object().shape({
   phone: Yup.string().required('Phone is required'),
 });
 
-export const ForgotPassword = Yup.object({
+export const ForgotPasswordSchema = Yup.object({
   email: Yup.string().email('Email address is invalid').required('Email address is required'),
 });
 
@@ -75,7 +75,7 @@ export const investmentSchema = Yup.object().shape({
 export const PasswordChangeSchema = Yup.object({
   password: Yup.string()
     .required('Password is required')
-    .min(6, 'Password must be at least 6 characters'),
+    .min(8, 'Password must be at least 8 characters'),
   oldPassword: Yup.string()
     .required('Old password is required'),
   confirm_password: Yup.string()

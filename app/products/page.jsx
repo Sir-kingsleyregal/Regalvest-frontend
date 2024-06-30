@@ -9,8 +9,8 @@ const page = () => {
 
             <Header />
 
-            
-            <BreadCrumb  title="Our main mission is to improve savings and invest" desc="Lorem ipsum dolor sit amet consectetur eget odio tincidunt diam accumsan libero viverra a feugiat libero molestie aenean id scelerisque in integer." />
+
+            <BreadCrumb title="Our main mission is to improve savings and invest" desc="Lorem ipsum dolor sit amet consectetur eget odio tincidunt diam accumsan libero viverra a feugiat libero molestie aenean id scelerisque in integer." />
 
             <Footer />
 

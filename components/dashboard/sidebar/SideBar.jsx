@@ -14,6 +14,7 @@ import AcademyIcon from '@/components/icons/AcademyIcon';
 import SettingsIcon from '@/components/icons/SettingsIcon';
 import ExchangeIcon from '@/components/icons/ExchangeIcon';
 import { XMarkIcon } from "@heroicons/react/24/solid"
+import { signOut } from 'next-auth/react';
 
 const SideBar = ({ open, setOpen }) => {
 
@@ -109,7 +110,7 @@ const SideBar = ({ open, setOpen }) => {
                             onClick={handleLinkClick}
                         />
 
-                        <button className="btn bg-[#9D91EC70] text-white font-medium flex items-center gap-x-3 mt-5 w-full py-1.5 justify-center">
+                        <button onClick={async () => await signOut()} className="btn bg-[#9D91EC70] text-white font-medium flex items-center gap-x-3 mt-5 w-full py-2 justify-center">
                             <svg width="19" height="18" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M12.168 5.83366L8.0013 10.0003L12.168 14.167" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M8 10L18 10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

@@ -5,12 +5,17 @@ import Link from 'next/link';
 import { Form, Formik } from 'formik';
 import { ResetPasswordSchema } from '@/utils/schema';
 import ButtonOne from '@/components/ui/buttons/ButtonOne';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CustomPassword from '@/components/FormElements/CustomPassword';
 import { useRouter } from 'next/navigation';
 import Dialog from '@/components/ui/modals/Dialog';
+import { getToken } from 'next-auth/jwt';
+import { getErrorMessage } from '@/utils/errorUtils';
+import { destroyCookie, getCookie } from '@/lib';
+import toast from 'react-hot-toast';
+import authService from '@/services/authService';
 
-const page = () => {
+const ChangePassword = () => {
 
     const router = useRouter()
 
@@ -50,14 +55,14 @@ const page = () => {
                                         className='text-center m-auto'
                                     />
 
-                                    <p className='py-4 font-bold text-lg '>Reset your password</p>
+                                    <p className='pt-4 pb-1 font-bold text-lg '>Reset your password</p>
 
                                     <p className="text-dark text-xs sm:text-sm">Reset your password to recover your account</p>
 
                                 </div>
 
 
-                                <div className="main mt-5">
+                                <div className="main mt-4">
 
                                     <Formik
                                         initialValues={{
@@ -66,11 +71,39 @@ const page = () => {
                                         }}
                                         validationSchema={ResetPasswordSchema}
                                         onSubmit={async (values, actions) => {
+
+                                            const token = await getCookie("reset_token");
+                                            console.log(token);
+
+                                            if (!token) {
+                                                toast.error("Reset token not found")
+                                                router.replace("signin");
+                                                return;
+                                            }
+
                                             setLoading(true)
-                                            setTimeout(() => {
-                                                setLoading(false)
+
+                                            try {
+
+                                                const { password } = values;
+
+                                                const response = await authService.changePassword({ password }, token);
+                                                toast.success(response?.message);
+                                    
                                                 setOpen(true)
-                                            }, 1000);
+                                                setLoading(false)
+                                    
+                                                await destroyCookie('reset_token')
+                                    
+                                            } catch (error) {
+                                    
+                                                const message = getErrorMessage(error);
+                                                toast.error(message);
+                                    
+                                            } finally {
+                                                setLoading(false);
+                                            }
+
                                         }}
                                     >
 
@@ -100,7 +133,7 @@ const page = () => {
 
                                 </div>
 
-                                <Link className='text-xs pt-2 text-center text-dark justify-center items-center m-auto' href="#">Have a problem? <span className='font-bold'> Contact us</span> </Link>
+                                <Link className='text-xs pt-5 text-center text-dark justify-center items-center m-auto' href="#">Have a problem? <span className='font-bold'> Contact us</span> </Link>
 
                             </div>
 
@@ -141,4 +174,4 @@ const page = () => {
     );
 };
 
-export default page;
+export default ChangePassword;

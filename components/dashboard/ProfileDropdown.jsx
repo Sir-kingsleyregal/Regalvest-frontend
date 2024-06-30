@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid';
 import Link from 'next/link';
+import { signOut } from 'next-auth/react';
 
 const ProfileDropdown = () => {
 
@@ -59,7 +60,7 @@ const ProfileDropdown = () => {
 
                 <div className="px-4 space-y-3">
 
-                    <Link onClick={closeDropdown} href="#" class="block w-full cursor-pointer">
+                    <Link onClick={closeDropdown} href="settings" class="block w-full cursor-pointer">
                         Account Settings
                     </Link>
 
@@ -67,7 +68,7 @@ const ProfileDropdown = () => {
                         Help Desk
                     </Link>
 
-                    <Link onClick={closeDropdown} href="#" class="block w-full cursor-pointer">
+                    <Link href="javascript:void(0)"  onClick={async () => await signOut()}class="block w-full cursor-pointer">
                         Sign Out
                     </Link>
 

@@ -84,7 +84,7 @@ const Footer = () => {
               <ul className='text-white/50 space-y-3 font-light list-none text-xs'>
 
                 <li>
-                  <Link href="#">About</Link>
+                  <Link href="/about">About</Link>
                 </li>
 
                 <li>
@@ -106,15 +106,15 @@ const Footer = () => {
               <ul className='text-white/50 space-y-3 font-light list-none text-xs'>
 
                 <li>
-                  <Link href="#">Help</Link>
+                  <Link href="/contact">Help</Link>
                 </li>
 
                 <li>
-                  <Link href="#">FAQ</Link>
+                  <Link href="/faqs">FAQ</Link>
                 </li>
 
                 <li>
-                  <Link href="#">Contact</Link>
+                  <Link href="/contact">Contact</Link>
                 </li>
 
               </ul>

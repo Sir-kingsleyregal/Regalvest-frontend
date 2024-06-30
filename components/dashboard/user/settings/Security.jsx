@@ -4,11 +4,16 @@ import CustomPassword from '@/components/FormElements/CustomPassword';
 import Button from '@/components/ui/buttons/Button';
 import EditIcon from '@/components/icons/EditIcon';
 import { PasswordChangeSchema } from '@/utils/schema';
+import dashboardService from '@/services/dashboardService';
+import toast from 'react-hot-toast';
+import { getErrorMessage } from '@/utils/errorUtils';
+import Spinner from '@/components/loader/Spinner';
 
-const Security = () => {
+const Security = ({ token  }) => {
 
   const [twoFa, setTwoStepAuthEnabled] = useState(true);
   const [askToChangePassword, setAskToChangePassword] = useState(false);
+  const [loading, setLoading] = useState(false)
 
   return (
     <div className='sm:mr-16'>
@@ -16,11 +21,31 @@ const Security = () => {
       <Formik
         initialValues={{
           password: '',
-          current_password: '',
+          oldPassword: '',
           confirm_password: ''
         }}
         validationSchema={PasswordChangeSchema}
-        onSubmit={(values, actions) => {
+        onSubmit={async (values, actions) => {
+
+          const { confirm_password, ...data } = values;
+
+          setLoading(true);
+
+          try {
+
+            const response = await dashboardService.updatePassword(data, token);
+
+            toast.success(response?.message);
+            actions.resetForm();
+
+          } catch (error) {
+
+            const message = getErrorMessage(error)
+            toast.error(message);
+
+          } finally {
+            setLoading(false);
+          }
 
         }}
       >
@@ -36,14 +61,18 @@ const Security = () => {
 
                   <h1 className='text-blue font-semibold mb-5'>Update password</h1>
 
-                  <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Current Password" name="current_password" placeholder="Enter current password" />
+                  <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Current Password" name="oldPassword" placeholder="Enter current password" />
 
                   <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="New Password" name="password" placeholder="Enter new password" />
 
                   <CustomPassword className='rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Confirm New Password" name="confirm_password" placeholder="Confirm new password" />
 
-                  <Button type='submit' className='btn-blue w-full text-xs'>
-                    <EditIcon className='w-4 h-4' />
+                  <Button loading={loading} type='submit' className='btn-blue w-full text-xs'>
+                    {loading ? (
+                      <Spinner className='w-4 h-4' />
+                    ) : (
+                      <EditIcon className='w-4 h-4' />
+                    )}
                     <span className='text-xs'>Update Password</span>
                   </Button>
 
