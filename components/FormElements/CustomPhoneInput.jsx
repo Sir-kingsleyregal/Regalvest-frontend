@@ -3,7 +3,7 @@ import { useField } from 'formik';
 import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 
-function CustomPhoneInput({ label, className, ...props }) {
+function CustomPhoneInput({ label, className, disabled, ...props }) {
     const [field, meta, helpers] = useField(props);
 
     // Convert field.value to a string before passing it to PhoneInput
@@ -18,6 +18,7 @@ function CustomPhoneInput({ label, className, ...props }) {
         <div className="form-group mb-4">
             <label className="form-label text-xs  mb-1">{label}</label>
             <PhoneInput
+                disabled={disabled}
                 {...field}
                 value={valueAsString} // Use the converted value
                 onChange={handlePhoneChange}

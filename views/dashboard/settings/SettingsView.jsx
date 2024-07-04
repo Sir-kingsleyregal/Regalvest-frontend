@@ -3,7 +3,7 @@ import BreadChrumb from "@/components/dashboard/BreadChrumb";
 import Community from "@/components/dashboard/user/settings/Community";
 import FaqPage from "@/components/dashboard/user/settings/FaqPage";
 import General from "@/components/dashboard/user/settings/General/General";
-import KYC from "@/components/dashboard/user/settings/KYC";
+import KYC from "@/components/dashboard/user/settings/General/KYC";
 import Notifications from "@/components/dashboard/user/settings/Notification/Notifications";
 import Referral from "@/components/dashboard/user/settings/Referral";
 import Security from "@/components/dashboard/user/settings/Security";
@@ -67,7 +67,7 @@ export default function SettingsView({ session }) {
           {activeTab === 'account' && <General token={accessToken} user={user} />}
 
           {/* KYC */}
-          {activeTab === 'kyc' && <KYC /> }
+          {activeTab === 'kyc' && <KYC token={accessToken} /> }
 
           {/* SECURITY */}
           {activeTab === 'security' && <Security token={accessToken}/>}

@@ -1,0 +1,110 @@
+[
+    {
+        "name": "Trade",
+        "desc": "Invest in your future. Trade stocks with precision and control.",
+        "sub": [
+            {
+                "name": "Buy & Sell Assets",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Swap Coin",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Staking",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Lending",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Gift Cards",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "P2P",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            }
+        ]
+    },
+    {
+        "name": "Pay ",
+        "desc": "Invest in your future. Trade stocks with precision and control.",
+        "sub": [
+            {
+                "name": "Cards",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Bills & Utilities",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Remittance",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Merchants API",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Convert",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Betting",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            }
+        ]
+    },
+    {
+        "name": "Save ",
+        "desc": "Invest in your future. Trade stocks with precision and control.",
+        "sub": [
+            {
+                "name": "Cash",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "R-vest Vault",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "R-Safe",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Roll Dollar",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Regal-Grow",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            }
+        ]
+    }, 
+    {
+        "name": "Invest ",
+        "desc": "Invest in your future. Trade stocks with precision and control.",
+        "sub": [
+            {
+                "name": "Real Estate",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Stock",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Crypto",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            },
+            {
+                "name": "Agriculture",
+                "desc": "Invest in your future. Trade stocks with precision and control."
+            }
+        ]
+    }
+]

@@ -25,7 +25,7 @@ const ProfileImage = ({ setFieldValue }) => {
                 setPreview(reader.result);
             };
             reader.readAsDataURL(file);
-            setFieldValue('profileImage', file); // Set the value in Formik
+            setFieldValue('profile_image', file); // Set the value in Formik
         }
     };
 

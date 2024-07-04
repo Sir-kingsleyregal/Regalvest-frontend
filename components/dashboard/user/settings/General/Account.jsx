@@ -1,14 +1,18 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Form, Formik } from "formik";
 import * as Yup from 'yup';
 import CustomInput from '@/components/FormElements/CustomInput';
 import CustomPhoneInput from '@/components/FormElements/CustomPhoneInput';
-import CustomPassword from '@/components/FormElements/CustomPassword';
 import Button from '@/components/ui/buttons/Button';
 import EditIcon from '@/components/icons/EditIcon';
 import ProfileImage from './ProfileImage';
+import { getErrorMessage } from '@/utils/errorUtils';
+import toast from 'react-hot-toast';
+import { uploadFiles } from '@/lib';
+import dashboardService from '@/services/dashboardService';
+import Spinner from '@/components/loader/Spinner';
 
-const Account = () => {
+const Account = ({ user, token }) => {
 
     const validationSchema = Yup.object().shape({
         name: Yup.string().required('Name is required'),
@@ -16,19 +20,51 @@ const Account = () => {
         phone: Yup.string().required('Phone number is required')
     });
 
+    const [loading, setLoading] = useState(false)
+
     return (
         <div className='w-full'>
 
             <Formik
                 initialValues={{
-                    name: '',
-                    email: '',
-                    phone: '',
-                    profileImage: null
+                    name: user?.name || '',
+                    email: user?.email || '',
+                    phone: user?.phone || '',
+                    profile_image: null
                 }}
                 validationSchema={validationSchema}
-                onSubmit={(values, actions) => {
-                    console.log(values);
+                onSubmit={async (values, actions) => {
+
+                    setLoading(true)
+
+                    try {
+
+                        let cleanImageUrl = null;
+
+                        if (values.profile_image) {
+                            cleanImageUrl = await uploadFiles(values.profile_image, token);
+                        }
+
+                        const { profile_image, email, ...filteredValues } = values;
+
+                        const data = {
+                            ...filteredValues,
+                            ...(cleanImageUrl && { url: cleanImageUrl[0] })
+                        };
+
+                        const response = await dashboardService.updateProfile(data, token);
+                        console.log(response);
+                        // toast.success(response?.message)
+
+                    } catch (error) {
+                        
+                        const message = getErrorMessage(error);
+                        toast.error(message);
+
+                    } finally {
+                        setLoading(false);
+                    }
+
                 }}
             >
                 {({ values, setFieldValue, errors, touched }) => (
@@ -51,14 +87,18 @@ const Account = () => {
 
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-x-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-1 gap-x-4">
 
-                                <CustomInput className='py-2 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Email*" name="email" type="email" />
+                                <CustomInput className='py-2 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Email*" name="email" type="email" disabled />
 
                             </div>
 
-                            <Button type='submit' className='btn-blue mt-5'>
-                                <EditIcon className='w-4 h-4' />
+                            <Button disabled={loading} type='submit' className='btn-blue mt-5'>
+                                {loading ? (
+                                    <Spinner className='w-4 h-4' />
+                                ) : (
+                                    <EditIcon className='w-4 h-4' />
+                                )}
                                 <span>Edit profile</span>
                             </Button>
 
@@ -69,7 +109,7 @@ const Account = () => {
             </Formik>
 
 
-        </div>
+        </div >
     )
 }
 

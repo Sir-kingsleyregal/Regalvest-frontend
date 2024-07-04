@@ -1,0 +1,37 @@
+[
+    {
+        "name": "About",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/about"
+    },
+    {
+        "name": "News",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/news"
+    },
+    {
+        "name": "Blog",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/blog"
+    },
+    {
+        "name": "FAQ",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/faqs"
+    },
+    {
+        "name": "Affiliates",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/affiliates"
+    },
+    {
+        "name": "Careers",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/careers"
+    },
+    {
+        "name": "Help & Support",
+        "desc": "Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place.",
+        "link": "/help"
+    }
+]

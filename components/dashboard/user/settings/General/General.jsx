@@ -1,17 +1,17 @@
 import React from 'react'
 import Account from './Account'
-import KYC from '../KYC'
+import KYC from './KYC'
 import NextOfKin from './NextOfKin'
 
-const General = () => {
+const General = ({ user, token }) => {
   return (
     <div className="space-y-5">
 
-            <Account />
+            <Account user={user} token={token} />
 
-            <KYC />
+            <KYC user={user} token={token} />
 
-            <NextOfKin />
+            <NextOfKin token={token} />
         
     </div>
   )
