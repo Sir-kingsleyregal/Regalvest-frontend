@@ -1,26 +1,26 @@
 [
     {
-        "name": "Buy Asset",
-        "des": "Buy crypto with your local currency."
+        "name": "Buy & Sell Assets",
+        "des": "Buy and sell assets with ease. Invest, grow, and diversify your portfolio."
     },
     {
-        "name": "Set Asset",
-        "des": "Sell crypto with your local currency."
+        "name": "Gift Cards:",
+        "des": "Redeemable for millions of products, instant delivery."
     },
     {
         "name": "Swap Coins",
-        "des": "Exchange crypto for one another"
+        "des": "Swap, switch, and save. Effortless cryptocurrency exchange."
     },
     {
-        "name": "Gift Cards",
-        "des": "Sell Gift Cards"
+        "name": "Lending:",
+        "des": "Get instant access to cash. Fast, secure, and flexible loans."
     },
     {
-        "name": "Fiat Transfer",
-        "des": "Exchange traditional fiat currency"
+        "name": "Bills & Utilities",
+        "des": "Pay all in one place. Easy bill management and utility payments."
     },
     {
-        "name": "Loans",
-        "des": "Borrow funds for your needs & pay later."
+        "name": "Remittance:",
+        "des": "Transfer with care, transfer with ease. Global remittance made simple."
     }
 ]

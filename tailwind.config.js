@@ -20,10 +20,14 @@ module.exports = {
         "orange": "#F55425",
         "secondary": "#667085",
         "grayColor": "#F5F8FA",
+        'textColor': '#5E5F6E'
       },
       fontSize: {
         xs: '13px',
-      }
+      },
+      fontFamily: {
+        Llfga: ['Lufga'],
+      },
     },
   },
   plugins: [

@@ -13,13 +13,13 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      
+
       <head>
         <link rel="icon" href="/images/favicon.png" sizes="any" />
         <link rel="apple-touch-icon" href="/images/favicon.png" sizes="any" />
       </head>
 
-      <body className={`debug-screens custom-scrollbar `} >
+      <body className={`debug-screens custom-scrollbar`} >
         <AuthProvider session={session}>
           {children}
         </AuthProvider>

@@ -9,7 +9,7 @@ const DashboardLayout = ({ children }) => {
     const [open, setOpen] = useState(false);
 
     return (
-        <div className='m-0 text-base antialiased'>
+        <div className='m-0 text-base antialiased font-Llfga'>
 
             <SideBar open={open} setOpen={setOpen} />
 

@@ -2,7 +2,7 @@ import React from 'react';
 
 const Container = ({ children }) => {
     return (
-        <div className="max-w-7xl m-auto px-4 sm:px-8 md:px-12">
+        <div className="max-w-6xl m-auto px-4 sm:px-8 md:px-12">
             {children}
         </div>
     );
