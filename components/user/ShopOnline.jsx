@@ -2,6 +2,7 @@ import Container from '@/containers/Container'
 import React from 'react'
 import ButtonTwo from '../ui/buttons/ButtonTwo'
 import Image from 'next/image'
+import Link from 'next/link'
 
 const ShopOnline = () => {
 
@@ -18,14 +19,16 @@ const ShopOnline = () => {
                         Instantly generate a virtual card for online transactions, allowing you to shop safely and securely. Access your card details, expiration date, and security code in one convenient place.
                     </p>
 
-                    <ButtonTwo className='bg-black'>Explore the world of Regalvest</ButtonTwo>
+                    <Link href='/auth/signup'>
+                        <ButtonTwo className='bg-black'>Explore the world of Regalvest</ButtonTwo>
+                    </Link>
 
                 </div>
 
                 <div className="max-w-3xl lg:max-w-5xl m-auto relative">
 
                     <div className="">
-                        <Image src='/images/card_1.svg' width={700} height={400} className=' w-72 sm:w-[32rem] lg:w-auto'/>
+                        <Image src='/images/card_1.svg' width={700} height={400} className=' w-72 sm:w-[32rem] lg:w-auto' />
                     </div>
 
                     <div className="relative flex justify-end -mt-16 md:absolute md:bottom-0 md:right-0 lg:right-8 2xl:right-0">

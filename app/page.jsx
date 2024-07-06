@@ -1,10 +1,9 @@
 import Banner from '@/components/user/Banner';
 import Header from '@/components/user/nav/Header';
 import Container from '@/containers/Container';
-import { PaperAirplaneIcon, WalletIcon, GlobeAltIcon, ArrowLongRightIcon } from '@heroicons/react/24/outline';
+import { PaperAirplaneIcon, WalletIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
 import { CheckCircleIcon as CheckCircleIcon2 } from '@heroicons/react/24/outline';
 import assets from '@/jsons/assets'
 import features from '@/jsons/features'
@@ -100,7 +99,7 @@ export default function Home() {
 
               </div>
 
-              <Link href="">
+              <Link href="/auth/signup">
                 <ButtonTwo className='bg-black'>
                   Try Regalvest now
                 </ButtonTwo>
@@ -127,7 +126,7 @@ export default function Home() {
               <h3 className="text-2xl font-bold text-black lg:text-3xl pb-5 tracking-tight">Find the perfect trade solution to match your needs</h3>
 
               <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
-              Select from a diverse range of trade solutions, designed to help you navigate the markets with confidence and achieve your trading objectives.
+                Select from a diverse range of trade solutions, designed to help you navigate the markets with confidence and achieve your trading objectives.
               </p>
 
               <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
@@ -164,7 +163,7 @@ export default function Home() {
 
               </div>
 
-              <Link href="">
+              <Link href="/auth/signup">
                 <ButtonTwo className='bg-black'>
                   Try Regalvest now
                 </ButtonTwo>
@@ -232,7 +231,7 @@ export default function Home() {
 
               </div>
 
-              <Link href="">
+              <Link href="/auth/signup">
                 <ButtonTwo className='bg-black'>
                   Try Regalvest now
                 </ButtonTwo>
