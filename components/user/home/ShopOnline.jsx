@@ -1,6 +1,6 @@
 import Container from '@/containers/Container'
 import React from 'react'
-import ButtonTwo from '../ui/buttons/ButtonTwo'
+import ButtonTwo from '../../ui/buttons/ButtonTwo'
 import Image from 'next/image'
 import Link from 'next/link'
 

@@ -1,8 +1,8 @@
 import React from 'react';
 
-const Container = ({ children }) => {
+const Container = ({ children, width = "max-w-7xl" }) => {
     return (
-        <div className="max-w-6xl m-auto px-4 sm:px-8 md:px-12">
+        <div className={`mx-auto ${width} px-4 sm:px-6 lg:px-8`}>
             {children}
         </div>
     );

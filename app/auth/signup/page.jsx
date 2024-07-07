@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import React from 'react'
 
 export const metadata = {
-    title: "Sign up",
+    title: "Sign Up",
 };
 
 export default async function Page() {

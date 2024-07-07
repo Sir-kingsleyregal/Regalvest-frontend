@@ -20,14 +20,18 @@ export default async function RootLayout({ children }) {
       </head>
 
       <body className={`debug-screens custom-scrollbar`} >
+
         <AuthProvider session={session}>
           {children}
         </AuthProvider>
+
         <Toaster
           position="top-center"
           reverseOrder={false}
         />
+
       </body>
+
     </html>
   );
 }

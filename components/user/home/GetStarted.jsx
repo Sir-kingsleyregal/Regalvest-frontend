@@ -17,7 +17,7 @@ const GetStarted = () => {
 
                 </div>
 
-                <div className="max-w-3xl mx-auto mt-10">
+                <div className="max-w-3xl lg:max-w-5xl mx-auto mt-10">
 
                     <div className="flex flex-col md:flex-row items-center justify-between gap-x-10 gap-y-8 text-white">
 
@@ -26,7 +26,7 @@ const GetStarted = () => {
                             <div className="bg-white/10 p-8 rounded-full"></div>
 
                             <h2 className='text-sm text-white font-semibold'>Step 1</h2>
-                            <p className='text-[11px] text-white/60'>Access Regalvest on the web or download the “Regalvest” app on GooglePlay Store or the App Store.</p>
+                            <p className='text-[11px] sm:text-xs text-white/60'>Access Regalvest on the web or download the “Regalvest” app on GooglePlay Store or the App Store.</p>
 
                         </div>
 
@@ -40,7 +40,7 @@ const GetStarted = () => {
                             <div className="bg-white/10 p-8 rounded-full"></div>
 
                             <h2 className='text-sm text-white font-semibold'>Step 2</h2>
-                            <p className='text-[11px] text-white/60'>Verify your profile, and explore our extensive range of investment and savings options.</p>
+                            <p className='text-[11px] sm:text-xs text-white/60'>Verify your profile, and explore our extensive range of investment and savings options.</p>
 
                         </div>
 
@@ -52,7 +52,7 @@ const GetStarted = () => {
                             <div className="bg-white/10 p-8 rounded-full"></div>
 
                             <h2 className='text-sm text-white font-semibold'>Step 3</h2>
-                            <p className='text-[11px] text-white/60'>Fund your account and Voila! Easily invest in real estate, stocks, cryptos, agriculture, ETFs & more</p>
+                            <p className='text-[11px] sm:text-xs text-white/60'>Fund your account and Voila! Easily invest in real estate, stocks, cryptos, agriculture, ETFs & more</p>
 
                         </div>
 
