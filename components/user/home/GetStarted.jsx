@@ -21,7 +21,7 @@ const GetStarted = () => {
 
                     <div className="flex flex-col md:flex-row items-center justify-between gap-x-10 gap-y-8 text-white">
 
-                        <div className="inline-flex flex-col items-center text-center space-y-4 w-[70%]">
+                        <div className="inline-flex flex-col items-center text-center space-y-4 sm:w-[70%]">
 
                             <div className="bg-white/10 p-8 rounded-full"></div>
 
@@ -35,7 +35,7 @@ const GetStarted = () => {
 
 
 
-                        <div className="inline-flex flex-col items-center text-center space-y-4 w-[70%]">
+                        <div className="inline-flex flex-col items-center text-center space-y-4 sm:w-[70%]">
 
                             <div className="bg-white/10 p-8 rounded-full"></div>
 
@@ -47,7 +47,7 @@ const GetStarted = () => {
                         <ArrowLongRightIcon className='w-20 hidden md:block' />
                         <ArrowLongDownIcon className='h-8 block md:hidden' />
 
-                        <div className="inline-flex flex-col items-center text-center space-y-4 w-[70%]">
+                        <div className="inline-flex flex-col items-center text-center space-y-4 sm:w-[70%]">
 
                             <div className="bg-white/10 p-8 rounded-full"></div>
 

@@ -11,14 +11,9 @@ const Pagination = () => {
 
     return (
         <div className="max-w-screen-xl mx-auto">
-            <div className="flex justify-between items-center py-4">
+            <div className="flex justify-center items-center py-4">
 
-                <button type='button' className="flex items-center gap-2">
-                    <ArrowLeftIcon className="w-4 h-4 relative" />
-                    <h2 className="text-blue text-xs font-medium leading-tight">Prev</h2>
-                </button>
-
-                <div className="hidden sm:flex gap-0.5">
+                <div className="gap-0.5">
                     {[1, 2, 3, '...', 8, 9, 10].map((page, index) => (
                         <div
                             key={index}
@@ -33,11 +28,6 @@ const Pagination = () => {
                         </div>
                     ))}
                 </div>
-
-                <button type='button' className="flex items-center gap-2">
-                    <h2 className="text-blue text-xs font-medium leading-tight">Next</h2>
-                    <ArrowRightIcon className="w-4 h-4 relative" />
-                </button>
 
             </div>
         </div>
