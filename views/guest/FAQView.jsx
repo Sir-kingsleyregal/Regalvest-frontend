@@ -54,7 +54,7 @@ export default function FAQView() {
                 <Container>
 
                     <div className="justify-center mx-auto bg-white border border-[#E9ECF6] mb-3 md:mb-0 w-[100%] md:max-w-max p-1.5 rounded-lg">
-                        <div className="flex flex-wrap space-x-1">
+                        <div className="flex flex-wrap items-center justify-center space-x-1">
                             {statuses.map((status) => (
                                 <div
                                     key={status}
