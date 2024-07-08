@@ -5,6 +5,7 @@ import Footer from "@/components/user/Footer";
 import Header from "@/components/user/nav/Header";
 import Pagination from "@/components/user/news/Pagination";
 import Container from "@/containers/Container";
+import { useState } from "react";
 
 export default function FAQView() {
 
@@ -27,6 +28,19 @@ export default function FAQView() {
         console.log(value);
     }
 
+    const statuses = [
+        { name: 'All Categories', value: 'all' },
+        { name: 'Cryptocurrency', value: 'cypto' },
+        { name: 'Investment', value: 'investment' },
+        { name: 'Savings', value: 'savings' },
+        { name: 'Webinars', value: 'webinars' }
+    ];
+    const [activeTab, setActiveTab] = useState(statuses[0].value);
+
+    const handleTabClick = (status) => {
+        setActiveTab(status);
+    };
+
     return (
         <>
 
@@ -36,6 +50,23 @@ export default function FAQView() {
 
 
             <div className="py-8">
+
+                <div className="justify-center mx-auto bg-white border border-[#E9ECF6] mb-3 md:mb-0 w-[100%] md:max-w-max p-1.5 rounded-lg">
+                    <div className="flex flex-wrap space-x-1">
+                        {statuses.map((status) => (
+                            <div
+                                key={status}
+                                className={`cursor-pointer text-[12px] ${activeTab === status.value
+                                    ? 'bg-[#E0E5F2] text-primary font-semibold rounded-lg px-2 transition-all duration-300'
+                                    : 'bg-white text-black'
+                                    } px-2 py-2.5 transition-all duration-300 font-medium tracking-tight`}
+                                onClick={() => handleTabClick(status.value)}
+                            >
+                                {status.name.charAt(0).toUpperCase() + status.name.slice(1)}
+                            </div>
+                        ))}
+                    </div>
+                </div>
 
                 <div className="shadow  py-10 mt-10">
 
