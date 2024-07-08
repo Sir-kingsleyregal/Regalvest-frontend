@@ -53,6 +53,7 @@ export const ContactSchema = Yup.object().shape({
   message: Yup.string()
     .required('Message is required'),
   email: Yup.string().email('Email address is invalid').required('Email address is required'),
+  phone: Yup.string().required('Phone is required'),
 });
 
 export const savingsSchema = Yup.object().shape({

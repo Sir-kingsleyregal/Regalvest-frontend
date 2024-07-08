@@ -5,6 +5,7 @@ import CustomInput from '@/components/FormElements/CustomInput'
 import ButtonOne from '@/components/ui/buttons/ButtonOne'
 import TextArea from '@/components/FormElements/TextArea'
 import { ContactSchema } from '@/utils/schema'
+import ButtonTwo from '../ui/buttons/ButtonTwo'
 
 const ContactForm = () => {
 
@@ -16,7 +17,7 @@ const ContactForm = () => {
                 name: '',
                 email: '',
                 message: '',
-                question: '',
+                phone: '',
             }}
             validationSchema={ContactSchema}
             onSubmit={async (values, actions) => {
@@ -34,23 +35,15 @@ const ContactForm = () => {
 
                 <Form autoComplete='off'>
 
-                    <CustomInput label="Name*" name="name" type="text" placeholder="Enter name" />
+                    <CustomInput label="Full name*" name="name" type="text" placeholder="Enter your full name" />
 
-                    <CustomInput label="Email*" name="email" type="email" placeholder="Enter email address" />
+                    <CustomInput label="E-mail address*" name="email" type="email" placeholder="Enter email address" />
 
-                    <TextArea className='h-24' label="Planned business activities*" name="message" placeholder="Compose your message..." />
+                    <CustomInput label="Phone*" name="phone" type="tel" placeholder="Enter your phone number" />
 
-                    <TextArea className='h-24' label="Additional information or questions" name="question" placeholder="Compose your message..." />
+                    <TextArea className='h-24' label="Write us a message" name="message" placeholder="Type your message" />
 
-                    <ButtonOne
-                        type="submit"
-                        color="btn-blue"
-                        className="mt-8"
-                        loading={loading}
-                        iconColor='text-blue'
-                    >
-                        Submit
-                    </ButtonOne>
+                    <ButtonTwo className='bg-black w-full justify-center py-3'> Send </ButtonTwo>
 
                 </Form>
 

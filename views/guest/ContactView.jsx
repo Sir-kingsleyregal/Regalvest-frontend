@@ -1,3 +1,4 @@
+import ButtonTwo from '@/components/ui/buttons/ButtonTwo'
 import BreadCrumb from '@/components/user/BreadCrumb'
 import ContactForm from '@/components/user/ContactForm'
 import Footer from '@/components/user/Footer'
@@ -8,34 +9,44 @@ import Image from 'next/image'
 
 
 export default function ContactView() {
-    
+
     return (
         <>
 
             <Header />
 
-            <BreadCrumb title="Get in touch" desc="Lorem ipsum dolor sit amet consectetur eget odio tincidunt diam accumsan libero viverra a feugiat libero molestie aenean id scelerisque in integer." />
+            <BreadCrumb title="Get in touch" desc="Contact us to learn how we can help you succeed at Regalvest" />
 
             <Container>
 
-                <div className="my-16 sm:mx-auto sm:max-w-lg lg:max-w-max flex flex-col-reverse lg:flex-row gap-16">
+                <div className="my-16 sm:mx-auto lg:max-w-5xl flex flex-col-reverse lg:flex-row gap-10">
 
-                    <div className="lg:w-1/2">
-                        <Image src={ContactImage} height={660} width={514} className='object-fill' />
-                    </div>
+                    <div className="lg:w-1/2 flex">
 
-                    <div className="lg:w-1/2 tracking-tight">
+                        <div className="bg-primary rounded-2xl p-10 relative overflow-hidden">
 
-                        <div className="mb-7">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium text-blue">Schedule a counsultation</h2>
-                            <p className="text-sm md:text-base text-dark pt-3">Book a free, no-obligation consultation with our experts and Discuss your expansion plans and discover how we can help.</p>
+                            <h3 className="text-base text-white sm:text-lg lg:text-xl w-[70%] mb-8">
+                                A disruptive fintech ecosystem that aims to make trading, savings, investing, and digital payment more accessible and flexible.
+                            </h3>
+
+                            <ButtonTwo className="bg-black">Schedule a free call</ButtonTwo>
+
+                            <div className="absolute right-0 -bottom-10 hidden sm:block">
+                                <img src="/images/about_logo.svg" className="w-60 md:w-72 object-cover" alt="About Logo" />
+                            </div>
+
                         </div>
 
-                        <ContactForm />
+                    </div>
 
+                    <div className="lg:w-1/2 flex">
+                        <div className="tracking-tight flex-grow flex flex-col justify-between">
+                            <ContactForm />
+                        </div>
                     </div>
 
                 </div>
+
 
             </Container>
 
