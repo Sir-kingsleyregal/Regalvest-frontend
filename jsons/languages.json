@@ -4,15 +4,63 @@
         "shortname": "en"
     },
     {
-        "name": "Spanish",
-        "shortname": "es"
-    },
-    {
         "name": "French",
         "shortname": "fr"
     },
     {
+        "name": "Spanish",
+        "shortname": "es"
+    },
+    {
+        "name": "Arabic",
+        "shortname": "ar"
+    },
+    {
+        "name": "Russian",
+        "shortname": "ru"
+    },
+    {
+        "name": "Portuguese",
+        "shortname": "pt"
+    },
+    {
+        "name": "Indonesian",
+        "shortname": "id"
+    },
+    {
         "name": "German",
         "shortname": "de"
+    },
+    {
+        "name": "Japanese",
+        "shortname": "ja"
+    },
+    {
+        "name": "Bengali",
+        "shortname": "bn"
+    },
+    {
+        "name": "Italian",
+        "shortname": "it"
+    },
+    {
+        "name": "Hindi",
+        "shortname": "hi"
+    },
+    {
+        "name": "Urdu",
+        "shortname": "ur"
+    },
+    {
+        "name": "Korean",
+        "shortname": "ko"
+    },
+    {
+        "name": "Mandarin",
+        "shortname": "zh"
+    },
+    {
+        "name": "Nigerian Pidgin",
+        "shortname": "pcm"
     }
 ]
