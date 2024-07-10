@@ -55,7 +55,7 @@ const Header = () => {
                                     className="h-full max-w-full transition-all duration-200 ease-soft-in-out max-h-8 " />
                             </Link>
 
-                            <div className="hidden lg:flex lg:gap-x-4 xl:gap-x-6 text-sm font-medium">
+                            <div className="hidden lg:flex lg:gap-x-4 xl:gap-x-6 text-xs font-medium">
 
                                 <Link onMouseEnter={handleMegaMenuOpen} className="flex items-center gap-x-1 text-black hover:text-black/80" href="javascript:void(0)" >
                                     <span>Products</span>
@@ -67,7 +67,7 @@ const Header = () => {
                                     <ChevronDownIcon className="w-3.5 h-3.5" />
                                 </Link>
 
-                                <Link className="inline-block text-black hover:text-black/80" href="/about" >
+                                <Link className="inline-block text-black hover:text-black/80" href="/learn" >
                                     Learn
                                 </Link>
 
