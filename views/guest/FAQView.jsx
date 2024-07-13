@@ -1,5 +1,6 @@
 'use client';
 import Accordion from "@/components/Accordion";
+import GradientBackground from "@/components/GradientBackground";
 import BreadCrumb from "@/components/user/BreadCrumb";
 import Footer from "@/components/user/Footer";
 import Header from "@/components/user/nav/Header";
@@ -44,9 +45,13 @@ export default function FAQView() {
     return (
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <BreadCrumb title="Frequently asked questions" search={true} onSearchChange={handleSearchChange} />
+                <Header />
+
+                <BreadCrumb title="Frequently asked questions" search={true} onSearchChange={handleSearchChange} />
+
+            </GradientBackground>
 
 
             <div className="py-8">

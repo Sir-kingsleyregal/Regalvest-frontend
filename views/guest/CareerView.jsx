@@ -1,3 +1,4 @@
+import GradientBackground from "@/components/GradientBackground";
 import ButtonTwo from "@/components/ui/buttons/ButtonTwo";
 import BreadCrumb from "@/components/user/BreadCrumb";
 import Footer from "@/components/user/Footer";
@@ -12,9 +13,13 @@ export default function CareerView() {
     return (
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <BreadCrumb title="Join our amazing team" desc="Our creative, global team is passionate about building tools that make running and growing your finance easier. Come join us!" />
+                <Header />
+
+                <BreadCrumb title="Join our amazing team" desc="Our creative, global team is passionate about building tools that make running and growing your finance easier. Come join us!" />
+
+            </GradientBackground>
 
 
             <div className="py-16">

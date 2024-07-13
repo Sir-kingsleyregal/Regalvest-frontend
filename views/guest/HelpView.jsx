@@ -1,4 +1,5 @@
 import Accordion from "@/components/Accordion";
+import GradientBackground from "@/components/GradientBackground";
 import SearchIcon from "@/components/icons/SearchIcon";
 import ButtonTwo from "@/components/ui/buttons/ButtonTwo";
 import BreadCrumb from "@/components/user/BreadCrumb";
@@ -28,10 +29,13 @@ export default function HelpView() {
     return (
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <BreadCrumb title="How can we support you?" desc="Need assistance? We're here to help! Quickly get answers, report issues, and create a ticket. Our typical dispute resolution time is 1-2 hours. If it takes longer, our representative will keep you updated on your ticket's progress." />
+                <Header />
 
+                <BreadCrumb title="How can we support you?" desc="Need assistance? We're here to help! Quickly get answers, report issues, and create a ticket. Our typical dispute resolution time is 1-2 hours. If it takes longer, our representative will keep you updated on your ticket's progress." />
+
+            </GradientBackground>
 
             <div className="py-8">
 

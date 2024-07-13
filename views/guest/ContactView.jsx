@@ -1,3 +1,4 @@
+import GradientBackground from '@/components/GradientBackground'
 import ButtonTwo from '@/components/ui/buttons/ButtonTwo'
 import BreadCrumb from '@/components/user/BreadCrumb'
 import ContactForm from '@/components/user/ContactForm'
@@ -13,9 +14,13 @@ export default function ContactView() {
     return (
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <BreadCrumb title="Get in touch" desc="Contact us to learn how we can help you succeed at Regalvest" />
+                <Header />
+
+                <BreadCrumb title="Get in touch" desc="Contact us to learn how we can help you succeed at Regalvest" />
+
+            </GradientBackground>
 
             <Container>
 
