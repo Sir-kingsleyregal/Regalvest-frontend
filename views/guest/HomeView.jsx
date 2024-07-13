@@ -257,8 +257,8 @@ export default function HomeView() {
 
                     <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-12 gap-y-12 py-12">
 
-                        <div className="relative lg:w-[30%[">
-                            <Image className="w-80 lg:w-full" src="/images/04.png" alt="stats illustration" width="420" height="624" />
+                        <div className="relative lg:w-[30%">
+                            <Image className="w-full" src="/images/04.png" alt="stats illustration" width="420" height="624" />
                         </div>
 
                         <div className="h-full lg:w-[60%]">

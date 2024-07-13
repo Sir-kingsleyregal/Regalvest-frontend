@@ -157,7 +157,7 @@ const Footer = () => {
                 </li>
 
                 <li>
-                  <Link href="/developer">Developer</Link>
+                  <Link href="/developers">Developers</Link>
                 </li>
 
                 <li>

@@ -38,7 +38,7 @@ const Header = () => {
     return (
         <div className="relative">
 
-            <header className="py-5 bg-grayColor">
+            <header className="py-5">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -71,11 +71,11 @@ const Header = () => {
                                     Learn
                                 </Link>
 
-                                <Link className="inline-block text-black hover:text-black/80" href="/news" >
+                                <Link className="inline-block text-black hover:text-black/80" href="/business" >
                                     Business
                                 </Link>
 
-                                <Link className="inline-block text-black hover:text-black/80" href="/faqs" >
+                                <Link className="inline-block text-black hover:text-black/80" href="/developers" >
                                     Developers
                                 </Link>
 
