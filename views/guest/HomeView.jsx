@@ -14,15 +14,20 @@ import ListIcon from '@/components/icons/ListIcon';
 import ButtonTwo from '@/components/ui/buttons/ButtonTwo';
 import GetStarted from '@/components/user/home/GetStarted';
 import ShopOnline from '@/components/user/home/ShopOnline';
+import GradientBackground from '@/components/GradientBackground';
 
 export default function HomeView() {
 
     return (
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <Banner />
+                <Header />
+
+                <Banner />
+
+            </GradientBackground>
 
             <div className="bg-blue py-10">
 

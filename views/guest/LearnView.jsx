@@ -1,4 +1,5 @@
 'use client'
+import GradientBackground from "@/components/GradientBackground";
 import SearchIcon from "@/components/icons/SearchIcon";
 import Footer from "@/components/user/Footer";
 import Header from "@/components/user/nav/Header";
@@ -25,10 +26,7 @@ export default function LearnView() {
 
         <>
 
-            <div style={{
-                background: 'linear-gradient(180deg, #F1EBFF -48.14%, #FFFFFF 167.1%)',
-                width: '100%'
-            }}>
+            <GradientBackground>
 
                 <Header />
 
@@ -49,7 +47,7 @@ export default function LearnView() {
 
                 </Container>
 
-            </div>
+            </GradientBackground>
 
             <Container width="max-w-5xl">
 

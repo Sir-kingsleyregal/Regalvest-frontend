@@ -1,4 +1,5 @@
 import Accordion from '@/components/Accordion'
+import GradientBackground from '@/components/GradientBackground'
 import ButtonTwo from '@/components/ui/buttons/ButtonTwo'
 import BreadCrumb from '@/components/user/BreadCrumb'
 import Footer from '@/components/user/Footer'
@@ -31,9 +32,11 @@ const AffiliatesView = () => {
     return (
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <BreadCrumb title="Become an affiliate partner" desc="Join us in launching our revolutionary financial super app to the global community, and earn rewards by sharing Regalvest with your network. Terms and conditions apply." />
+                <BreadCrumb title="Become an affiliate partner" desc="Join us in launching our revolutionary financial super app to the global community, and earn rewards by sharing Regalvest with your network. Terms and conditions apply." />
+
+            </GradientBackground>
 
             <div className='bg-[#f7f7f7] mb-12'>
 

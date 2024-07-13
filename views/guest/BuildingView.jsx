@@ -1,3 +1,4 @@
+import GradientBackground from "@/components/GradientBackground";
 import Footer from "@/components/user/Footer";
 import Header from "@/components/user/nav/Header";
 import Container from "@/containers/Container";
@@ -9,9 +10,9 @@ export default function BuildingView() {
 
         <>
 
-            <Header />
+            <GradientBackground>
 
-            <div style={{ background: 'linear-gradient(180deg, #F1EBFF -48.14%, #FFFFFF 100%)' }}>
+                <Header />
 
                 <Container>
 
@@ -41,7 +42,7 @@ export default function BuildingView() {
 
                 </Container>
 
-            </div>
+            </GradientBackground>
 
             <Footer />
 

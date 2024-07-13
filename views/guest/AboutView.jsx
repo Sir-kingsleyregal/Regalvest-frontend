@@ -7,16 +7,21 @@ import Image from 'next/image';
 import React from 'react'
 import PlayStore from '@/public/images/play_store.svg'
 import AppStore from '@/public/images/app_store.svg'
+import GradientBackground from '@/components/GradientBackground';
 
 export default function AboutView() {
 
     return (
         <>
 
-            <Header />
+            <GradientBackground>
+
+                <Header />
 
 
-            <BreadCrumb title="Discover a better way to manage your money" desc="Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place." />
+                <BreadCrumb title="Discover a better way to manage your money" desc="Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place." />
+
+            </GradientBackground>
 
             <div className="bg-white pb-12 pt-8">
 

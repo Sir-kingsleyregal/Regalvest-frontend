@@ -15,7 +15,7 @@ const BreadCrumb = ({ title, desc, search, onSearchChange }) => {
   };
 
   return (
-    <div className="bg-grayColor py-10 md:py-16">
+    <div className="py-10 md:py-16">
       <div className="w-[80%] sm:max-w-2xl mx-auto text-center space-y-5">
         <h3 className="text-xl sm:text-2xl font-bold text-black lg:text-5xl tracking-tight">{title}</h3>
         {search ? (
