@@ -47,7 +47,7 @@ export default function LearnView() {
                             <Image src='/images/learn.png' width={1000} height={500} alt="Learn" className="rounded-xl h-full w-full" />
 
                             <div className="absolute inset-0 flex items-center justify-center">
-                                <div className="flex items-center justify-center w-12 h-12 bg-pirmary/rounded-full">
+                                <div className="flex items-center justify-center w-12 h-12 bg-white rounded-full">
                                     <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M3.23492 12.8405C2.0319 13.7196 0.339844 12.8604 0.339844 11.3704V1.9651C0.339844 0.475097 2.0319 -0.384105 3.23492 0.495024L9.6701 5.19766C10.6654 5.92501 10.6654 7.41047 9.6701 8.13782L3.23492 12.8405Z" fill="#18181B" />
                                     </svg>

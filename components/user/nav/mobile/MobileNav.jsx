@@ -133,13 +133,13 @@ const MobileNav = ({ open, setOpen }) => {
                             <div className="-my-2 flex flex-col gap-y-3">
 
                                 <Link href='/auth/signin'>
-                                    <ButtonTwo className='bg-black w-full justify-between py-3.5'>
+                                    <ButtonTwo className='bg-black w-full justify-center py-2.5'>
                                         Sign In
                                     </ButtonTwo>
                                 </Link>
 
                                 <Link href="/auth/signup">
-                                    <ButtonTwo className='bg-primary w-full justify-between py-3.5'>
+                                    <ButtonTwo className='bg-primary w-full justify-center py-2.5'>
                                         Get Started
                                     </ButtonTwo>
                                 </Link>

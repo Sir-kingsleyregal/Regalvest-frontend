@@ -17,8 +17,8 @@ const Pagination = () => {
                     {[1, 2, 3, '...', 8, 9, 10].map((page, index) => (
                         <div
                             key={index}
-                            className={`w-8 h-8 ${page === '...' ? 'hidden sm:inline-flex' : 'inline-flex'
-                                } ${isPageActive(page) ? 'bg-purple-50' : ''} rounded-lg cursor-pointer justify-center items-center flex`}
+                            className={`w-8 h-8 ${page === '...' ? 'inline-flex' : 'inline-flex'
+                                } ${isPageActive(page) ? 'bg-purple-100' : ''} rounded-lg cursor-pointer justify-center items-center flex`}
                         >
                             <div className={`flex-grow flex-shrink flex-basis-0 self-stretch p-3 rounded-lg justify-center items-center inline-flex`}>
                                 <div className={`text-${isPageActive(page) ? 'primary' : 'gray'}-500 text-xs leading-tight`}>

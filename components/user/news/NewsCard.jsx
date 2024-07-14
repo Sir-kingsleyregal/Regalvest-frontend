@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 
-const NewsCard = ({ item }) => {
+const NewsCard = ({ item, className }) => {
     
     return (
         <div className='flex flex-col'>
@@ -9,7 +9,7 @@ const NewsCard = ({ item }) => {
             <div className="flex items-center justify-center relative">
 
                 <Image
-                    className="rounded-lg h-52 sm:h-48 shadow-transparent object-cover transition-shadow duration-300"
+                    className={`rounded-lg ${className} h-48 sm:h-40 shadow-transparent object-cover transition-shadow duration-300`}
                     src={item.image}
                     alt="Blog"
                     loading="lazy"

@@ -1,8 +1,8 @@
 'use client'
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
+import React, {useRef, useState } from "react";
+import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import MobileNav from "./mobile/MobileNav";
 import ProductMegaMenu from "./megamenu/ProductMegaMenu";
 import CountryDropdown from "../CountryDropdown";
