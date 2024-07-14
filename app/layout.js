@@ -16,6 +16,7 @@ export default async function RootLayout({ children }) {
 
       <head>
         <link rel="icon" href="/images/favicon.png" sizes="any" />
+        <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
         <link rel="apple-touch-icon" href="/images/favicon.png" sizes="any" />
       </head>
 
