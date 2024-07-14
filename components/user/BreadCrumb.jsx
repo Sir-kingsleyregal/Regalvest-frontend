@@ -1,8 +1,9 @@
 'use client'
 import React, { useState } from 'react'
 import SearchIcon from "@/components/icons/SearchIcon";
+import Link from 'next/link';
 
-const BreadCrumb = ({ title, desc, search, onSearchChange }) => {
+const BreadCrumb = ({ title, items, desc, search, onSearchChange }) => {
 
   const [searchValue, setSearchValue] = useState('');
 
@@ -15,8 +16,24 @@ const BreadCrumb = ({ title, desc, search, onSearchChange }) => {
   };
 
   return (
-    <div className="py-10">
+    <div className="pb-10 pt-8">
       <div className="w-[90%] sm:max-w-2xl mx-auto text-center space-y-4">
+
+        <nav aria-label="breadcrumb" className="m-auto text-center">
+          <ol className="flex justify-center items-center text-xs font-semibold">
+            {items?.map((item, index) => (
+              <li key={index} className="flex items-center">
+                <Link href={item.href}>
+                  <span className="text-primary">{item.label}</span>
+                </Link>
+                {index < items.length - 1 && (
+                  <span className="mx-3 text-primary">•</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         <h3 className="text-2xl md:text-3xl font-bold text-black lg:text-4xl tracking-tight">{title}</h3>
         {search ? (
           <div className="sm:w-[90%] mx-auto relative">
@@ -35,6 +52,7 @@ const BreadCrumb = ({ title, desc, search, onSearchChange }) => {
         ) : (
           <p className="text-xs leading-5 sm:text-sm sm:leading-6 text-dark">{desc}</p>
         )}
+
       </div>
     </div>
   )

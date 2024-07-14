@@ -10,6 +10,11 @@ export default function CareerView() {
 
     const items = [1, 2, 3];
 
+    const breadcrumbItems = [
+        { label: 'Company', href: '#' },
+        { label: 'Career', href: '#' },
+    ];
+
     return (
         <>
 
@@ -17,7 +22,7 @@ export default function CareerView() {
 
                 <Header />
 
-                <BreadCrumb title="Join our amazing team" desc="Our creative, global team is passionate about building tools that make running and growing your finance easier. Come join us!" />
+                <BreadCrumb items={breadcrumbItems} title="Join our amazing team" desc="Our creative, global team is passionate about building tools that make running and growing your finance easier. Come join us!" />
 
             </GradientBackground>
 

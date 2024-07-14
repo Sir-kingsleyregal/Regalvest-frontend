@@ -5,11 +5,15 @@ import ContactForm from '@/components/user/ContactForm'
 import Footer from '@/components/user/Footer'
 import Header from '@/components/user/nav/Header'
 import Container from '@/containers/Container'
-import ContactImage from '@/public/images/contact.svg'
-import Image from 'next/image'
 
 
 export default function ContactView() {
+
+    const breadcrumbItems = [
+        { label: 'Company', href: '#' },
+        { label: 'Help & Support', href: '/help' },
+        { label: 'Contact', href: '#' },
+    ];
 
     return (
         <>
@@ -18,7 +22,7 @@ export default function ContactView() {
 
                 <Header />
 
-                <BreadCrumb title="Get in touch" desc="Contact us to learn how we can help you succeed at Regalvest" />
+                <BreadCrumb items={breadcrumbItems} title="Get in touch" desc="Contact us to learn how we can help you succeed at Regalvest" />
 
             </GradientBackground>
 

@@ -42,6 +42,12 @@ export default function FAQView() {
         setActiveTab(status);
     };
 
+    const breadcrumbItems = [
+        { label: 'Company', href: '#' },
+        { label: 'FAQs', href: '#' },
+        { label: 'All Categories', href: '#' },
+    ];
+
     return (
         <>
 
@@ -49,7 +55,7 @@ export default function FAQView() {
 
                 <Header />
 
-                <BreadCrumb title="Frequently asked questions" search={true} onSearchChange={handleSearchChange} />
+                <BreadCrumb items={breadcrumbItems} title="Frequently asked questions" search={true} onSearchChange={handleSearchChange} />
 
             </GradientBackground>
 

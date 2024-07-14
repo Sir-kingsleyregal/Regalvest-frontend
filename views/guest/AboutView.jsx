@@ -11,6 +11,11 @@ import GradientBackground from '@/components/GradientBackground';
 
 export default function AboutView() {
 
+    const breadcrumbItems = [
+        { label: 'Company', href: '#' },
+        { label: 'About Us', href: '#' },
+    ];
+
     return (
         <>
 
@@ -18,8 +23,7 @@ export default function AboutView() {
 
                 <Header />
 
-
-                <BreadCrumb title="Discover a better way to manage your money" desc="Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place." />
+                <BreadCrumb items={breadcrumbItems} title="Discover a better way to manage your money" desc="Regalvest: Smart finance made easy. Spend, send, save, and more - all in one place." />
 
             </GradientBackground>
 

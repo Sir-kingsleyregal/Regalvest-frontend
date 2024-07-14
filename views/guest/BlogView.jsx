@@ -13,6 +13,11 @@ export default function BlogView() {
 
     const additionalItems = blogs.length > 1 ? blogs.slice(0, 3) : [];
 
+    const breadcrumbItems = [
+        { label: 'Company', href: '#' },
+        { label: 'Blog', href: '#' },
+    ];
+
     return (
 
         <>
@@ -21,7 +26,7 @@ export default function BlogView() {
 
                 <Header />
 
-                <BreadCrumb title='Keep up to date with our articles' desc="Our blog is more than just a collection of articles; it's a boundless realm where ideas, stories, and experiences come to life." />
+                <BreadCrumb items={breadcrumbItems} title='Keep up to date with our articles' desc="Our blog is more than just a collection of articles; it's a boundless realm where ideas, stories, and experiences come to life." />
 
             </GradientBackground>
 

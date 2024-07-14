@@ -26,6 +26,11 @@ export default function HelpView() {
         }
     ];
 
+    const breadcrumbItems = [
+        { label: 'Company', href: '#' },
+        { label: 'Help & Support', href: '#' },
+    ];
+
     return (
         <>
 
@@ -33,7 +38,7 @@ export default function HelpView() {
 
                 <Header />
 
-                <BreadCrumb title="How can we support you?" desc="Need assistance? We're here to help! Quickly get answers, report issues, and create a ticket. Our typical dispute resolution time is 1-2 hours. If it takes longer, our representative will keep you updated on your ticket's progress." />
+                <BreadCrumb items={breadcrumbItems} title="How can we support you?" desc="Need assistance? We're here to help! Quickly get answers, report issues, and create a ticket. Our typical dispute resolution time is 1-2 hours. If it takes longer, our representative will keep you updated on your ticket's progress." />
 
             </GradientBackground>
 
