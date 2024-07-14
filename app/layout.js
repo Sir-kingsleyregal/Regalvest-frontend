@@ -4,6 +4,10 @@ import { Toaster } from 'react-hot-toast'
 import { getServerSession } from 'next-auth';
 import { AuthProvider } from '@/lib';
 import seoMeta from '@/lib/seoMeta';
+import InternetCheck from '@/utils/InternentCheck';
+import NextTopLoader from 'nextjs-toploader';
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 export const metadata = seoMeta(0)
 
@@ -23,7 +27,13 @@ export default async function RootLayout({ children }) {
       <body className={`debug-screens custom-scrollbar`} >
 
         <AuthProvider session={session}>
+          <NextTopLoader
+            color="#8C48EC"
+          />
           {children}
+          <InternetCheck />
+          <Analytics />
+          <SpeedInsights />
         </AuthProvider>
 
         <Toaster
