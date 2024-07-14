@@ -6,6 +6,9 @@ import Header from "@/components/user/nav/Header";
 import Container from "@/containers/Container";
 import Image from "next/image";
 import { useState } from "react";
+import { EachElement } from "@/utils/Each";
+import blogs from '@/jsons/blog'
+import NewsCard from "@/components/user/news/NewsCard";
 
 export default function LearnView() {
 
@@ -39,9 +42,20 @@ export default function LearnView() {
 
                         <p className="text-xs sm:text-sm text-textColor pt-5 tracking-tight">Regalvest is shaping a new lifestyles with a focus on revolutionising real estate and digital assets trading using sustainable methods.</p>
 
-                        <div className="mt-10 bg-primary/5 border-primary/10 rounded-xl p-3 m-auto flex items-center justify-center">
-                            <Image src='/images/learn.png' width={1000} height={500} alt="Learn" className="rounded-xl" />
+                        <div className="relative mt-10 bg-primary/5 border-primary/10 rounded-xl p-3 m-auto flex items-center justify-center">
+
+                            <Image src='/images/learn.png' width={1000} height={500} alt="Learn" className="rounded-xl h-full w-full" />
+
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="flex items-center justify-center w-12 h-12 bg-pirmary/rounded-full">
+                                    <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3.23492 12.8405C2.0319 13.7196 0.339844 12.8604 0.339844 11.3704V1.9651C0.339844 0.475097 2.0319 -0.384105 3.23492 0.495024L9.6701 5.19766C10.6654 5.92501 10.6654 7.41047 9.6701 8.13782L3.23492 12.8405Z" fill="#18181B" />
+                                    </svg>
+                                </div>
+                            </div>
+
                         </div>
+
 
                     </div>
 
@@ -93,6 +107,69 @@ export default function LearnView() {
                 </div>
 
             </Container>
+
+            <div className="mt-8">
+
+                {/* RECENT POSTS */}
+
+                <Container>
+
+                    <div className="bg-white">
+
+                        <h2 className="text-lg mb-6 font-semibold tracking-tight">Recet Posts</h2>
+
+                        <div className="grid sm:grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3 xl:grid-cols-4 mb-10">
+
+                            <EachElement of={blogs} render={(item, index) => (
+                                <NewsCard item={item} />
+                            )} />
+
+                        </div>
+
+                    </div>
+
+                </Container>
+
+                <GradientBackground>
+
+                    <div className="py-8">
+
+                        <Container>
+
+                            {/* WEBINARS */}
+                            <div className="mb-10 border-b">
+                                <h2 className="text-lg mb-6 font-semibold tracking-tight">Webinars</h2>
+
+                                <div className="grid sm:grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3 xl:grid-cols-4 mb-10">
+
+                                    <EachElement of={blogs} render={(item, index) => (
+                                        <NewsCard item={item} />
+                                    )} />
+
+                                </div>
+                            </div>
+
+                            {/* STOCK AND CRYPTO */}
+                            <div className="">
+                                <h2 className="text-lg mb-6 font-semibold tracking-tight">Cryptocurrency and Stocks</h2>
+
+                                <div className="grid sm:grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3 xl:grid-cols-4 mb-10">
+
+                                    <EachElement of={blogs} render={(item, index) => (
+                                        <NewsCard item={item} />
+                                    )} />
+
+                                </div>
+                            </div>
+
+                        </Container>
+
+                    </div>
+
+                </GradientBackground>
+
+            </div>
+
 
             <Footer />
 

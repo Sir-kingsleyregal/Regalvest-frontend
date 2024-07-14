@@ -1,32 +1,45 @@
 import React from 'react'
-import Badge from '@/components/user/Badge'
-import { ArrowUpRightIcon } from '@heroicons/react/24/outline'
+import Image from 'next/image'
 
 const NewsCard = ({ item }) => {
+    
     return (
         <div className='flex flex-col'>
 
-            <img class="rounded shadow-2xl h-44 shadow-transparent transition-shadow duration-300" src="https://ampire.netlify.app/images/blog/blog-cover.webp" alt="abstract background" loading="lazy" width="1556" height="778" />
+            <div className="flex items-center justify-center relative">
+
+                <Image
+                    className="rounded-lg h-52 sm:h-48 shadow-transparent object-cover transition-shadow duration-300"
+                    src={item.image}
+                    alt="Blog"
+                    loading="lazy"
+                    width="1556"
+                    height="778"
+                />
+
+                {item?.video && (
+                    <div className="absolute inset-0 flex items-center justify-center cursor-pointer">
+                        <div className="flex items-center justify-center w-12 h-12 md:w-10 md:h-10 bg-white rounded-full">
+                            <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3.23492 12.8405C2.0319 13.7196 0.339844 12.8604 0.339844 11.3704V1.9651C0.339844 0.475097 2.0319 -0.384105 3.23492 0.495024L9.6701 5.19766C10.6654 5.92501 10.6654 7.41047 9.6701 8.13782L3.23492 12.8405Z" fill="#18181B" />
+                            </svg>
+
+                        </div>
+                    </div>
+                )}
+
+            </div>
 
             <div className="pt-4 space-y-1.5 tracking-tight">
 
                 <h4 className="text-xs text-primary font-medium"> {item.author} • {item.date} </h4>
 
-                <div className="flex items-center justify-between w-full gap-x-5">
-                    <h1 className="text-base font-semibold overflow-hidden line-clamp-1 leading-5">
-                        {item.title}
-                    </h1>
-                    <ArrowUpRightIcon className='min-w-3 h-3 text-black' />
-                </div>
+                <h1 className="text-base font-semibold overflow-hidden line-clamp-2 leading-6">
+                    {item.title}
+                </h1>
 
-                <p className="text-xs text-dark overflow-hidden line-clamp-2"> {item.desc} </p>
+                <p className="text-xs text-dark overflow-hidden line-clamp-3"> {item.desc} </p>
 
-            </div>
-
-            <div className="flex space-x-2 mt-5">
-                <Badge text="Product" color="product" />
-                <Badge text="Research" color="research" />
-                <Badge text="Frameworks" color="frameworks" />
             </div>
 
         </div>

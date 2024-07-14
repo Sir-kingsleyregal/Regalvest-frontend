@@ -2,8 +2,10 @@
     {
         "author": "Demi Wilkinson",
         "date": "2022-01-16",
-        "title": "PM Mental Models ",
+        "image": "/images/blog.png",
+        "title": "First 3 Things You Should Know Before Getting Into Crypto ",
         "desc": "Mental models are simple expressions of complex processes or relationships. Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationships",
+        "video": true,
         "tags": [
             "Product",
             "Research",
@@ -13,8 +15,9 @@
     {
         "author": "Alex Johnson",
         "date": "2022-02-10",
-        "title": "Understanding Agile",
-        "desc": "A comprehensive guide to agile methodologies and their applications.",
+        "image": "/images/blog_3.png",
+        "title": "First 3 Things You Should Know Before Getting Into Crypto",
+        "desc": "Mental models are simple expressions of complex processes or relationships. Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationships",
         "tags": [
             "Agile",
             "Project Management",
@@ -24,8 +27,10 @@
     {
         "author": "Samantha Lee",
         "date": "2022-03-05",
-        "title": "UX Design Principles",
-        "desc": "Key principles and best practices for effective UX design.",
+        "video": true,
+        "image": "/images/blog_2.png",
+        "title": "First 3 Things You Should Know Before Getting Into Crypto",
+        "desc": "Mental models are simple expressions of complex processes or relationships. Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationships",
         "tags": [
             "UX Design",
             "User Experience",
@@ -35,100 +40,13 @@
     {
         "author": "Michael Brown",
         "date": "2022-04-18",
-        "title": "Intro to Machine Learning",
-        "desc": "An introduction to machine learning concepts and techniques.",
+        "image": "/images/blog_3.png",
+        "title": "First 3 Things You Should Know Before Getting Into Crypto",
+        "desc": "Mental models are simple expressions of complex processes or relationships. Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationships Mental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationshipsMental models are simple expressions of complex processes or relationships",
         "tags": [
             "Machine Learning",
             "AI",
             "Data Science"
-        ]
-    },
-    {
-        "author": "Emily Davis",
-        "date": "2022-05-22",
-        "title": "React for Beginners",
-        "desc": "A beginner's guide to building web applications with React.",
-        "tags": [
-            "React",
-            "JavaScript",
-            "Web Development"
-        ]
-    },
-    {
-        "author": "Chris Martinez",
-        "date": "2022-06-15",
-        "title": "Cybersecurity Basics",
-        "desc": "Essential cybersecurity practices to protect your digital life.",
-        "tags": [
-            "Cybersecurity",
-            "Information Security",
-            "Technology"
-        ]
-    },
-    {
-        "author": "Laura Wilson",
-        "date": "2022-07-09",
-        "title": "Data Visualization Tips",
-        "desc": "Tips and tools for creating effective data visualizations.",
-        "tags": [
-            "Data Visualization",
-            "Data Science",
-            "Analytics"
-        ]
-    },
-    {
-        "author": "James Taylor",
-        "date": "2022-08-14",
-        "title": "Cloud Computing 101",
-        "desc": "An overview of cloud computing and its benefits.",
-        "tags": [
-            "Cloud Computing",
-            "AWS",
-            "Azure"
-        ]
-    },
-    {
-        "author": "Olivia Martinez",
-        "date": "2022-09-19",
-        "title": "Effective Remote Work",
-        "desc": "Strategies and tools for working effectively from home.",
-        "tags": [
-            "Remote Work",
-            "Productivity",
-            "Work From Home"
-        ]
-    },
-    {
-        "author": "Ethan Anderson",
-        "date": "2022-10-21",
-        "title": "Blockchain Basics",
-        "desc": "Understanding the basics of blockchain technology.",
-        "tags": [
-            "Blockchain",
-            "Cryptocurrency",
-            "Technology"
-        ]
-    },
-    {
-        "author": "Sophia Roberts",
-        "date": "2022-11-11",
-        "title": "SEO Best Practices",
-        "desc": "Best practices for optimizing your website for search engines.",
-        "tags": [
-            "SEO",
-            "Digital Marketing",
-            "Content Strategy"
-        ]
-    },
-    {
-        "author": "William Clark",
-        "date": "2022-12-05",
-        "title": "Introduction to DevOps",
-        "desc": "An introduction to DevOps and its role in software development.",
-        "tags": [
-            "DevOps",
-            "Software Development",
-            "Continuous Integration"
         ]
     }
 ]
