@@ -46,7 +46,7 @@ const Footer = () => {
                   <EnvelopeOpenIcon className='w-6 h-6 text-white' />
                 </div>
 
-                <p className='text-white font-medium text-xs sm:text-sm'>Join our newsletter to stay up to date on features and releases.</p>
+                <p className='text-white font-medium text-xs sm:text-sm'>Subscribe to our newsletter to stay up to date on new features, announcements and more.</p>
 
               </div>
 
@@ -88,24 +88,24 @@ const Footer = () => {
                   className="h-full max-w-full transition-all duration-200 ease-soft-in-out max-h-10" />
               </Link>
 
-              <p className='text-xs md:text-sm text-white/90 lg:pt-4 font-light'>Make your complicated finance <br className='hidden lg:block' /> more simple.</p>
+              <p className='text-xs text-white/90 lg:pt-2 font-light leading-5'>Trade. Save. Pay. Invest.  Remit. Send. <br className='hidden lg:block' /> Watch. Play. Explore.  Regalvest is the <br className='hidden lg:block' /> super platform that does it all.</p>
 
-              <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-3 flex-wrap">
 
-                <Link href="#" className="inline-flex items-center justify-center p-2 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/instagram.svg' width={18} height={18} alt='Instagram' />
+                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
+                  <Image src='/images/media/instagram.svg' width={16} height={16} alt='Instagram' />
                 </Link>
 
-                <Link href="#" className="inline-flex items-center justify-center p-2 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/linkedin.svg' width={18} height={18} alt='Linkedin' />
+                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
+                  <Image src='/images/media/linkedin.svg' width={16} height={16} alt='Linkedin' />
                 </Link>
 
-                <Link href="#" className="inline-flex items-center justify-center p-2 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/facebook.svg' width={18} height={18} alt='Facebook' />
+                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
+                  <Image src='/images/media/facebook.svg' width={16} height={16} alt='Facebook' />
                 </Link>
 
-                <Link href="#" className="inline-flex items-center justify-center p-2 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/x.svg' width={18} height={18} alt='X' />
+                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
+                  <Image src='/images/media/x.svg' width={16} height={16} alt='X' />
                 </Link>
 
               </div>
@@ -144,7 +144,7 @@ const Footer = () => {
 
             <div className="w-full pt-2">
 
-              <h2 className="text-xs md:text-sm font-medium text-white mb-4">Others</h2>
+              <h2 className="text-xs md:text-sm font-medium text-white mb-4">Explore </h2>
 
               <ul className='text-white/50 space-y-3 font-light list-none text-xs'>
 
@@ -158,10 +158,6 @@ const Footer = () => {
 
                 <li>
                   <Link href="/developers">Developers</Link>
-                </li>
-
-                <li>
-                  <Link href="/help">Help & Support </Link>
                 </li>
 
               </ul>
@@ -188,16 +184,24 @@ const Footer = () => {
 
             <div className="w-full pt-2">
 
-              <h2 className="text-xs md:text-sm font-medium text-white mb-4">Contact</h2>
+              <h2 className="text-xs md:text-sm font-medium text-white mb-4">Support</h2>
 
               <ul className='text-white/50 space-y-3 font-light list-none text-xs'>
 
-                <li>
-                  <span className="font-semibold">Address:</span> <br /> Lorem ipsum dolor sit amet consectetur
+              <li>
+                  <Link href="/help">Help Center</Link>
+                </li>
+
+              <li>
+                  <Link href="/contact">Contact Support </Link>
+                </li>
+
+              <li>
+                  <Link href="/faqs">FAQ</Link>
                 </li>
 
                 <li>
-                  <span className="font-semibold">Email:</span> <br /> hello@regalvest.com
+                  <span className="font-semibold text-white">Email:</span> <br /> hello@regalvest.com
                 </li>
 
               </ul>

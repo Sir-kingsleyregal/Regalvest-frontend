@@ -22,7 +22,7 @@ export default function CareerView() {
 
                 <Header />
 
-                <BreadCrumb items={breadcrumbItems} title="Join our amazing team" desc="Our creative, global team is passionate about building tools that make running and growing your finance easier. Come join us!" />
+                <BreadCrumb items={breadcrumbItems} title="Fuel Your Passion. Embrace Your Craft. Join our amazing team." desc="As a unified team of innovative minds, we stay ahead of the curve, always pushing boundaries. Our mission is driven by a shared vision to create a financial system that empowers everyone globally, championing the democratization of wealth." />
 
             </GradientBackground>
 

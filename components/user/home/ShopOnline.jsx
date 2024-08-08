@@ -19,8 +19,8 @@ const ShopOnline = () => {
                         Instantly generate a virtual card for online transactions, allowing you to shop safely and securely. Access your card details, expiration date, and security code in one convenient place.
                     </p>
 
-                    <Link href='/auth/signup'>
-                        <ButtonTwo className='bg-black'>Explore the world of Regalvest</ButtonTwo>
+                    <Link href='#'>
+                        <ButtonTwo className='bg-black'>Coming Soon</ButtonTwo>
                     </Link>
 
                 </div>

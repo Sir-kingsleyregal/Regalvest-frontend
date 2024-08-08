@@ -1,66 +1,39 @@
 [
     {
-        "name": "English",
-        "shortname": "en"
+        "name": "Global",
+        "shortname": "Gl",
+        "icon": "/images/global.png"
     },
     {
-        "name": "French",
-        "shortname": "fr"
+        "name": "English",
+        "shortname": "en"
     },
     {
         "name": "Spanish",
         "shortname": "es"
     },
     {
-        "name": "Arabic",
-        "shortname": "ar"
-    },
-    {
-        "name": "Russian",
-        "shortname": "ru"
-    },
-    {
-        "name": "Portuguese",
-        "shortname": "pt"
-    },
-    {
-        "name": "Indonesian",
-        "shortname": "id"
+        "name": "Italian",
+        "shortname": "it"
     },
     {
         "name": "German",
         "shortname": "de"
     },
     {
-        "name": "Japanese",
-        "shortname": "ja"
+        "name": "French",
+        "shortname": "fr"
     },
     {
-        "name": "Bengali",
-        "shortname": "bn"
+        "name": "Swedish",
+        "shortname": "sv"
     },
     {
-        "name": "Italian",
-        "shortname": "it"
+        "name": "Danish",
+        "shortname": "da"
     },
     {
-        "name": "Hindi",
-        "shortname": "hi"
-    },
-    {
-        "name": "Urdu",
-        "shortname": "ur"
-    },
-    {
-        "name": "Korean",
-        "shortname": "ko"
-    },
-    {
-        "name": "Mandarin",
-        "shortname": "zh"
-    },
-    {
-        "name": "Nigerian Pidgin",
-        "shortname": "pcm"
+        "name": "Canadian",
+        "shortname": "ca"
     }
 ]

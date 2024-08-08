@@ -52,10 +52,10 @@ const AffiliatesView = () => {
 
                         <div className="h-full lg:w-[45%]">
 
-                            <h3 className="text-2xl sm:text-3xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Together we build an ecosystem for everything finance</h3>
+                            <h3 className="text-2xl sm:text-3xl font-bold text-black lg:text-4xl pb-5 tracking-tight sm:w-[80%]">Together we build an ecosystem for everything finance</h3>
 
-                            <p className="text-dark text-xs sm:text-sm pb-4 sm:w-[70%]">
-                                Earn passive income with Regalvest's Partners program. Receive payments for the next three years whenever your referrals complete a transaction on the platform."
+                            <p className="text-dark text-xs sm:text-sm pb-4 ">
+                                Create passive income through Regalvest affiliate program and start earning great commissions immediately. Whether you're a blogger, content creator, influencer, or simply love sharing great recommendations with your friends and community, you can start earning impressive commissions right away. Join our program today and turn your passion into profit by promoting Regalvest to your audience!
                             </p>
 
                             <ButtonTwo className='bg-black mt-3'>Try Regalvest now</ButtonTwo>
@@ -78,24 +78,25 @@ const AffiliatesView = () => {
 
                     <div className="max-w-lg m-auto text-center text-white">
 
-                        <h3 className="text-lg font-bold lg:text-3xl pb-3 tracking-tight">How to become an Affiliate</h3>
+                        <h3 className="text-lg font-bold lg:text-3xl pb-3 tracking-tight">Join the Regalvest Affiliate Revolution</h3>
 
                         <p className="text-[12px] sm:text-xs text-white/50 text-light">
-                            Whether you’re saving it, investing it, or just trying to make the most of it, we’ve got a brilliantly easy way to build wealth.
+                            Ready to unlock incredible earning potential...Watch as your earnings grow with every promotion – it’s that easy to turn your influence into income with Regalvest! Here’s how to become a Regalvest Affiliate:
                         </p>
 
                     </div>
 
-                    <div className="max-w-3xl lg:max-w-4xl mx-auto mt-10">
+                    <div className="max-w-4xl lg:max-w-5xl mx-auto mt-10">
 
                         <div className="flex flex-col md:flex-row items-center justify-between gap-x-10 gap-y-8 text-white">
 
-                            <div className="inline-flex flex-col items-center text-center space-y-4 sm:w-[70%]">
+                            <div className="inline-flex flex-col items-center text-center space-y-4 ">
 
                                 <div className="bg-white/10 p-8 rounded-full"></div>
 
                                 <h2 className='text-sm text-white font-semibold'>Create an account or Login</h2>
-                                <p className='text-[11px] sm:text-xs text-white/60'>Lorem ipsum dolor sit amet consectetur. At phasellus nibh accumsan at arcu sed egestas. Donec pretium dis varius netus.</p>
+
+                                <p className='text-[11px] sm:text-xs text-white/60'>Curious about how to become an Affiliate? Start by creating your Regalvest account or logging in to your existing one to get started</p>
 
                             </div>
 
@@ -103,24 +104,24 @@ const AffiliatesView = () => {
                             <ArrowLongDownIcon className='h-8 block md:hidden' />
 
 
-                            <div className="inline-flex flex-col items-center text-center space-y-4 sm:w-[70%]">
+                            <div className="inline-flex flex-col items-center text-center space-y-4 ">
 
                                 <div className="bg-white/10 p-8 rounded-full"></div>
 
-                                <h2 className='text-sm text-white font-semibold'>Generate your refferal code</h2>
-                                <p className='text-[11px] sm:text-xs text-white/60'>Lorem ipsum dolor sit amet consectetur. At phasellus nibh accumsan at arcu sed egestas. Donec pretium dis varius netus.</p>
+                                <h2 className='text-sm text-white font-semibold'>Get your referral link/code</h2>
+                                <p className='text-[11px] sm:text-xs text-white/60'>Next, you will locate your unique referral link or code at the settings section, that’s your key to earning. .</p>
 
                             </div>
 
                             <ArrowLongRightIcon className='w-20 hidden md:block' />
                             <ArrowLongDownIcon className='h-8 block md:hidden' />
 
-                            <div className="inline-flex flex-col items-center text-center space-y-4 sm:w-[70%]">
+                            <div className="inline-flex flex-col items-center text-center space-y-4 ">
 
                                 <div className="bg-white/10 p-8 rounded-full"></div>
 
                                 <h2 className='text-sm text-white font-semibold'>Promote and start earning</h2>
-                                <p className='text-[11px] sm:text-xs text-white/60'>Lorem ipsum dolor sit amet consectetur. At phasellus nibh accumsan at arcu sed egestas. Donec pretium dis varius netus.</p>
+                                <p className='text-[11px] sm:text-xs text-white/60'>Finally, promote Regalvest far and wide and watch your earnings soar as you turn every referral into a rewarding opportunity. It's that simple to transform your connections into cash with Regalvest!</p>
 
                             </div>
 
@@ -140,9 +141,9 @@ const AffiliatesView = () => {
 
                         <div className="text-center space-y-4 mx-auto">
 
-                            <h3 className="text-xl sm:text-2xl font-semibold text-black lg:text-3xl tracking-tight">Benefits of Regalvest’s Affiliate Program</h3>
+                            <h3 className="text-xl sm:text-2xl font-semibold text-black lg:text-3xl tracking-tight">Benefits Of Regalvest Affiliate Program</h3>
 
-                            <p className="text-xs sm:w-[85%] mx-auto">Lorem ipsum dolor sit amet consectetur. Sed nisl nullam quam fermentum vulputate ac a facilisis vitae. Ut eget neque at laoreet nulla. Aliquam egestas.</p>
+                            <p className="text-xs sm:w-[85%] mx-auto">Create passive income through Regalvest affiliate program and start earning great commissions immediately.</p>
 
                         </div>
 
@@ -152,41 +153,39 @@ const AffiliatesView = () => {
 
                         <div className="bg-[#F6F6F6] rounded-lg p-5 sm:p-6 space-y-5">
 
-                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Unlimited earnings
-                                opportunities
+                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Earn Big, Earn Fast
                             </h2>
 
-                            <p className="text-xs text-dark tracking-tight leading-6">Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. Aliquet in massa diam quam non hendrerit cursus leo sodales. Aliquet dignissim amet amet posuere aliquam pellentesque. Ac dignissim id fames volutpat enim tortor eu cras.Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. </p>
+                            <p className="text-xs text-dark tracking-tight leading-6">Enjoy generous commissions with every referral, maximizing your earnings quickly and effortlessly.. </p>
 
                         </div>
 
                         <div className="bg-[#F6F6F6] rounded-lg p-5 sm:p-6 space-y-5">
 
-                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Unlimited earnings
-                                opportunities
+                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Unlimited Potential
                             </h2>
 
-                            <p className="text-xs text-dark tracking-tight leading-6">Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. Aliquet in massa diam quam non hendrerit cursus leo sodales. Aliquet dignissim amet amet posuere aliquam pellentesque. Ac dignissim id fames volutpat enim tortor eu cras.Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. </p>
+                            <p className="text-xs text-dark tracking-tight leading-6">There’s no cap on your earnings – the more you refer, the more you make. The sky’s the limit! </p>
 
                         </div>
 
                         <div className="bg-[#F6F6F6] rounded-lg p-5 sm:p-6 space-y-5">
 
-                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Unlimited earnings
-                                opportunities
+                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Effortless Income Stream
                             </h2>
 
-                            <p className="text-xs text-dark tracking-tight leading-6">Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. Aliquet in massa diam quam non hendrerit cursus leo sodales. Aliquet dignissim amet amet posuere aliquam pellentesque. Ac dignissim id fames volutpat enim tortor eu cras.Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. </p>
+                            <p className="text-xs text-dark tracking-tight leading-6">Generate a steady flow of passive income with minimal effort, thanks to our user-friendly affiliate platform. </p>
 
                         </div>
 
                         <div className="bg-[#F6F6F6] rounded-lg p-5 sm:p-6 space-y-5">
 
-                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Unlimited earnings
-                                opportunities
+                            <h2 className="text-base font-bold tracking-tight max-w-[70%] sm:max-w-[80%]">Comprehensive Support
                             </h2>
 
-                            <p className="text-xs text-dark tracking-tight leading-6">Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. Aliquet in massa diam quam non hendrerit cursus leo sodales. Aliquet dignissim amet amet posuere aliquam pellentesque. Ac dignissim id fames volutpat enim tortor eu cras.Lorem ipsum dolor sit amet consectetur. Mauris id nullam fames aliquam sociis. </p>
+                            <p className="text-xs text-dark tracking-tight leading-6">
+                                Benefit from dedicated support and resources to help you succeed, from marketing materials to personalized guidance.
+                            </p>
 
                         </div>
 

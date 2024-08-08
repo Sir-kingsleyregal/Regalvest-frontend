@@ -18,12 +18,13 @@ const Banner = () => {
 
                         <div class="lg:w-1/2">
 
-                            <h1 class="text-3xl sm:text-5xl font-bold xl:text-[55px] sm:leading-[62px] tracking-tight">Regalvest Universe, {' '} <span className='text-black/60'>Empowering access </span> {' '}
-                                digital and tangible assets</h1>
+                            <h1 class="text-3xl sm:text-5xl font-bold xl:text-[55px] sm:leading-[62px] tracking-tight">Regalvest Universe, {' '} <span className='text-black/60'> Empowering Access </span> {' '}
+                           To Digital & Tangible Assets</h1>
+
 
                             <div className="mt-7 sm:w-[80%]">
 
-                                <p className="text-sm text-textColor leading-6">Regalvest is shaping a new lifestyles with a focus on revolutionising real estate and digital assets trading using sustainable methods.</p>
+                                <p className="text-sm text-textColor leading-6">Regalvest is your all-in-one platform, revolutionizing trading and payments while redefining how you save and invest for a new lifestyle..</p>
 
                             </div>
 

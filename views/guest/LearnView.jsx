@@ -37,10 +37,9 @@ export default function LearnView() {
 
                     <div className="mx-auto text-center py-10">
 
-                        <h1 class="text-3xl sm:text-4xl font-bold xl:text-5xl sm:leading-9 tracking-tight">Regalvest Universe, {' '} <span className='text-black/60'>Empowering access </span> {' '}
-                            digital and tangible assets</h1>
+                        <h1 class="text-3xl sm:text-4xl font-bold xl:text-5xl sm:leading-9 tracking-tight">Learn all about investments, trading, {' '} <span className='text-black/60'> blockchain & financial literacy </span> </h1>
 
-                        <p className="text-xs sm:text-sm text-textColor pt-5 tracking-tight">Regalvest is shaping a new lifestyles with a focus on revolutionising real estate and digital assets trading using sustainable methods.</p>
+                        <p className="text-xs sm:text-sm text-textColor pt-5 tracking-tight">Unlock free, easy-to-follow guides that demystify investments, blockchain, trading strategies, and financial management, paving your way to financial freedom.</p>
 
                         <div className="relative mt-10 bg-primary/5 border-primary/10 rounded-xl p-3 m-auto flex items-center justify-center">
 

@@ -22,7 +22,7 @@ const ProductMegaMenu = ({ open }) => {
     ];
 
     return (
-        <div className={`shadow-soft-xl absolute duration-500 ${open ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'} hidden lg:block top-full right-0 overflow-hidden bg-white max-w-6xl mx-auto left-0 z-20 rounded-2xl p-2 shadow-soft-xl tracking-tight`}>
+        <div className={`shadow-soft-xl absolute duration-500 ${open ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'} hidden lg:block top-full right-0 overflow-hidden bg-white max-w-6xl mx-auto left-0 z-20 rounded-3xl p-2 shadow-soft-xl tracking-tight`}>
 
             <div className="grid grid-cols-12">
                 <div className="col-span-4 bg-[#F5F5F5] rounded-l-2xl mr-5 p-5 transition-all duration-300">

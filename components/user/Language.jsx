@@ -29,9 +29,15 @@ const LanguageDropdown = () => {
             <div onClick={toggleDropdown}
                 className="flex cursor-pointer justify-center items-center font-medium text-slate-600 hover:text-slate-500 text-xs gap-x-2">
 
-                <img src='/images/language.svg'
-                    className="sm:w-7 sm:h-7 w-6 h-6"
-                    alt="Language" />
+                {language.name === 'Global' ? (
+                    <img src={language.icon} 
+                        className="w-4 h-4"
+                        alt="Global Icon" />
+                ) : (
+                    <img src={`/images/language.svg`}
+                        className="w-5 h-5"
+                        alt={`${language.name} Flag`} />
+                )}
 
                 <span className='capitalize'>{language.shortname}</span>
 
@@ -42,16 +48,22 @@ const LanguageDropdown = () => {
                 )}
             </div>
 
-
             <div className={`z-10 duration-300 ${isDropdownOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 pointer-events-none -translate-y-2'}  left-0 top-8 bg-white divide-y divide-gray-100 rounded-lg shadow w-40 absolute`}>
-                <ul className="py-2 text-sm text-gray-700 ">
+                <ul className="pt-2 pb-1.5 text-sm text-gray-700 max-h-40 overflow-y-scroll">
 
                     {languages.map((language) => (
-
-                        <li className="flex cursor-pointer items-center gap-x-2 px-4 py-2 hover:bg-gray-100" onClick={() => handleLanguageSelect(language)} >
-                            {language.name}
+                        <li key={language.shortname} className="flex cursor-pointer items-center text-sm gap-x-2 px-4 py-2 hover:bg-gray-100" onClick={() => handleLanguageSelect(language)} >
+                            {language.name === 'Global' ? (
+                                <img src={language.icon}
+                                    className="w-4 h-4"
+                                    alt="Global Icon" />
+                            ) : (
+                                <img src={`/images/language.svg`} 
+                                    className="w-5 h-5"
+                                    alt={`${language.name} Flag`} />
+                            )}
+                            <span>{language.name}</span>
                         </li>
-
                     ))}
 
                 </ul>

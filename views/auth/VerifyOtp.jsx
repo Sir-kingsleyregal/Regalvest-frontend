@@ -121,6 +121,8 @@ const VerifyOtp = () => {
                             <div className="relative shrink-0 md:flex-0 w-full md:w-6/12 lg:w-[30%] m-auto flex justify-center flex-col sm:pt-10 min-w-0 break-words bg-transparent border-0 shadow-none py-10">
 
                                 <div className="pb-3 items-center text-center m-auto">
+
+                                <Link href='/'>
                                     <Image
                                         src='/images/logo.svg'
                                         width={120}
@@ -128,6 +130,7 @@ const VerifyOtp = () => {
                                         alt="Logo"
                                         className='text-center m-auto'
                                     />
+                                    </Link>
 
                                     <p className='py-4 font-bold text-lg '>Verify Reset Password OTP</p>
 

@@ -1,26 +1,26 @@
 [
     {
-        "name": "Buy & Sell Assets",
-        "des": "Buy and sell assets with ease. Invest, grow, and diversify your portfolio."
-    },
-    {
-        "name": "Gift Cards:",
-        "des": "Redeemable for millions of products, instant delivery."
-    },
-    {
-        "name": "Swap Coins",
-        "des": "Swap, switch, and save. Effortless cryptocurrency exchange."
-    },
-    {
-        "name": "Lending:",
-        "des": "Get instant access to cash. Fast, secure, and flexible loans."
+        "name": "Cards",
+        "desc": "Pay seamlessly online or offline anywhere, anytime with RegalPay cards. Go borderless and experience payments the redefined way!"
     },
     {
         "name": "Bills & Utilities",
-        "des": "Pay all in one place. Easy bill management and utility payments."
+        "desc": "Pay your bills and utilities effortlessly with our simplified, user-friendly platform."
     },
     {
-        "name": "Remittance:",
-        "des": "Transfer with care, transfer with ease. Global remittance made simple."
+        "name": "Remittance",
+        "desc": "Experience fast, secure global money transfers, making it easy to send and receive funds across borders."
+    },
+    {
+        "name": "Merchants API",
+        "desc": "Seamlessly integrate our Merchants API for streamlined transactions."
+    },
+    {
+        "name": "Convert",
+        "desc": "Convert currencies effortlessly with our intuitive tools for global commerce."
+    },
+    {
+        "name": "Betting",
+        "desc": "Elevate your betting experience with secure, lightning-fast transactions."
     }
 ]

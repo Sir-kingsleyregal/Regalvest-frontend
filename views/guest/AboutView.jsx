@@ -8,6 +8,7 @@ import React from 'react'
 import PlayStore from '@/public/images/play_store.svg'
 import AppStore from '@/public/images/app_store.svg'
 import GradientBackground from '@/components/GradientBackground';
+import Link from 'next/link';
 
 export default function AboutView() {
 
@@ -41,17 +42,19 @@ export default function AboutView() {
 
                             <div className="max-w-2xl">
 
-                                <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-4xl pb-5">We're not just reimagining finance.Together we build an ecosystem for everything finance</h3>
+                                <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-4xl pb-5">We're creating a comprehensive ecosystem for all your financial needs, together.</h3>
 
                                 <p className="text-dark text-xs sm:text-sm lg:leading-7 pb-4">
-                                    Lorem ipsum dolor sit amet consectetur. Odio purus sit blandit eget quis lorem est viverra quis. Mattis neque justo adipiscing at massa sit. Sed velit quam non blandit etiam ut urna ultrices. Accumsan sit.
+                                    Regalvest is a game-changing multi-asset platform transforming trading and payments while redefining saving and investment practices. With an array of unique services, our platform simplifies financial transactions, digital currency trading, global payments, utility bill settlements, international money transfers, savings, and investment opportunities across diverse sectors.
                                 </p>
 
                                 <p className="text-dark text-xs sm:text-sm lg:leading-7">
-                                    Lorem ipsum dolor sit amet consectetur. Odio purus sit blandit eget quis lorem est viverra quis. Mattis neque justo adipiscing at massa sit. Sed velit quam non blandit etiam ut urna ultrices. Accumsan sit.
+                                    Our user-friendly, trade-everything platform empowers you to invest in real estate, stocks & ETFs, agriculture and  cryptos you want — Invest your way, anytime, anywhere!
                                 </p>
 
-                                <ButtonTwo className='bg-black mt-7'>Get Started</ButtonTwo>
+                                <Link href='/dashboard'>
+                                    <ButtonTwo className='bg-black mt-7'>Get Started</ButtonTwo>
+                                </Link>
 
                             </div>
 
@@ -69,12 +72,17 @@ export default function AboutView() {
                         <h3 className="text-xl sm:text-3xl font-semibold lg:text-3xl max-w-sm">
                             Let's simplify all things money
                         </h3>
-                        <p className="text-xs sm:text-sm font-light">
-                            Our global mission is for every person and business to do all things money — spending, saving, investing, borrowing, managing, and more — in just a few taps.
+
+                        <p className="text-xs sm:text-sm font-light pb-5">
+                            So, we’re building a platform without digital walls and complex barriers. A platform that empowers you to see new possibilities for your money - and helps make them a reality.
                         </p>
-                        <ButtonTwo className="bg-black">
-                            Try Regalvest now
-                        </ButtonTwo>
+
+                        <Link href='/dashboard'>
+                            <ButtonTwo className="bg-black">
+                                Try Regalvest now
+                            </ButtonTwo>
+                        </Link>
+
                     </div>
                     <div className="absolute right-0 top-0 bottom-0 hidden lg:block">
                         <img src="/images/about_logo.svg" className="w-full h-full object-cover" alt="About Logo" />
@@ -88,9 +96,9 @@ export default function AboutView() {
 
                     <div className="text-center space-y-4 mx-auto">
 
-                        <h3 className="text-xl sm:text-2xl font-semibold text-black lg:text-3xl tracking-tight">Building a financial platform so seamless and borderless, you'll never need another app</h3>
+                        <h3 className="text-xl sm:text-2xl font-semibold text-black lg:text-3xl tracking-tight">We’re changing the way the world views investing</h3>
 
-                        <p className="text-xs sm:w-[85%] mx-auto">Financial matters can be complex and frustrating, whether you're transferring money globally, managing family finances, or growing a business. That's why Regalvest is here - to simplify and streamline your financial journey, turning your goals into reality.</p>
+                        <p className="text-xs sm:text-sm sm:w-[85%] mx-auto leading-6">From day one, our goal has been to revolutionize investing by creating simple, user-friendly financial products for everyone. With cutting-edge security and a seamless user experience, we empower both first-time investors and seasoned experts to invest in what they believe in with confidence.</p>
 
                         <div className="flex items-center justify-center gap-x-2 mt-6">
 
@@ -104,7 +112,7 @@ export default function AboutView() {
 
                         </div>
 
-                        <Image src='/images/02.png' width={560} height={600} className=' w-96 m-auto' />
+                        <Image src='/images/02.png' width={560} height={600} className='md:w-96 w-[30rem] m-auto' />
 
                     </div>
 

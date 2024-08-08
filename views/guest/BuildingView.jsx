@@ -27,7 +27,7 @@ export default function BuildingView() {
 
                                 <div className="mt-1 sm:w-[80%]">
 
-                                    <p className="text-xs sm:text-sm text-textColor leading-6">Lorem ipsum dolor sit amet consectetur. Euismod elementum arcu semper velit at morbi. Nibh nibh massa sagittis elementum congue mattis lectus ornare. Sagittis consequat vestibulum in auctor lobortis erat odio at adipiscing.</p>
+                                    <p className="text-xs sm:text-sm text-textColor leading-6">We’re assembling a fantastic collection of tools to help demystify finance and investments for everyone. The opportunities we are building will enhance your financial understanding, empowering you to take control of your financial future.</p>
 
                                 </div>
 

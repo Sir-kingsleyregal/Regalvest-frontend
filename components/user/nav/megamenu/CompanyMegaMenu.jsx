@@ -6,7 +6,7 @@ const CompanyMegaMenu = ({ open }) => {
 
 
     return (
-        <div className={`shadow-soft-xl absolute duration-500 ${open ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'} hidden lg:block top-full right-0 overflow-hidden bg-white max-w-3xl mx-auto left-0 z-20 rounded-2xl px-3 py-4 shadow-soft-xl`}>
+        <div className={`shadow-soft-xl absolute duration-500 ${open ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'} hidden lg:block top-full right-0 overflow-hidden bg-white max-w-3xl mx-auto left-0 z-20 rounded-3xl px-3 py-4 shadow-soft-xl`}>
 
             <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-3">

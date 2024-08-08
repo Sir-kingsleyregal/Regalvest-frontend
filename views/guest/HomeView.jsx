@@ -39,21 +39,21 @@ export default function HomeView() {
                             <div className="bg-black rounded-full p-3 flex items-center justify-center">
                                 <PaperAirplaneIcon className='w-6 h-6 sm:w-7 sm:h-7' />
                             </div>
-                            <p className="text-xs leading-5">Developed with the highest <br /> care. Always updated.</p>
+                            <p className="text-xs leading-5">Seamless services that make life <br /> easier, just the way you like it.</p>
                         </div>
 
                         <div className="flex gap-x-3 items-center">
                             <div className="bg-black rounded-full p-3 flex items-center justify-center">
                                 <GlobeAltIcon className='w-6 h-6 sm:w-7 sm:h-7' />
                             </div>
-                            <p className="text-xs leading-5">Get free goodies from all over  <br /> the world after purchase</p>
+                            <p className="text-xs leading-5">Join millions worldwide who trust our secure <br /> platform—we've got you covered.</p>
                         </div>
 
                         <div className="flex gap-x-3 items-center">
                             <div className="bg-black rounded-full p-3 flex items-center justify-center">
                                 <WalletIcon className='w-6 h-6 sm:w-7 sm:h-7' />
                             </div>
-                            <p className="text-xs leading-5">Save up to 10% of every <br /> purchase you made</p>
+                            <p className="text-xs leading-5">Every product & service we offer is <br /> crafted with you in mind. </p>
                         </div>
 
                     </div>
@@ -75,10 +75,10 @@ export default function HomeView() {
 
                         <div className="h-full lg:w-[40%]">
 
-                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Choose from a variety of investment solutions</h3>
+                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Unlock the World's Finest Opportunities, Just for You!</h3>
 
                             <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
-                                Explore a wide range of investment opportunities tailored to your financial goals and risk tolerance, helping you grow your wealth with confidence.
+                                Discover a World of Tailored Investments Opportunities to Fit Your Goals—Effortlessly Grow Your Wealth with Confidence! Enjoy Hassle-Free, Automated and Flexible Returns. Simple. Smart. Rewarding!
                             </p>
 
                             <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
@@ -100,14 +100,14 @@ export default function HomeView() {
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#42BD53" />
-                                    <p className="text-xs text-textColor">Stock</p>
+                                    <p className="text-xs text-textColor">Stocks & ETFs</p>
                                 </div>
 
                             </div>
 
-                            <Link href="/auth/signup">
+                            <Link href="/dashboard">
                                 <ButtonTwo className='bg-black'>
-                                    Try Regalvest now
+                                    Start Investing
                                 </ButtonTwo>
                             </Link>
 
@@ -129,17 +129,17 @@ export default function HomeView() {
 
                         <div className="h-full lg:w-[40%]">
 
-                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Find the perfect trade solution to match your needs</h3>
+                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Everything You Need To Seamlessly Trade Digital Assets </h3>
 
                             <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
-                                Select from a diverse range of trade solutions, designed to help you navigate the markets with confidence and achieve your trading objectives.
+                                Choose from a variety of trade solutions designed to help you navigate the markets confidently and achieve your trading goals. Buy, sell, and exchange digital assets effortlessly at the best prices—no hassle, just results.
                             </p>
 
                             <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#2F80ED" />
-                                    <p className="text-xs text-textColor">Buy & Sell asset</p>
+                                    <p className="text-xs text-textColor">Buy & Sell Digital Assets</p>
                                 </div>
 
                                 <div className="flex items-center gap-x-2">
@@ -169,9 +169,9 @@ export default function HomeView() {
 
                             </div>
 
-                            <Link href="/auth/signup">
+                            <Link href="#">
                                 <ButtonTwo className='bg-black'>
-                                    Try Regalvest now
+                                    Coming Soon
                                 </ButtonTwo>
                             </Link>
 
@@ -205,19 +205,19 @@ export default function HomeView() {
                                 and more efficiently</h3>
 
                             <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
-                                We provide a range of savings solutions to suit your unique needs, helping you achieve your financial goals.
+                                Discover our array of user-friendly savings solutions designed to fit your unique needs, empowering you to achieve your financial goals. Build your dedicated savings faster and smarter, your way—automatically or manually.
                             </p>
 
                             <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#8E48EF" />
-                                    <p className="text-xs text-textColor">Cash</p>
+                                    <p className="text-xs text-textColor">R-Cash</p>
                                 </div>
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#8E48EF" />
-                                    <p className="text-xs text-textColor">Rvest Vault</p>
+                                    <p className="text-xs text-textColor">R-Vault</p>
                                 </div>
 
                                 <div className="flex items-center gap-x-2">
@@ -227,19 +227,19 @@ export default function HomeView() {
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#8E48EF" />
-                                    <p className="text-xs text-textColor">Regal-Grow</p>
+                                    <p className="text-xs text-textColor">R-Grow</p>
                                 </div>
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#8E48EF" />
-                                    <p className="text-xs text-textColor">Roll Dollar</p>
+                                    <p className="text-xs text-textColor">R-Dollar</p>
                                 </div>
 
                             </div>
 
-                            <Link href="/auth/signup">
+                            <Link href="/dashboard">
                                 <ButtonTwo className='bg-black'>
-                                    Try Regalvest now
+                                    Start Saving Now
                                 </ButtonTwo>
                             </Link>
 
@@ -270,12 +270,12 @@ export default function HomeView() {
 
                             <div className="max-w-2xl">
 
-                                <p className="text-sm font-medium text-primary pb-5">ABOUT REGALVEST</p>
+                                <p className="text-sm font-medium text-primary pb-5 uppercase">Be Limitless</p>
 
-                                <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalVest</h3>
+                                <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalPay</h3>
 
                                 <p className="text-dark text-xs sm:text-sm lg:leading-7">
-                                    Whether you’re saving it, investing it, or just trying to make the most of it, we’ve got a brilliantly easy way to build wealth.
+                                    We see ourselves as superheroes and our goal isn't to follow the status quo; we're dedicated to crafting innovative solutions that are simply mind-blowing. Enjoy borderless payments with RegalPay. Our solutions are user-friendly, fast and secure.
                                 </p>
 
                                 {/* ASSETS */}
@@ -287,7 +287,7 @@ export default function HomeView() {
                                                 <CheckCircleIcon2 className='w-5 h-5 text-primary' />
                                                 <div className="flex-1">
                                                     <h2 className="text-sm font-semibold pb-0.5"> {item.name} </h2>
-                                                    <p className="text-xs text-dark font-medium"> {item.des} </p>
+                                                    <p className="text-xs text-dark font-medium"> {item.desc} </p>
                                                 </div>
                                             </div>
                                         </div>
@@ -314,11 +314,10 @@ export default function HomeView() {
 
                         <p className="text-sm font-medium text-primary">EXPLORE FEATURES</p>
 
-                        <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-4xl tracking-tight">Explore our library of courses, articles, and resources
-                            to improve your financial literacy and stay ahead.</h3>
+                        <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-4xl tracking-tight">Explore our library of courses, articles, and resources to enhance your financial literacy and stay ahead of the curve in a edutainment way</h3>
 
                         <p className="text-sm text-dark max-w-xl m-auto">
-                            Whether you’re saving it, investing it, or just trying to make the most of it, we’ve got a brilliantly easy way to build wealth.
+                            Beyond a Seamless all-in-one trading Platform: We’re Your Partner in Mastering the Market with Expert Tips and Tricks Every Step of the Way! Let's Help You Hit The Ground Running
                         </p>
 
                     </div>

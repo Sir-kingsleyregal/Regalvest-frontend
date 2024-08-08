@@ -47,13 +47,16 @@ const ChangePassword = () => {
                             <div className="relative shrink-0 md:flex-0 w-full sm:w-[65%] md:w-[55%]  lg:w-[45%] xl:w-[35%] m-auto flex justify-center flex-col sm:pt-10 min-w-0 break-words bg-transparent border-0 shadow-none py-10">
 
                                 <div className="pb-5 items-center text-center m-auto">
-                                    <Image
-                                        src='/images/logo.svg'
-                                        width={120}
-                                        height={120}
-                                        alt="Logo"
-                                        className='text-center m-auto'
-                                    />
+
+                                    <Link href='/'>
+                                        <Image
+                                            src='/images/logo.svg'
+                                            width={120}
+                                            height={120}
+                                            alt="Logo"
+                                            className='text-center m-auto'
+                                        />
+                                    </Link>
 
                                     <p className='pt-4 pb-1 font-bold text-lg '>Reset your password</p>
 
@@ -89,17 +92,17 @@ const ChangePassword = () => {
 
                                                 const response = await authService.changePassword({ password }, token);
                                                 toast.success(response?.message);
-                                    
+
                                                 setOpen(true)
                                                 setLoading(false)
-                                    
+
                                                 await destroyCookie('reset_token')
-                                    
+
                                             } catch (error) {
-                                    
+
                                                 const message = getErrorMessage(error);
                                                 toast.error(message);
-                                    
+
                                             } finally {
                                                 setLoading(false);
                                             }

@@ -65,7 +65,7 @@ export default function HelpView() {
                                 Everything you need to know about getting started on Regalvest
                             </p>
 
-                            <ButtonTwo className='bg-black'>Get Started</ButtonTwo>
+                            <Link href='/dashboard'> <ButtonTwo className='bg-black'>Get Started</ButtonTwo></Link>
 
                             <div className="absolute -right-28 md:-right-20 top-40">
                                 <img src="/images/about_logo.svg" className="w-80 h-full object-cover" alt="About Logo" />
@@ -81,7 +81,7 @@ export default function HelpView() {
                                 Get in touch with us
                             </p>
 
-                            <ButtonTwo className='bg-black'>Call support</ButtonTwo>
+                            <Link href='/contact'><ButtonTwo className='bg-black'>Call support</ButtonTwo></Link>
 
                             <div className="absolute -right-28 md:-right-20 top-40">
                                 <img src="/images/about_logo.svg" className="w-80 h-full object-cover" alt="About Logo" />
@@ -97,7 +97,7 @@ export default function HelpView() {
                                 Let us know if you notice anything strange or experience a problem.
                             </p>
 
-                            <ButtonTwo className='bg-black'>Call us now</ButtonTwo>
+                            <Link href='/contact'><ButtonTwo className='bg-black'>Call us now</ButtonTwo></Link>
 
                             <div className="absolute -right-28 md:-right-20 top-40">
                                 <img src="/images/about_logo.svg" className="w-80 h-full object-cover" alt="About Logo" />

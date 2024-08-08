@@ -35,10 +35,12 @@ const Register = () => {
 
                     <div className="pb-8">
 
-                        <Image src='/images/logo.svg'
-                            width={168}
-                            height={41}
-                            alt="Logo" />
+                    <Link href='/'>
+                            <Image src='/images/logo.svg'
+                                width={168}
+                                height={41}
+                                alt="Logo" />
+                        </Link>
 
                         <h2 className="text-4xl text-dark font-medium tracking-tighter mt-7">
                             Join RegalVest Today
@@ -65,7 +67,6 @@ const Register = () => {
                                         const response = await authService.register(values);
                                         toast.success(response.message, { duration: 5000 });
         
-                                        // Navigate
                                         router.push('verify-email')
         
                                     } catch (error) {
