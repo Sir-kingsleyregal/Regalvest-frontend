@@ -73,15 +73,15 @@ export default function HomeView() {
                             <Image className="" src="/images/01.svg" alt="stats illustration" width="652" height="463" />
                         </div>
 
-                        <div className="h-full lg:w-[40%]">
+                        <div className="h-full lg:w-[50%]">
 
-                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Unlock the World's Finest Opportunities, Just for You!</h3>
+                            <h3 className="text-2xl font-semibold text-black lg:text-4xl pb-5 tracking-tight">Unlock the World's Finest Opportunities, Just for You!</h3>
 
-                            <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
+                            <p className="text-dark text-xs sm:text-sm leading-7 sm:leading-7 mb-4">
                                 Discover a World of Tailored Investments Opportunities to Fit Your Goals—Effortlessly Grow Your Wealth with Confidence! Enjoy Hassle-Free, Automated and Flexible Returns. Simple. Smart. Rewarding!
                             </p>
 
-                            <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
+                            <div className="flex flex-wrap items-center gap-3 mb-6 tracking-tight">
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#42BD53" />
@@ -98,7 +98,7 @@ export default function HomeView() {
                                     <p className="text-xs text-textColor">Crypto</p>
                                 </div>
 
-                                <div className="flex items-center gap-x-2">
+                                <div className="flex items-center gap-x-2 col-span-2 sm:col-span-1">
                                     <ListIcon color="#42BD53" />
                                     <p className="text-xs text-textColor">Stocks & ETFs</p>
                                 </div>
@@ -121,21 +121,21 @@ export default function HomeView() {
             </div>
 
             {/* PERFECT TRADE */}
-            <div style={{ background: 'linear-gradient(180deg, #F5F5F5 0%, #F3F3F3 35.33%, #F3F3F3 52.73%, #EDEDED 73.47%, #EFEFEF 97.61%)' }}>
+            <div className='relative' style={{ background: 'linear-gradient(180deg, #F5F5F5 0%, #F3F3F3 35.33%, #F3F3F3 52.73%, #EDEDED 73.47%, #EFEFEF 97.61%)' }}>
 
                 <Container>
 
                     <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
 
-                        <div className="h-full lg:w-[40%]">
+                        <div className="h-full lg:w-[50%] z-10">
 
-                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Everything You Need To Seamlessly Trade Digital Assets </h3>
+                            <h3 className="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight leading-7">Everything You Need To Seamlessly Trade Digital Assets </h3>
 
-                            <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
+                            <p className="text-dark text-xs sm:text-[13px] leading-6 sm:leading-7 mb-4">
                                 Choose from a variety of trade solutions designed to help you navigate the markets confidently and achieve your trading goals. Buy, sell, and exchange digital assets effortlessly at the best prices—no hassle, just results.
                             </p>
 
-                            <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
+                            <div className="flex flex-wrap items-center gap-3 mb-6 tracking-tight max-w-sm">
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#2F80ED" />
@@ -178,13 +178,15 @@ export default function HomeView() {
 
                         </div>
 
-                        <div className="relative lg:w-[40%[">
-                            <Image className="" src="/images/02.png" alt="stats illustration" width="500" height="500" />
+                        <div className="relative lg:w-[40%[ overflow-hidden">
+                            <Image className="lg:max-w-3xl" src="/images/06.svg" alt="stats illustration" width="850" height="568" />
                         </div>
 
                     </div>
 
                 </Container>
+
+                <img className='absolute top-0 right-0 w-16 sm:w-24 lg:w-auto' src="/images/cloud/01.svg" alt="" />
 
             </div>
 
@@ -201,14 +203,14 @@ export default function HomeView() {
 
                         <div className="h-full lg:w-[40%]">
 
-                            <h3 className="text-2xl font-bold text-black lg:text-4xl pb-5 tracking-tight">Save smarter, faster,
+                            <h3 className="text-2xl font-semibold text-black lg:text-4xl pb-5 tracking-tight">Save smarter, faster,
                                 and more efficiently</h3>
 
-                            <p className="text-dark text-xs sm:text-sm lg:leading-5 mb-4">
+                            <p className="text-dark text-xs sm:text-sm leading-6 sm:leading-7 mb-4">
                                 Discover our array of user-friendly savings solutions designed to fit your unique needs, empowering you to achieve your financial goals. Build your dedicated savings faster and smarter, your way—automatically or manually.
                             </p>
 
-                            <div className="flex items-center gap-x-3 mb-6 tracking-tight flex-wrap">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-6 tracking-tight max-w-sm">
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#8E48EF" />
@@ -262,7 +264,7 @@ export default function HomeView() {
 
                     <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-12 gap-y-12 py-12">
 
-                        <div className="relative lg:w-[30%">
+                        <div className="relative lg:w-[40%]">
                             <Image className="w-full" src="/images/04.png" alt="stats illustration" width="420" height="624" />
                         </div>
 
@@ -274,7 +276,7 @@ export default function HomeView() {
 
                                 <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalPay</h3>
 
-                                <p className="text-dark text-xs sm:text-sm lg:leading-7">
+                                <p className="text-dark text-xs sm:text-sm lg:leading-6">
                                     We see ourselves as superheroes and our goal isn't to follow the status quo; we're dedicated to crafting innovative solutions that are simply mind-blowing. Enjoy borderless payments with RegalPay. Our solutions are user-friendly, fast and secure.
                                 </p>
 
@@ -287,7 +289,7 @@ export default function HomeView() {
                                                 <CheckCircleIcon2 className='w-5 h-5 text-primary' />
                                                 <div className="flex-1">
                                                     <h2 className="text-sm font-semibold pb-0.5"> {item.name} </h2>
-                                                    <p className="text-xs text-dark font-medium"> {item.desc} </p>
+                                                    <p className="text-[12px] text-dark font-medium"> {item.desc} </p>
                                                 </div>
                                             </div>
                                         </div>

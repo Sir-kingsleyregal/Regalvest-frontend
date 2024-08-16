@@ -124,30 +124,36 @@ const Login = () => {
                             <div className="border border-gray-300 w-full"></div>
                         </div>
 
-                        <div className="space-y-3">
+                        <div className="mt-4">
 
-                            <SocialButton
-                                logo={Google}
-                                text="Continue with Google"
-                                disabled={false}
-                            />
+                            <p className='text-xs text-dark mb-5 tracking-tight text-center'>Sign up with google, apple and facebook</p>
 
-                            <SocialButton
-                                logo={Apple}
-                                text="Continue with Google"
-                                disabled={false}
-                            />
+                            <div className="flex items-center justify-center gap-x-5">
 
-                            <SocialButton
-                                logo={Facebook}
-                                text="Continue with Google"
-                                disabled={false}
-                            />
+                                <SocialButton
+                                    logo={Google}
+                                    text="Continue with Google"
+                                    disabled={false}
+                                />
+
+                                <SocialButton
+                                    logo={Apple}
+                                    text="Continue with Google"
+                                    disabled={false}
+                                />
+
+                                <SocialButton
+                                    logo={Facebook}
+                                    text="Continue with Google"
+                                    disabled={false}
+                                />
+
+                            </div>
 
                         </div>
 
                         <p className='text-xs text-dark pt-5 tracking-tight'>By signing in, I confirm that I am at least 18 years old, and I agree
-                            to the <Link href="#" className="font-medium text-primary underline">Terms of Use</Link> and <Link href="#" className="font-medium text-primary underline">Privacy Policy</Link>
+                            to the <Link href="/terms" className="font-medium text-primary underline">Terms of Use</Link> and <Link href="#" className="font-medium text-primary underline">Privacy Policy</Link>
                         </p>
 
                     </div>

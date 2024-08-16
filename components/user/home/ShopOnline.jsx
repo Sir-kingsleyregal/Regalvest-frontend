@@ -28,11 +28,11 @@ const ShopOnline = () => {
                 <div className="max-w-3xl lg:max-w-5xl m-auto relative">
 
                     <div className="">
-                        <Image src='/images/card_1.svg' width={700} height={400} className=' w-72 sm:w-[32rem] lg:w-auto' />
+                        <Image src='/images/card_1.svg' width={500} height={300} className=' w-72 sm:w-[32rem] lg:w-auto' />
                     </div>
 
-                    <div className="relative flex justify-end -mt-16 md:absolute md:bottom-0 md:right-0 lg:right-8 2xl:right-0">
-                        <Image src='/images/card_2.png' width={450} height={280} className=' w-64 sm:w-[24rem] lg:w-auto' />
+                    <div className="relative flex justify-end -mt-16 md:absolute md:-bottom-10 md:right-0 lg:right-8 2xl:right-0">
+                        <Image src='/images/card_2.svg' width={450} height={280} className=' w-64 sm:w-[24rem] lg:w-auto' />
                     </div>
 
                 </div>

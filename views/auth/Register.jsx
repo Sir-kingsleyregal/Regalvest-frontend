@@ -35,7 +35,7 @@ const Register = () => {
 
                     <div className="pb-8">
 
-                    <Link href='/'>
+                        <Link href='/'>
                             <Image src='/images/logo.svg'
                                 width={168}
                                 height={41}
@@ -56,6 +56,7 @@ const Register = () => {
                                     email: '',
                                     password: '',
                                     phone: '',
+                                    referral: ''
                                 }}
                                 validationSchema={RegisterSchema}
                                 onSubmit={async (values, actions) => {
@@ -66,14 +67,14 @@ const Register = () => {
 
                                         const response = await authService.register(values);
                                         toast.success(response.message, { duration: 5000 });
-        
+
                                         router.push('verify-email')
-        
+
                                     } catch (error) {
-        
+
                                         const message = getErrorMessage(error);
                                         toast.error(message);
-        
+
                                     } finally {
                                         setLoading(false);
                                     }
@@ -90,6 +91,8 @@ const Register = () => {
                                         <CustomInput label="Email address" name="email" type="email" placeholder="example@gmail.com" />
 
                                         <CustomPhoneInput name="phone" label="Mobile Number*" />
+
+                                        <CustomInput label="Referral (Optional)" name="referral" type="text" placeholder="Paste your referral code" />
 
                                         <CustomPassword label="Password" name="password" placeholder="Password" />
 
@@ -119,30 +122,36 @@ const Register = () => {
                             <div className="border border-gray-300 w-full"></div>
                         </div>
 
-                        <div className="space-y-3">
+                        <div className="mt-4">
 
-                            <SocialButton
-                                logo={Google}
-                                text="Continue with Google"
-                                disabled={false}
-                            />
+                            <p className='text-xs text-dark mb-5 tracking-tight text-center'>Sign up with google, apple and facebook</p>
 
-                            <SocialButton
-                                logo={Apple}
-                                text="Continue with Google"
-                                disabled={false}
-                            />
+                            <div className="flex items-center justify-center gap-x-5">
 
-                            <SocialButton
-                                logo={Facebook}
-                                text="Continue with Google"
-                                disabled={false}
-                            />
+                                <SocialButton
+                                    logo={Google}
+                                    text="Continue with Google"
+                                    disabled={false}
+                                />
+
+                                <SocialButton
+                                    logo={Apple}
+                                    text="Continue with Google"
+                                    disabled={false}
+                                />
+
+                                <SocialButton
+                                    logo={Facebook}
+                                    text="Continue with Google"
+                                    disabled={false}
+                                />
+
+                            </div>
 
                         </div>
 
-                        <p className='text-xs text-dark pt-5 tracking-tight'>By signing up, I confirm that I am at least 18 years old, and I agree
-                            to the <Link href="#" className="font-medium text-primary underline">Terms of Use</Link> and <Link href="#" className="font-medium text-primary underline">Privacy Policy</Link>
+                        <p className='text-xs text-dark pt-5 tracking-tight text-center'>By signing up, I confirm that I am at least 18 years old, and I agree
+                            to the <Link href="/terms" className="font-medium text-primary underline">Terms of Use</Link> and <Link href="#" className="font-medium text-primary underline">Privacy Policy</Link>
                         </p>
 
                     </div>

@@ -89,7 +89,7 @@ export default function HelpView() {
 
                         </div>
 
-                        <div className="bg-[#F0F8FF] rounded-2xl p-8 pb-16 relative overflow-hidden">
+                        <div className="bg-[#EDF9F2] rounded-2xl p-8 pb-16 relative overflow-hidden">
 
                             <h2 className="text-xl font-semibold tracking-tight mb-3">Report an issue</h2>
 

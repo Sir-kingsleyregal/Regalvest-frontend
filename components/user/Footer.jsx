@@ -175,7 +175,7 @@ const Footer = () => {
                 </li>
 
                 <li>
-                  <Link href="/policy">Privacy Policy</Link>
+                  <Link href="#">Privacy Policy</Link>
                 </li>
 
               </ul>

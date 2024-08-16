@@ -18,8 +18,8 @@ const Banner = () => {
 
                         <div class="lg:w-1/2">
 
-                            <h1 class="text-3xl sm:text-5xl font-bold xl:text-[55px] sm:leading-[62px] tracking-tight">Regalvest Universe, {' '} <span className='text-black/60'> Empowering Access </span> {' '}
-                           To Digital & Tangible Assets</h1>
+                            <h1 class="text-3xl sm:text-5xl font-bold xl:text-[50px] sm:leading-[62px] tracking-tight">Regalvest Universe, {' '} <span className='text-black/60'> Empowering Access </span> {' '}
+                           to Digital & Tangible Assets</h1>
 
 
                             <div className="mt-7 sm:w-[80%]">
