@@ -18,7 +18,7 @@ const Testimonial = () => {
 
                 <div className="flex flex-wrap lg:flex-nowrap gap-5 m-auto justify-center">
 
-                    <div className="space-y-4 rounded-md bg-white p-3 sm:p-6 w-full ">
+                    <div className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full ">
 
                         <Image src='/images/star.svg' width={85} height={16} />
 
@@ -37,7 +37,7 @@ const Testimonial = () => {
 
                     </div>
 
-                    <div className="space-y-4 rounded-md bg-white p-3 sm:p-6 w-full">
+                    <div className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full">
 
                         <Image src='/images/star.svg' width={85} height={16} />
 
@@ -56,7 +56,7 @@ const Testimonial = () => {
 
                     </div>
 
-                    <div className="space-y-4 rounded-md bg-white p-3 sm:p-6 w-full">
+                    <div className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full">
 
                         <Image src='/images/star.svg' width={85} height={16} />
 
