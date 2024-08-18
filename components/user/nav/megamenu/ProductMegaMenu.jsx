@@ -3,6 +3,7 @@ import products from '@/jsons/navproducts';
 import { EachElement } from '@/utils/Each';
 import React, { useState } from 'react';
 import WalletIcon2 from '@/components/icons/WalletIcon2';
+import Image from 'next/image';
 
 const ProductMegaMenu = ({ open }) => {
 
@@ -50,7 +51,8 @@ const ProductMegaMenu = ({ open }) => {
                                 return (
                                     <Link href="#" key={index} className="py-2 transition-all duration-300">
                                         <div className="flex items-center gap-x-2">
-                                            <WalletIcon2 width={22} height={22} color={color} />
+                                            <Image src={item?.image} alt={item.name} width={24} height={24} />
+                                            {/* <WalletIcon2 width={22} height={22} color={color} /> */}
                                             <h3 className="text-sm font-semibold" style={{ color: color }}>{item.name}</h3>
                                         </div>
                                         <p className="pt-3 text-xs text-[#344054] w-[90%] transition-all duration-300">{item.desc}</p>

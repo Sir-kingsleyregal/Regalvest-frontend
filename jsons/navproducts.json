@@ -5,26 +5,32 @@
         "sub": [
             {
                 "name": "Buy & Sell Digital Assets",
+                "image": "/images/products/buy.svg",
                 "desc": "Dive into the future of finance by buying and selling digital assets with ease."
             },
             {
                 "name": "Swap Coin",
+                "image": "/images/products/swap.svg",
                 "desc": "Instantly swap coins and maximize your crypto potential; it's Free, Safe, and seamless."
             },
             {
                 "name": "Staking",
+                "image": "/images/products/staking.svg",
                 "desc": "Earn rewards by staking your digital assets securely."
             },
             {
                 "name": "Lending",
+                "image": "/images/products/lending.svg",
                 "desc": "Boost your earnings by lending your cryptocurrencies for passive income."
             },
             {
                 "name": "Gift Cards",
+                "image": "/images/products/gift-card.svg",
                 "desc": "Quickly sell gift cards for crypto or cash in seconds without stress."
             },
             {
                 "name": "P2P",
+                "image": "/images/products/p2p.svg",
                 "desc": "Engage in secure P2P trading and connect with global buyers and sellers."
             }
         ]
@@ -35,26 +41,32 @@
         "sub": [
             {
                 "name": "Cards",
+                "image": "/images/products/card.svg",
                 "desc": "Pay seamlessly online or offline anywhere, anytime with RegalPay cards. Go borderless and experience payments the redefined way!"
             },
             {
                 "name": "Bills & Utilities",
+                "image": "/images/products/bills.svg",
                 "desc": "Pay your bills and utilities effortlessly with our simplified, user-friendly platform."
             },
             {
                 "name": "Remittance",
+                "image": "/images/products/remit.svg",
                 "desc": "Experience fast, secure global money transfers, making it easy to send and receive funds across borders."
             },
             {
                 "name": "Merchants API",
+                "image": "/images/products/api.svg",
                 "desc": "Seamlessly integrate our Merchants API for streamlined transactions."
             },
             {
                 "name": "Convert",
+                "image": "/images/products/convert.svg",
                 "desc": "Convert currencies effortlessly with our intuitive tools for global commerce."
             },
             {
                 "name": "Betting",
+                "image": "/images/products/betting.svg",
                 "desc": "Elevate your betting experience with secure, lightning-fast transactions."
             }
         ]
@@ -65,22 +77,27 @@
         "sub": [
             {
                 "name": "R-Cash",
+                "image": "/images/products/cash.svg",
                 "desc": "Create an automated emergency fund with R-Cash to stay prepared and avoid financial strain during a crisis. Enjoy up to 10% annual interest on your savings!"
             },
             {
                 "name": "R-Vault",
+                "image": "/images/products/vault.svg",
                 "desc": "Lock away bulk sums with fixed savings and watch them grow until maturity. Achieve your future goals with up to 24.5% annual return, paid upfront!"
             },
             {
                 "name": "R-Safe",
+                "image": "/images/products/safe.svg",
                 "desc": "Supercharge your crypto savings with ease and earn competitive interest rates. Save smarter, earn more, and reach your financial goals faster with up to 20% annual interest."
             },
             {
                 "name": "R-Dollar",
+                "image": "/images/products/dollar.svg",
                 "desc": "Save, protect, and grow your money in Dollars. Earn up to 15% annually, paid monthly, with the flexibility to withdraw anytime."
             },
             {
                 "name": "R-Grow",
+                "image": "/images/products/grow.svg",
                 "desc": "Reach your goals faster with an 11% annual return. Save towards a common goal and earn high-yield rewards for hitting your target!"
             }
         ]
@@ -91,18 +108,22 @@
         "sub": [
             {
                 "name": "Real Estate",
+                "image": "/images/products/estate.svg",
                 "desc": "Invest in globally diversified premium real estate opportunities, watch your wealth grow with prime properties, and earn steady high-yield returns. A next-gen property investing experience."
             },
             {
                 "name": "Stocks & ETFs",
+                "image": "/images/products/stock.svg",
                 "desc": "Harness the potential of stocks and ETFs to build a diversified portfolio and unlock market potential!"
             },
             {
                 "name": "Crypto",
+                "image": "/images/products/crypto.svg",
                 "desc": "Explore the exciting future of finance with crypto investments for unimaginable high-potential returns."
             },
             {
                 "name": "Agriculture",
+                "image": "/images/products/agric.svg",
                 "desc": "Cultivate your wealth by investing in agriculture to drive food security and harvest exceptional returns from a thriving industry."
             }
         ]
