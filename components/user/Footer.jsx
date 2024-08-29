@@ -19,7 +19,7 @@ const Footer = () => {
 
             <div className="lg:mb-0 max-w-md">
 
-              <h2 className='text-2xl font-medium text-white sm:text-3xl tracking-tighter'>Download the Regalvest app to start your savings, <span className='text-white/70'>trading & investing journey now.</span> </h2>
+              <h2 className='text-xl font-medium text-white sm:text-2xl tracking-tighter'>Download the Regalvest app to start your savings, <span className='text-white/70'>trading & investing journey now.</span> </h2>
 
               <div className="flex items-center gap-x-2 mt-6">
 
@@ -90,25 +90,32 @@ const Footer = () => {
 
               <p className='text-xs text-white/90 lg:pt-2 font-light leading-5'>Trade. Save. Pay. Invest.  Remit. Send. <br className='hidden lg:block' /> Watch. Play. Explore.  Regalvest is the <br className='hidden lg:block' /> super platform that does it all.</p>
 
-              <div className="flex items-center gap-3 flex-wrap">
-
-                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/instagram.svg' width={16} height={16} alt='Instagram' />
+              <div className="flex items-center gap-3 flex-wrap text-white">
+                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
+                  <i className="fa-brands fa-instagram text-lg"></i>
                 </Link>
 
-                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/linkedin.svg' width={16} height={16} alt='Linkedin' />
+                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
+                  <i className="fa-brands fa-linkedin-in text-lg"></i>
                 </Link>
 
-                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/facebook.svg' width={16} height={16} alt='Facebook' />
+                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
+                  <i className="fa-brands fa-facebook-f text-lg"></i>
                 </Link>
 
-                <Link href="#" className="inline-flex items-center justify-center p-1.5 border border-[#BABABA] rounded-full">
-                  <Image src='/images/media/x.svg' width={16} height={16} alt='X' />
+                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
+                  <i className="fa-brands fa-x-twitter text-lg"></i>
                 </Link>
 
+                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
+                  <i className="fa-brands fa-telegram text-lg"></i>
+                </Link>
+
+                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
+                  <i className="fa-brands fa-youtube text-lg"></i>
+                </Link>
               </div>
+
 
             </div>
 
@@ -188,15 +195,15 @@ const Footer = () => {
 
               <ul className='text-white/50 space-y-3 font-light list-none text-xs'>
 
-              <li>
+                <li>
                   <Link href="/help">Help Center</Link>
                 </li>
 
-              <li>
+                <li>
                   <Link href="/contact">Contact Support </Link>
                 </li>
 
-              <li>
+                <li>
                   <Link href="/faqs">FAQ</Link>
                 </li>
 
