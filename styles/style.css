@@ -51,3 +51,15 @@
   font-weight: light;
   margin: 4px 8px !important;
 }
+
+.slick-slide {
+  padding: 0 10px; 
+}
+
+.slick-list {
+  margin: 0 -10px; 
+}
+
+.slick-prev, .slick-next{
+  display: none !important;
+}

@@ -126,9 +126,9 @@ export default function HomeView() {
 
                 <Container>
 
-                    <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 lg:justify-between gap-6 sm:w-4/5 lg:w-full lg:flex-row lg:gap-32 py-12">
+                    <div className="flex flex-col items-center justify-center mx-auto lg:mx-0 gap-6 sm:w-4/5 lg:w-full lg:flex-row py-12">
 
-                        <div className="h-full lg:w-[50%] z-10">
+                        <div className="h-full lg:w-[40%] 2xl:w-1/2 z-10">
 
                             <h3 className="text-2xl font-semibold text-black lg:text-3xl pb-5 tracking-tight leading-7">Everything You Need To Seamlessly Trade Digital Assets </h3>
 
@@ -136,7 +136,7 @@ export default function HomeView() {
                                 Choose from a variety of trade solutions designed to help you navigate the markets confidently and achieve your trading goals. Buy, sell, and exchange digital assets effortlessly at the best prices—no hassle, just results.
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-3 mb-6 tracking-tight max-w-sm">
+                            <div className="flex flex-wrap justify-between items-center gap-3 mb-6 tracking-tight max-w-sm">
 
                                 <div className="flex items-center gap-x-2">
                                     <ListIcon color="#2F80ED" />
@@ -180,7 +180,7 @@ export default function HomeView() {
                         </div>
 
                         <div className="relative lg:w-[40%[ overflow-hidden">
-                            <Image className="lg:max-w-3xl" src="/images/06.svg" alt="stats illustration" width="850" height="568" />
+                            <Image className="lg:max-w-md" src="/images/06.png" alt="stats illustration" width="850" height="568" />
                         </div>
 
                     </div>
@@ -275,7 +275,7 @@ export default function HomeView() {
 
                                 <p className="text-sm font-medium text-primary pb-5 uppercase">Be Limitless</p>
 
-                                <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-5xl pb-5 tracking-tight">Do more with your <br /> money with RegalPay</h3>
+                                <h3 className="text-2xl sm:text-3xl font-semibold text-black lg:text-4xl pb-5 tracking-tight">Do more with your money with RegalPay</h3>
 
                                 <p className="text-dark text-xs sm:text-sm lg:leading-6">
                                     We see ourselves as superheroes and our goal isn't to follow the status quo; we're dedicated to crafting innovative solutions that are simply mind-blowing. Enjoy borderless payments with RegalPay. Our solutions are user-friendly, fast and secure.

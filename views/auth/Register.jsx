@@ -92,9 +92,9 @@ const Register = () => {
 
                                         <CustomPhoneInput name="phone" label="Mobile Number*" />
 
-                                        <CustomInput label="Referral (Optional)" name="referral" type="text" placeholder="Paste your referral code" />
-
                                         <CustomPassword label="Password" name="password" placeholder="Password" />
+
+                                        <CustomInput label="Referral (Optional)" name="referral" type="text" placeholder="Paste your referral code" />
 
                                         <ButtonOne
                                             type="submit"
