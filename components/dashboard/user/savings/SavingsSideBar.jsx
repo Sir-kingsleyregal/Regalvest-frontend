@@ -14,6 +14,7 @@ import usersService from '@/services/usersService'
 import { useDebounce } from '@/utils/useDebounce'
 import { getErrorMessage } from '@/utils/errorUtils'
 import toast from 'react-hot-toast'
+import { getFormattedCoin } from '@/utils/formatCoin'
 
 const SavingsSideBar = ({ open, setOpen, data, token }) => {
 
@@ -78,7 +79,7 @@ const SavingsSideBar = ({ open, setOpen, data, token }) => {
                             convert_to: '',
                         }}
                         validationSchema={savingsSchema}
-                        onSubmit={ async (values, actions) => {
+                        onSubmit={async (values, actions) => {
                             setLoading(true)
                             try {
                                 const { convert_to, ...payload } = values;
@@ -96,6 +97,8 @@ const SavingsSideBar = ({ open, setOpen, data, token }) => {
                         {({ values, setFieldValue }) => {
 
                             const [convertedData, setConvertedData] = useState(null);
+                            const [cLoading, setCLoading] = useState(false);
+                            const [error, setError] = useState(null);
 
                             const debouncedAmount = useDebounce(values.amount, 500);
                             const debouncedCurrency = useDebounce(values.currency, 500);
@@ -104,8 +107,22 @@ const SavingsSideBar = ({ open, setOpen, data, token }) => {
                             useEffect(() => {
                                 if (debouncedAmount && debouncedCurrency && debouncedConvertTo) {
                                     const fetchConversion = async () => {
-                                        const data = await usersService.getCurrencyConversion(debouncedAmount, debouncedCurrency, debouncedConvertTo, token);
-                                        setConvertedData(data);
+                                        setCLoading(true);
+                                        setError(null);
+                                        try {
+                                            const response = await usersService.getCurrencyConversion(
+                                                debouncedAmount,
+                                                debouncedCurrency,
+                                                debouncedConvertTo,
+                                                token
+                                            );
+                                            setConvertedData(response?.data?.data);
+                                        } catch (error) {
+                                            setError("Failed to fetch conversion data. Please try again.");
+                                            console.error("Currency conversion failed:", error);
+                                        } finally {
+                                            setCLoading(false);
+                                        }
                                     };
                                     fetchConversion();
                                 }
@@ -130,13 +147,31 @@ const SavingsSideBar = ({ open, setOpen, data, token }) => {
 
                                         <CustomCurrencyInput
                                             formGroupClass='mb-2'
-                                            className="rounded-xl pr-32"
+                                            className="rounded-xl"
                                             label="What’s your overall target amount for this plan?"
                                             name="amount"
                                             currencyType={data?.currency}
                                             type="text" />
 
-                                        <span class="absolute right-3 top-[36px] inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-full text-[12px] font-medium bg-[#F2F4F7] text-[#344054]">$1.96772271</span>
+                                        <div className="mb-3 flex items-center gap-1 justify-end">
+                                            {cLoading ? (
+                                                <p className="text-xs">Getting currency conversion data...</p>
+                                            ) : error ? (
+                                                <p className="text-xs text-red-500">{error}</p>
+                                            ) : (
+                                                convertedData && (
+                                                    <div className="flex items-center">
+                                                        <span className="justify-end w-auto gap-x-1.5 py-1.5 px-3 rounded-full text-[12px] font-medium bg-[#F2F4F7] text-[#344054]">
+                                                            {getFormattedCoin(
+                                                                convertedData?.to_currency,
+                                                                convertedData?.to_amount || 0
+                                                            )}
+                                                        </span>
+                                                        <p className="text-xs uppercase">{convertedData?.to_currency}</p>
+                                                    </div>
+                                                )
+                                            )}
+                                        </div>
 
                                     </div>
 
