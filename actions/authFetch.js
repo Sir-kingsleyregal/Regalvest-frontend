@@ -1,36 +1,23 @@
-'use server'
-import { authOptions, axios } from "@/lib";
-import { getServerSession } from "next-auth";
-import { signOut } from "next-auth/react";
-import { redirect } from "next/navigation";
+import { getSession } from "next-auth/react";
+import axios from "axios";
 
 export default async function authFetch(url, method = "GET", body) {
-  const session = await getServerSession(authOptions);
+  
+  const session = await getSession();
 
   try {
-    const config = {
-      method: method,
+    const response = await axios({
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}${url}`,
+      method,
       headers: {
-        Authorization: `Bearer ${session?.user?.accessToken}`,
-        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.user.accessToken}`,
+        Accept: "application/json",
       },
       data: body,
-    };
-
-    const response = await axios(url, config); // Assuming axiosInstance handles URL correctly
+    });
 
     return response.data;
   } catch (error) {
-    if (error.response) {
-      const { status, data } = error.response;
-
-      if (status === 401 && data.message === "Session ended") {
-        await signOut({ redirect: false });
-        redirect("/login");
-      }
-      throw new Error(`Error fetching data: ${status} - ${error.message} from ${url}`);
-    } else {
-      throw new Error(`Error fetching data: ${error.message} from ${url}`);
-    }
+    return Promise.reject(error.response?.data);
   }
 }

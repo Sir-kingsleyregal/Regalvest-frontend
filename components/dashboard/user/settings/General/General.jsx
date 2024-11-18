@@ -11,7 +11,7 @@ const General = ({ user, token }) => {
 
             <KYC user={user} token={token} />
 
-            <NextOfKin token={token} />
+            <NextOfKin user={user} token={token} />
         
     </div>
   )

@@ -4,12 +4,15 @@ import InboxIcon from '@/components/icons/InboxIcon';
 import { usePathname } from 'next/navigation'
 import LanguageDropdown from '../LanguageDropdown';
 import ProfileDropdown from '../ProfileDropdown';
+import { useSession } from 'next-auth/react';
 
 const NavBar = ({ open, setOpen }) => {
 
     const pathname = usePathname()
     const trimmedPathname = pathname.substring(1);
     const pageName = trimmedPathname.startsWith('dashboard/') ? trimmedPathname.substring(10) : trimmedPathname;
+
+    const { data: session } = useSession();
 
         return (
             <header className="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full bg-[#FAFAFB] border-b  text-sm py-3 ">
@@ -58,7 +61,7 @@ const NavBar = ({ open, setOpen }) => {
                                 <BellIcon color='#000' width="20" height="21" />
                             </div>
 
-                            <ProfileDropdown />
+                            <ProfileDropdown user={session?.user} />
 
                         </div>
 

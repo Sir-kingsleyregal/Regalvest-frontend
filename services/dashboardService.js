@@ -8,7 +8,21 @@ const updatePassword = async (payload, token) => {
 };
 
 const updateProfile = async (payload, token) => {
-    const response = await axios.post("profile/update/settings", payload, {
+    const response = await axios.post("profile/update", payload, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
+const updateNOK = async (payload, token) => {
+    const response = await axios.post("profile/update/next-of-kin", payload, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
+const updateKYC = async (payload, token) => {
+    const response = await axios.post("profile/update/kyc", payload, {
         headers: { Authorization: `Bearer ${token}` }
     });
     return response.data;
@@ -32,6 +46,8 @@ const uploadFile = async (payload) => {
 const dashboardService = {
     updatePassword,
     updateProfile,
+    updateKYC,
+    updateNOK,
 
     // UPLOAD
     getUploadLink,

@@ -19,9 +19,9 @@ const Essentials = () => {
 
                     <Spend />
 
-                    <EssentialCard bg='bg-[#E6F9FF]' title='Explore Savings' desc='Lorem ipsum dolor sit amet consectetur.Lorem ipsum dolor sit amet consectetur.' img='/images/dashboard/essentials/saving.png' />
+                    <EssentialCard link='savings' bg='bg-[#E6F9FF]' title='Explore Savings' desc='Lorem ipsum dolor sit amet consectetur.Lorem ipsum dolor sit amet consectetur.' img='/images/dashboard/essentials/saving.png' />
 
-                    <EssentialCard bg='bg-[#ECFBEC]' title='Explore Investment' desc='Lorem ipsum dolor sit amet consectetur.Lorem ipsum dolor sit amet consectetur.' img='/images/dashboard/essentials/invest.png' />
+                    <EssentialCard link='invest' bg='bg-[#ECFBEC]' title='Explore Investment' desc='Lorem ipsum dolor sit amet consectetur.Lorem ipsum dolor sit amet consectetur.' img='/images/dashboard/essentials/invest.png' />
 
                 </div>
 

@@ -1,14 +1,14 @@
 'use client'
 
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid';
-import fiats from '@/jsons/fiat'
+import { useClickOutside } from '@/lib';
 
-const FiatWalletDropdown = () => {
-
+const FiatWalletDropdown = ({ fiats = [], onSelectFiat }) => {
+    
     const [open, setopen] = useState(false);
-    const [selectedFiat, setselectedFiat] = useState(fiats[0]);
-
+    const [selectedFiat, setselectedFiat] = useState(fiats.length > 0 ? fiats[0] : null);
+    
     const toggleDropdown = () => {
         setopen(!open);
     };
@@ -16,40 +16,18 @@ const FiatWalletDropdown = () => {
     const handleFiatSelect = (fiat) => {
         setselectedFiat(fiat);
         toggleDropdown();
+        onSelectFiat(fiat)
     };
 
-    // ONCLICK OUTSIDE
     const fiatMenu = useRef(null);
-
-    // Close the mega menu when clicking outside of it
-    const handleClickOutside = (event) => {
-        if (fiatMenu.current && !fiatMenu.current.contains(event.target)) {
-            setopen(false);
-        }
-    };
-
-    useEffect(() => {
-        // Add event listener to detect clicks outside of the mega menu
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            // Remove the event listener when the component unmounts
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
+    useClickOutside(fiatMenu, () => setopen(false));
 
     return (
         <div ref={fiatMenu} className="relative">
             
-            <div
-                onClick={toggleDropdown}
-                className="flex cursor-pointer items-center font-medium text-slate-600 hover:text-slate-500 text-xs gap-x-2"
-            >
-                <img
-                    src={selectedFiat.image}
-                    className="h-4 w-4 rounded-full object-fill"
-                    alt="Fait Wallet"
-                />
-                <h5 className='text-sm text-black'> { selectedFiat.name } </h5>
+            <div onClick={toggleDropdown}
+                className="flex cursor-pointer items-center font-medium text-slate-600 hover:text-slate-500 text-xs gap-x-2">
+                <h5 className='text-sm text-black'> { selectedFiat?.name } </h5>
                 {open ? (
                     <ChevronUpIcon className="h-3 w-3 text-black" />
                 ) : (
@@ -58,17 +36,14 @@ const FiatWalletDropdown = () => {
             </div>
 
 
-            <div className={`z-10 duration-300 ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 pointer-events-none -translate-y-2'}  left-0 top-8 bg-white divide-y divide-gray-100 rounded-lg border w-auto absolute`}>
+            <div className={`z-10 duration-300 max-h-60 overflow-y-auto w-full min-w-48 ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 pointer-events-none -translate-y-2'}  left-0 top-8 bg-white divide-y divide-gray-100 rounded-lg border w-auto absolute`}>
                 <ul className="py-2 text-sm text-gray-700 space-y-1">
 
                     {fiats.map((fiat) => (
 
                         <li>
-                            <a href='javascript:void(0)' onClick={() => handleFiatSelect(fiat)} className={`flex cursor-pointer items-center font-medium gap-x-2 px-4 py-2 text-xs hover:bg-gray-100 ${selectedFiat === fiat && 'bg-gray-100'} `}
-                            >
-                                <img className="w-5 border h-5 rounded-full object-fill"
-                                    alt="fiat" src={fiat.image} />
-                                {fiat.name}
+                            <a href='javascript:void(0)' onClick={() => handleFiatSelect(fiat)} className={`flex cursor-pointer items-center font-medium gap-x-2 px-4 py-2 text-xs hover:bg-gray-100 ${selectedFiat === fiat && 'bg-gray-100'} `}>
+                                {fiat?.name}
                             </a>
                         </li>
 

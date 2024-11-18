@@ -28,7 +28,7 @@ const SavingsCard = ({ bg, title, desc, onClick }) => {
 
             <div className="pb-5">
 
-                <h2 className='text-lg 2xl:text-xl font-semibold text-black pb-2' style={{ color: color }}> {title} </h2>
+                <h2 className='text-lg 2xl:text-xl font-semibold text-black pb-2 capitalize' style={{ color: color }}> {title} </h2>
 
                 <p className={`text-xs 2xl:text-sm leading-[17.5px] ${text} `}> {desc} </p>
 

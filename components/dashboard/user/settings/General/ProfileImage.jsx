@@ -1,11 +1,17 @@
-import React, { useState } from 'react';
-import Image from 'next/image';
+import React, { useState, useEffect } from 'react';
 import Avatar from '@/components/Avatar';
 
-const ProfileImage = ({ setFieldValue }) => {
+const ProfileImage = ({ setFieldValue, image_url, name }) => {
+
     const [selectedFile, setSelectedFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [errorMessage, setErrorMessage] = useState('');
+
+    useEffect(() => {
+        if (image_url) {
+            setPreview(image_url); 
+        }
+    }, [image_url]);
 
     const handleFileChange = (e) => {
         const file = e.target.files[0];
@@ -35,7 +41,7 @@ const ProfileImage = ({ setFieldValue }) => {
                 {preview ? (
                     <img src={preview} alt="Preview" className="h-full w-full object-cover rounded-full" />
                 ) : (
-                    <Avatar name="Adeoye Solomon" size="h-24 w-24" bgColor="bg-blue" textColor="text-white" fontSize="text-2xl" />
+                    <Avatar name={name} size="h-24 w-24" bgColor="bg-blue" textColor="text-white" fontSize="text-2xl" />
                 )}
                 <input
                     type="file"
@@ -47,7 +53,6 @@ const ProfileImage = ({ setFieldValue }) => {
             </div>
             {errorMessage && <p className="text-red-500 text-xs text-center">{errorMessage}</p>}
         </>
-
     );
 };
 

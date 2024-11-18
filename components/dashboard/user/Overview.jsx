@@ -31,7 +31,7 @@ const Overview = () => {
 
                     <div className="space-y-1.5 sm:space-y-3 relative flex flex-col w-full p-5 bg-blue text-white rounded-lg bg-clip-border py-6">
 
-                        <p className=" text-sm uppercase tracking-tight">Total Savings</p>
+                        <p className=" text-sm uppercase tracking-tight">Total Investments</p>
 
                         <div className="flex items-center gap-x-0.5">
                             <ArrowIcon color='#47D16C' />

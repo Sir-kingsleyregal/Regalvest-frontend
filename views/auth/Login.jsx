@@ -126,7 +126,7 @@ const Login = () => {
 
                         <div className="mt-4">
 
-                            <p className='text-xs text-dark mb-5 tracking-tight text-center'>Sign up with google, apple and facebook</p>
+                            <p className='text-xs text-dark mb-5 tracking-tight text-center'>Sign in with google, apple and facebook</p>
 
                             <div className="flex items-center justify-center gap-x-5">
 

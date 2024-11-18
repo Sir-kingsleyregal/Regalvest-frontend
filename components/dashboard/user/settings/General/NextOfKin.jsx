@@ -13,18 +13,33 @@ import dashboardService from '@/services/dashboardService';
 import { getErrorMessage } from '@/utils/errorUtils';
 import toast from 'react-hot-toast';
 import Spinner from '@/components/loader/Spinner';
+import { useSession } from 'next-auth/react';
 
-const NextOfKin = ({ token }) => {
+const NextOfKin = ({ token, user }) => {
 
+    const { data: session, update } = useSession();
     const [loading, setLoading] = useState(false)
     const countries = Country.getAllCountries();
 
     const [cities, setCities] = useState([]);
 
-    const fetchCities = (countryName) => {
-        const country = countries.find(country => country.name === countryName);
+    const fetchCities = (countryName, setFieldValue) => {
+
+        const country = countries.find((country) => country.name === countryName);
+        
+        if (!country) return;
+
         const fetchedCities = State.getStatesOfCountry(country.isoCode);
         setCities(fetchedCities);
+
+        const userCity = user?.nok?.city || '';
+
+        if (userCity) {
+            const matchedCity = fetchedCities.find((city) => city.name == userCity);
+            if (matchedCity) {
+                setFieldValue('nok_city', matchedCity.name);
+            }
+        }
     };
 
     const validationSchema = Yup.object().shape({
@@ -43,14 +58,14 @@ const NextOfKin = ({ token }) => {
 
             <Formik
                 initialValues={{
-                    nok_name: '',
-                    nok_email: '',
-                    nok_phone: '',
-                    nok_country: '',
-                    nok_city: '',
-                    nok_relationship: '',
-                    nok_dob: '',
-                    nok_address: ''
+                    nok_name: user?.nok?.name || '',
+                    nok_email: user?.nok?.email || '',
+                    nok_phone: user?.nok?.phone || '',
+                    nok_country: user?.nok?.country || '',
+                    nok_city: user?.nok?.city || '',
+                    nok_relationship: user?.nok?.relationship || '',
+                    nok_dob: user?.nok?.date_of_birth || '',
+                    nok_address: user?.nok?.address || ''
                 }}
                 validationSchema={validationSchema}
                 onSubmit={async (values, actions) => {
@@ -59,9 +74,16 @@ const NextOfKin = ({ token }) => {
 
                     try {
 
-                        const response = await dashboardService.updateProfile(values, token);
-                        console.log(response);
-                        // toast.success(response?.message)
+                        const response = await dashboardService.updateNOK(values, token);
+                        toast.success(response?.message)
+
+                        await update({
+                            ...session,
+                            user: {
+                                ...session.user,
+                                nok: response.data
+                            },
+                        });
 
                     } catch (error) {
 
@@ -76,12 +98,13 @@ const NextOfKin = ({ token }) => {
             >
                 {({ values, setFieldValue, errors, touched }) => {
 
+
                     useEffect(() => {
                         if (values.nok_country) {
-                            fetchCities(values.nok_country);
-                            setFieldValue('nok_city', '');
+                            fetchCities(values.nok_country, setFieldValue);
+                            setFieldValue('nok_city', user?.nok?.city || '');
                         }
-                    }, [values.nok_country]);
+                    }, [values.nok_country, user?.nok?.city, setFieldValue]);
 
                     return (
 

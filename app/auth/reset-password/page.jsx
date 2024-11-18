@@ -1,5 +1,6 @@
 import { authOptions } from '@/lib';
-import ResetPassword from '@/views/auth/ResetPassword';
+import 
+ResetPassword from '@/views/auth/ResetPassword';
 import { getServerSession } from 'next-auth';
 import { redirect } from 'next/navigation';
 import React from 'react'

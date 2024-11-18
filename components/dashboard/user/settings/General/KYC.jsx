@@ -10,18 +10,40 @@ import kyc from '@/jsons/kyc'
 import { EachElement } from '@/utils/Each';
 import { Country, State } from 'country-state-city';
 import CustomPhoneInput from '@/components/FormElements/CustomPhoneInput';
+import Spinner from '@/components/loader/Spinner';
+import toast from 'react-hot-toast';
+import dashboardService from '@/services/dashboardService';
+import { getErrorMessage } from '@/utils/errorUtils';
+import { uploadFiles } from '@/lib';
+import CustomFileInput from '@/components/FormElements/CustomFileInput';
+import { useSession } from 'next-auth/react';
 
-const KYC = ({ user }) => {
+const KYC = ({ user, token }) => {
+
+    const { data: session, update } = useSession();
 
     const countries = Country.getAllCountries();
+    const [loading, setLoading] = useState(false)
 
     const [cities, setCities] = useState([]);
 
-    const fetchCities = (countryName) => {
-        const country = countries.find(country => country.name === countryName);
+    const fetchCities = (countryName, setFieldValue) => {
+        const country = countries.find((country) => country.name === countryName);
+        if (!country) return;
+
         const fetchedCities = State.getStatesOfCountry(country.isoCode);
         setCities(fetchedCities);
+
+        const userCity = user?.kyc?.city || '';
+
+        if (userCity) {
+            const matchedCity = fetchedCities.find((city) => city.name == userCity);
+            if (matchedCity) {
+                setFieldValue('city', matchedCity.name);
+            }
+        }
     };
+
 
     const validationSchema = Yup.object().shape({
         kycName: Yup.string().required('Full name is required'),
@@ -39,19 +61,58 @@ const KYC = ({ user }) => {
         <div className='w-full'>
 
             <Formik
+                enableReinitialize
                 initialValues={{
                     kycName: user?.name || '',
                     kycPhone: user?.phone || '',
-                    country: '',
-                    city: '',
-                    occupation: '',
-                    dob: '',
-                    kyc_file_type: '',
+                    country: user?.kyc?.country || '',
+                    city: user?.kyc?.city || '',
+                    occupation: user?.kyc?.occupation || '',
+                    dob: user?.kyc?.date_of_birth || '',
+                    kyc_file_type: user?.kyc?.file_type || '',
                     file: null,
-                    address: ''
+                    address: user?.kyc?.address || '',
                 }}
                 validationSchema={validationSchema}
-                onSubmit={(values, actions) => {
+                onSubmit={async (values, actions) => {
+
+                    setLoading(true)
+
+                    try {
+
+                        let cleanImageUrl = null;
+
+                        if (values.file) {
+                            cleanImageUrl = await uploadFiles(values.file, token);
+                        }
+
+                        const { file, ...filteredValues } = values;
+
+                        const data = {
+                            ...filteredValues,
+                            ...(cleanImageUrl && { kyc_url: cleanImageUrl[0] })
+                        };
+
+                        const response = await dashboardService.updateKYC(data, token);
+
+                        await update({
+                            ...session,
+                            user: {
+                                ...session.user,
+                                kyc: response.data
+                            },
+                        });
+
+                        toast.success(response?.message || 'KYC updated successfully');
+
+                    } catch (error) {
+
+                        const message = getErrorMessage(error);
+                        toast.error(message || 'An error occurred while updating your KYC.');
+
+                    } finally {
+                        setLoading(false);
+                    }
 
                 }}
             >
@@ -59,10 +120,10 @@ const KYC = ({ user }) => {
 
                     useEffect(() => {
                         if (values.country) {
-                            fetchCities(values.country);
-                            setFieldValue('city', '');
+                            fetchCities(values.country, setFieldValue);
+                            setFieldValue('city', user?.kyc?.city || '');
                         }
-                    }, [values.country]);
+                    }, [values.country, user?.kyc?.city, setFieldValue]);
 
                     return (
 
@@ -115,14 +176,23 @@ const KYC = ({ user }) => {
                                         )} />
                                     </CustomSelect>
 
-                                    <CustomInput className='py-1.5 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Proof of ID*" name="file" type="file" />
+                                    <CustomFileInput
+                                        label="Proof of ID*"
+                                        name="file"
+                                        setFieldValue={setFieldValue}
+                                        className="py-1.5 rounded-[8px] text-blue font-medium bg-[#F4F6FB]"
+                                    />
 
                                 </div>
 
                                 <TextArea label="Address Details" placeholder="Type your address..." name="address" className="h-32 rounded-[8px] text-blue font-medium bg-[#F4F6FB]" />
 
                                 <Button type='submit' className='btn-blue'>
-                                    <EditIcon className='w-4 h-4' />
+                                    {loading ? (
+                                        <Spinner className='w-4 h-4' />
+                                    ) : (
+                                        <EditIcon className='w-4 h-4' />
+                                    )}
                                     <span>Submit KYC</span>
                                 </Button>
 

@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid';
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
+import Image from 'next/image';
+import Avatar from '../Avatar';
 
-const ProfileDropdown = () => {
+const ProfileDropdown = ({ user }) => {
 
     const [open, setOpen] = useState(false);
 
@@ -40,10 +42,16 @@ const ProfileDropdown = () => {
 
             <div onClick={toggleDropdown} className="flex items-center gap-x-1 bg-white border border-gray-300 py-1.5 px-2 rounded-xl text-black cursor-pointer w-full">
 
-                <img className="inline-block h-[1.5rem] w-[1.5rem] object-cover mb-0 pb-0 rounded-full" src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80' alt="Image Description" />
+                {/* <img className="inline-block h-[1.5rem] w-[1.5rem] object-cover mb-0 pb-0 rounded-full" src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80' alt="Image Description" /> */}
+
+                { user?.profile_image ? (
+                    <Image className='h-[1.7rem] w-[1.7rem] object-cover rounded-full' width={500} height={500} alt={user?.name} src={user?.profile_image} />
+                ) : (
+                    <Avatar name={user?.name} size='h-[1.7rem] w-[1.7rem]' bgColor="bg-blue" textColor="text-white" fontSize="text-xs" />
+                ) }
 
                 <div className='hidden lg:block'>
-                    <p className='pb-0 font-medium text-xs 2xl:text-sm tracking-tight capitalize'> John Doe </p>
+                    <p className='pb-0 font-medium text-xs 2xl:text-sm tracking-tight capitalize w-20 truncate'> { user?.name } </p>
                 </div>
 
                 <div className="hidden sm:block">
@@ -60,7 +68,7 @@ const ProfileDropdown = () => {
 
                 <div className="px-4 space-y-3">
 
-                    <Link onClick={closeDropdown} href="settings" class="block w-full cursor-pointer">
+                    <Link onClick={closeDropdown} href="/dashboard/settings" class="block w-full cursor-pointer">
                         Account Settings
                     </Link>
 

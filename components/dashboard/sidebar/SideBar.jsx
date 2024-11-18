@@ -100,7 +100,7 @@ const SideBar = ({ open, setOpen }) => {
 
                     <div className="relative mt-8 px-4">
 
-                        <hr className="mb-4 mt-0 border-t border-[#A3AED080]" />
+                        {/* <hr className="mb-4 mt-0 border-t border-[#A3AED080]" />
 
                         <SidebarLink
                             href='/dashboard/support'
@@ -108,7 +108,7 @@ const SideBar = ({ open, setOpen }) => {
                             text='Support'
                             isActive={pathname === '/dashboard/support'}
                             onClick={handleLinkClick}
-                        />
+                        /> */}
 
                         <button onClick={async () => await signOut()} className="btn bg-[#9D91EC70] text-white font-medium flex items-center gap-x-3 mt-5 w-full py-2 justify-center">
                             <svg width="19" height="18" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">

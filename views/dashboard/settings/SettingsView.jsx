@@ -19,8 +19,8 @@ export default function SettingsView({ session }) {
     { name: 'Privacy & Security', value: 'security' },
     { name: 'Referral', value: 'referral' },
     { name: 'FAQs', value: 'faq' },
-    { name: 'Support', value: 'support' },
-    { name: 'Notifications', value: 'notification' },
+    // { name: 'Support', value: 'support' },
+    // { name: 'Notifications', value: 'notification' },
     { name: 'Community', value: 'community' },
   ];
   const [activeTab, setActiveTab] = useState(statuses[0].value);
@@ -67,13 +67,13 @@ export default function SettingsView({ session }) {
           {activeTab === 'account' && <General token={accessToken} user={user} />}
 
           {/* KYC */}
-          {activeTab === 'kyc' && <KYC token={accessToken} /> }
+          {activeTab === 'kyc' && <KYC user={user} token={accessToken} /> }
 
           {/* SECURITY */}
           {activeTab === 'security' && <Security token={accessToken}/>}
 
           {/* Referral */}
-          {activeTab === 'referral' && <Referral /> }
+          {activeTab === 'referral' && <Referral user={user} /> }
 
           {/* Faqs */}
           {activeTab === 'faq' && <FaqPage /> }

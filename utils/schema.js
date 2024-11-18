@@ -57,14 +57,11 @@ export const ContactSchema = Yup.object().shape({
 });
 
 export const savingsSchema = Yup.object().shape({
-  currency: Yup.string().required('Currency is required'),
+  convert_to: Yup.string().required('Currency is required'),
   amount: Yup.number().required('Amount is required'),
   name: Yup.string().required('Name is required'),
-  source: Yup.string().required('Source is required'),
-  start: Yup.date().required('Start date is required'),
-  payback: Yup.date().required('Payback date is required'),
-  time: Yup.string().required('Time is required'),
-  autosave: Yup.boolean()
+  wallet_id: Yup.string().required('Source is required'),
+  end_date: Yup.date().required('End date is required'),
 });
 
 export const investmentSchema = Yup.object().shape({

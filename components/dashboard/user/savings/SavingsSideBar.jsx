@@ -4,14 +4,20 @@ import CustomSelect from '@/components/FormElements/CustomSelect'
 import ButtonOne from '@/components/ui/buttons/ButtonOne'
 import Slider from '@/components/ui/modals/Slider'
 import { EachElement } from '@/utils/Each'
-import generateDateRange from '@/utils/dateRangeUtils'
 import { savingsSchema } from '@/utils/schema'
 import { Form, Formik } from 'formik'
-import React, { useRef, useState } from 'react'
-import date from '@/jsons/date'
+import React, { useEffect, useRef, useState } from 'react'
 import SavingsModal from './SavingsModal'
+import CustomCurrencyInput from '@/components/FormElements/CustomCurrencyInput'
+import { useSelector } from 'react-redux'
+import usersService from '@/services/usersService'
+import { useDebounce } from '@/utils/useDebounce'
+import { getErrorMessage } from '@/utils/errorUtils'
+import toast from 'react-hot-toast'
 
-const SavingsSideBar = ({ open, setOpen, data }) => {
+const SavingsSideBar = ({ open, setOpen, data, token }) => {
+
+    const { wallet, wLoading } = useSelector((state) => state.wallet);
 
     const formikRef = useRef(null);
     const [loading, setLoading] = useState(false)
@@ -35,155 +41,161 @@ const SavingsSideBar = ({ open, setOpen, data }) => {
         color = '#FFFFFF'
     }
 
-    // GET DATE RANGES
-    const startRange = generateDateRange(0, 30);
-    const endRange = generateDateRange(31, 500);
-
     // MODAL FUNCTIONS
-    const [ modalOpen, setModalOpen ] = useState(false)
+    // const [modalOpen, setModalOpen] = useState(false)
 
     return (
         <>
 
-        <Slider open={open} setOpen={setOpen} onClose={closeDialog}>
+            <Slider open={open} setOpen={setOpen} onClose={closeDialog}>
 
-            <div className="py-5 px-7">
+                <div className="py-5 px-7">
 
-                <h2 className="font-semibold sm:text-lg"> {data.title} </h2>
+                    <h2 className="font-semibold sm:text-lg capitalize"> {data.name} </h2>
 
-                <div className="border p-5 rounded-lg mt-3 space-y-4 mb-6" style={{ backgroundColor: bg }}>
+                    <div className="border p-5 rounded-lg mt-3 space-y-4 mb-6" style={{ backgroundColor: bg }}>
 
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle opacity="0.4" cx="11.9987" cy="12" r="11.6667" fill={color} />
-                        <path d="M13.1654 6.16667C13.1654 6.811 12.643 7.33333 11.9987 7.33333C11.3544 7.33333 10.832 6.811 10.832 6.16667C10.832 5.52233 11.3544 5 11.9987 5C12.643 5 13.1654 5.52233 13.1654 6.16667Z" fill={color} />
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9.95703 9.66663C9.95703 9.18338 10.3488 8.79163 10.832 8.79163H11.9987C12.4819 8.79163 12.8737 9.18338 12.8737 9.66663V17.8333C12.8737 18.3165 12.4819 18.7083 11.9987 18.7083C11.5154 18.7083 11.1237 18.3165 11.1237 17.8333V10.5416H10.832C10.3488 10.5416 9.95703 10.1499 9.95703 9.66663Z" fill={color} />
-                    </svg>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle opacity="0.4" cx="11.9987" cy="12" r="11.6667" fill={color} />
+                            <path d="M13.1654 6.16667C13.1654 6.811 12.643 7.33333 11.9987 7.33333C11.3544 7.33333 10.832 6.811 10.832 6.16667C10.832 5.52233 11.3544 5 11.9987 5C12.643 5 13.1654 5.52233 13.1654 6.16667Z" fill={color} />
+                            <path fillRule="evenodd" clipRule="evenodd" d="M9.95703 9.66663C9.95703 9.18338 10.3488 8.79163 10.832 8.79163H11.9987C12.4819 8.79163 12.8737 9.18338 12.8737 9.66663V17.8333C12.8737 18.3165 12.4819 18.7083 11.9987 18.7083C11.5154 18.7083 11.1237 18.3165 11.1237 17.8333V10.5416H10.832C10.3488 10.5416 9.95703 10.1499 9.95703 9.66663Z" fill={color} />
+                        </svg>
 
-                    <p className={`text-xs 2xl:text-sm leading-5 `} style={{ color: color }} > {data.desc} </p>
+                        <p className={`text-xs 2xl:text-sm leading-5 `} style={{ color: color }} > {data.description} </p>
+
+                    </div>
+
+                    {/* form data */}
+                    <Formik
+                        innerRef={formikRef}
+                        initialValues={{
+                            package_id: data?.id || '',
+                            wallet_id: '',
+                            amount: '',
+                            name: '',
+                            currency: data?.currency || '',
+                            end_date: '',
+                            convert_to: '',
+                        }}
+                        validationSchema={savingsSchema}
+                        onSubmit={ async (values, actions) => {
+                            setLoading(true)
+                            try {
+                                const { convert_to, ...payload } = values;
+                                const response = await usersService.createSavings(payload, token)
+                                toast.success(response?.message)
+                                setOpen(false)
+                            } catch (error) {
+                                const message = getErrorMessage(error)
+                                toast.error(message)
+                            } finally {
+                                setLoading(false)
+                            }
+
+                        }} >
+                        {({ values, setFieldValue }) => {
+
+                            const [convertedData, setConvertedData] = useState(null);
+
+                            const debouncedAmount = useDebounce(values.amount, 500);
+                            const debouncedCurrency = useDebounce(values.currency, 500);
+                            const debouncedConvertTo = useDebounce(values.convert_to, 500);
+
+                            useEffect(() => {
+                                if (debouncedAmount && debouncedCurrency && debouncedConvertTo) {
+                                    const fetchConversion = async () => {
+                                        const data = await usersService.getCurrencyConversion(debouncedAmount, debouncedCurrency, debouncedConvertTo, token);
+                                        setConvertedData(data);
+                                    };
+                                    fetchConversion();
+                                }
+                            }, [debouncedAmount, debouncedCurrency, debouncedConvertTo]);
+
+                            return (
+
+                                <Form autoComplete='off'>
+
+                                    <CustomSelect
+                                        formGroupClass='mb-2'
+                                        className="py-2 rounded-xl"
+                                        label="In which currency would you like to calculate your wealth?"
+                                        name="convert_to">
+                                        <option value="" disabled selected>Select currency</option>
+                                        {wallet && wallet?.map((item, index) => (
+                                            <option key={index} value={item?.currency} className='uppercase'> {item?.currency} </option>
+                                        ))}
+                                    </CustomSelect>
+
+                                    <div className="relative">
+
+                                        <CustomCurrencyInput
+                                            formGroupClass='mb-2'
+                                            className="rounded-xl pr-32"
+                                            label="What’s your overall target amount for this plan?"
+                                            name="amount"
+                                            currencyType={data?.currency}
+                                            type="text" />
+
+                                        <span class="absolute right-3 top-[36px] inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-full text-[12px] font-medium bg-[#F2F4F7] text-[#344054]">$1.96772271</span>
+
+                                    </div>
+
+                                    <CustomInput
+                                        formGroupClass='mb-2'
+                                        className="py-2 rounded-xl"
+                                        label="What name will you like to call this plan?"
+                                        name="name"
+                                        type="text"
+                                        placeholder="Please Enter" />
+
+                                    <CustomSelect
+                                        formGroupClass='mb-2'
+                                        className="py-2 rounded-xl"
+                                        label="Choose a source of funds"
+                                        name="wallet_id">
+                                        <option value="" disabled selected>Select fund source</option>
+                                        {wallet && wallet?.map((item, index) => (
+                                            <option key={index} value={item?.id} className='uppercase'> {item?.currency} </option>
+                                        ))}
+                                    </CustomSelect>
+
+                                    <CustomInput
+                                        fformGroupClass='mb-2'
+                                        className="py-2 rounded-xl"
+                                        label="Set payback date"
+                                        name="end_date"
+                                        type="date"
+                                        placeholder="Please Enter Date"
+                                    />
+
+                                    {/* <CustomCheckbox className="text-primary"
+                                    label="Autosave"
+                                    name="autosave" /> */}
+
+                                </Form>
+
+                            )
+
+                        }}
+                    </Formik>
 
                 </div>
 
-                {/* form data */}
-                <Formik
-                    innerRef={formikRef}
-                    initialValues={{
-                        currency: '',
-                        amount: '',
-                        name: '',
-                        source: '',
-                        start: '',
-                        payback: '',
-                        time: '',
-                        autosave: false,
-                    }}
-                    validationSchema={savingsSchema}
-                    onSubmit={(values, actions) => {
-                        setLoading(true)
-                        setTimeout(() => {
-                            setLoading(false)
-                            setModalOpen(true)
-                            setOpen(false)
-                        }, 1000);
-                    }}
-                >
-                    {(props) => (
-                        <Form autoComplete='off'>
+                <div className="border-t border py-5">
 
-                            <CustomSelect
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="In which currency would you like to calculate your wealth?"
-                                name="currency">
-                                <option value="" disabled selected>Select currency</option>
-                                <option value="naira">Naira</option>
-                                <option value="usd">Dollar</option>
-                            </CustomSelect>
+                    <div className="px-7">
 
-                            <CustomInput
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="What’s your overall target amount for this plan?"
-                                name="amount"
-                                type="text"
-                                placeholder="NGN 330000"
-                            />
+                        <ButtonOne type='submit' onClick={() => { formikRef.current.submitForm() }} className='btn-primary' iconColor='text-primary' loading={loading}>
+                            Proceed
+                        </ButtonOne>
 
-                            <CustomInput
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="What name will you like to call this plan?"
-                                name="name"
-                                type="text"
-                                placeholder="Please Enter"
-                            />
-
-                            <CustomSelect
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="Choose a source of funds"
-                                name="source">
-                                <option value="" disabled selected>Select fund source</option>
-                                <option value="wallet">Wallet</option>
-                            </CustomSelect>
-
-                            <CustomSelect
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="Set start date"
-                                name="start">
-                                <option value="" disabled selected>Select a start date</option>
-                                <EachElement of={startRange} render={(item, index) => (
-                                    <option value={item.value}> {item.label} </option>
-                                )} />
-                            </CustomSelect>
-
-                            <CustomSelect
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="Set payback date"
-                                name="payback">
-                                <option value="" disabled selected>Select payback date</option>
-                                <EachElement of={endRange} render={(item, index) => (
-                                    <option value={item.value}> {item.label} </option>
-                                )} />
-                            </CustomSelect>
-
-                            <CustomSelect
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl"
-                                label="Select a time"
-                                name="time">
-                                <option value="" disabled selected>Select Preferred time</option>
-                                <EachElement of={date} render={(item, index) => (
-                                    <option value={item}> {item} </option>
-                                )} />
-                            </CustomSelect>
-
-                            <CustomCheckbox className="text-primary"
-                                label="Autosave"
-                                name="autosave" />
-
-                        </Form>
-                    )}
-                </Formik>
-
-            </div>
-
-            <div className="border-t border py-5">
-
-                <div className="px-7">
-
-                    <ButtonOne type='submit' onClick={() => { formikRef.current.submitForm() }} className='btn-primary' iconColor='text-primary' loading={loading}>
-                        Proceed
-                    </ButtonOne>
+                    </div>
 
                 </div>
 
-            </div>
+            </Slider>
 
-        </Slider>
-
-        <SavingsModal open={modalOpen} setOpen={setModalOpen} data={data} />
+            {/* <SavingsModal open={modalOpen} setOpen={setModalOpen} data={data} /> */}
 
         </>
     )

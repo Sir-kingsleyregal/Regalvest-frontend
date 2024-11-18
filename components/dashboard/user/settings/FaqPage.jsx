@@ -1,30 +1,10 @@
 import React from 'react'
 import Accordion from '../Accordion';
+import { useSelector } from 'react-redux';
 
 const FaqPage = () => {
 
-    const faqData = [
-        {
-            question: "How many consumers do you have on the platform?",
-            answer: "More than 150,000 users from all around Nigeria regularly make purchases on the platform. We are Nigeria's biggest B2C platform.",
-        },
-        {
-            question: "How does the order fulfilment process work?",
-            answer: "More than 150,000 users from all around Nigeria regularly make purchases on the platform. We are Nigeria's biggest B2C platform.",
-        },
-        {
-            question: "How does the order fulfilment process work?",
-            answer: "More than 150,000 users from all around Nigeria regularly make purchases on the platform. We are Nigeria's biggest B2C platform.",
-        },
-        {
-            question: "How does the order fulfilment process work?",
-            answer: "More than 150,000 users from all around Nigeria regularly make purchases on the platform. We are Nigeria's biggest B2C platform.",
-        },
-        {
-            question: "How does the order fulfilment process work??",
-            answer: "More than 150,000 users from all around Nigeria regularly make purchases on the platform. We are Nigeria's biggest B2C platform.",
-        },
-    ];
+    const faqData = useSelector((state) => state.general.faq);
 
     return (
         <>

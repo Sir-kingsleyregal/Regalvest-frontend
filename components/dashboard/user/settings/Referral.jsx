@@ -2,7 +2,7 @@ import { LinkIcon } from '@heroicons/react/24/outline';
 import React, { useRef } from 'react';
 import toast from 'react-hot-toast';
 
-const Referral = () => {
+const Referral = ({ user }) => {
     const referralLinkRef = useRef(null);
 
     const copyToClipboard = () => {
@@ -18,6 +18,8 @@ const Referral = () => {
 
         window.getSelection().removeAllRanges();
     };
+
+    const referralURL = `${window.location.origin}/auth/signup?refCode=${user.referral_id}`;
 
     return (
         <div className="w-full tracking-tight">
@@ -35,7 +37,7 @@ const Referral = () => {
 
                     <div className="flex rounded-lg">
 
-                        <input ref={referralLinkRef} type="text" value="https://app.regalvest.com/signup?refCode=donregalM2GCF" disabled className="form-control flex-1 py-2 rounded-e-none rounded-s-lg" />
+                        <input ref={referralLinkRef} type="text" value={referralURL} disabled className="form-control flex-1 py-2 rounded-e-none rounded-s-lg" />
 
                         <button type="button" onClick={copyToClipboard} className="btn btn-primary rounded-e-lg rounded-s-none text-xs flex items-center gap-x-1 px-4">
                             <LinkIcon className='w-4 h-4' />

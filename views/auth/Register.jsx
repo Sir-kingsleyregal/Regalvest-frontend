@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image'
 import { Form, Formik } from 'formik';
@@ -13,7 +13,7 @@ import SocialButton from '@/components/ui/buttons/SocialButton';
 import CustomPhoneInput from '@/components/FormElements/CustomPhoneInput';
 import { RegisterSchema } from '@/utils/schema';
 import AuthBg from '@/components/auth/AuthBg';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import authService from '@/services/authService';
 import toast from 'react-hot-toast';
 import { getErrorMessage } from '@/utils/errorUtils';
@@ -21,7 +21,17 @@ import { getErrorMessage } from '@/utils/errorUtils';
 const Register = () => {
 
     const router = useRouter()
+    const searchParams = useSearchParams();
     const [loading, setLoading] = useState(false)
+
+    const [referralCode, setReferralCode] = useState('');
+    
+    useEffect(() => {
+        const refCode = searchParams.get('refCode');
+        if (refCode) {
+            setReferralCode(refCode);
+        }
+    }, [searchParams]);
 
     return (
         <div className="relative flex items-center p-0 overflow-hidden">
@@ -51,12 +61,13 @@ const Register = () => {
                         <div className="main w-full mt-5">
 
                             <Formik
+                                enableReinitialize
                                 initialValues={{
                                     name: '',
                                     email: '',
                                     password: '',
                                     phone: '',
-                                    referral: ''
+                                    referral: referralCode || '',
                                 }}
                                 validationSchema={RegisterSchema}
                                 onSubmit={async (values, actions) => {
@@ -65,7 +76,13 @@ const Register = () => {
 
                                     try {
 
-                                        const response = await authService.register(values);
+                                        const submissionValues = { ...values };
+
+                                        if (!submissionValues.referral) {
+                                            delete submissionValues.referral;
+                                        }
+
+                                        const response = await authService.register(submissionValues);
                                         toast.success(response.message, { duration: 5000 });
 
                                         router.push('verify-email')

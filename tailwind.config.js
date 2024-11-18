@@ -28,6 +28,9 @@ module.exports = {
       fontFamily: {
         Llfga: ['Lufga'],
       },
+      boxShadow: {
+				select: '0px 2px 30.4px -5.5px #00000014'
+			},
     },
   },
   plugins: [

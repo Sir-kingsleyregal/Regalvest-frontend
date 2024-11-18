@@ -7,8 +7,11 @@ import Instagram from '@/public/images/social/instagram.svg'
 import Thread from '@/public/images/social/thread.svg'
 import Whatsapp from '@/public/images/social/whatsapp.svg'
 import Image from 'next/image';
+import { useSelector } from 'react-redux'
 
 const Community = () => {
+
+    const companyDetails = useSelector((state) => state.general.companyDetails);
 
     return (
         <div className="w-full tracking-tight">
@@ -27,31 +30,31 @@ const Community = () => {
 
                         <div className="flex items-center flex-wrap gap-5 xl:gap-x-7 mt-3">
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.twitter} target="_blank" rel="noopener noreferrer">
                                 <Image src={X} width={26} height={25}  />
                             </a>
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.linkedin} target="_blank" rel="noopener noreferrer">
                                 <Image src={Linkedin} width={26} height={25}  />
                             </a>
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.telegram} target="_blank" rel="noopener noreferrer">
                                 <Image src={Telegram} width={26} height={25}  />
                             </a>
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.facebook} target="_blank" rel="noopener noreferrer">
                                 <Image src={Facebook} width={26} height={25}  />
                             </a>
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.instagram} target="_blank" rel="noopener noreferrer">
                                 <Image src={Instagram} width={26} height={25}  />
                             </a>
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.thread} target="_blank" rel="noopener noreferrer">
                                 <Image src={Thread} width={26} height={25}  />
                             </a>
 
-                            <a href="http://" target="_blank" rel="noopener noreferrer">
+                            <a href={companyDetails?.whatsapp} target="_blank" rel="noopener noreferrer">
                                 <Image src={Whatsapp} width={26} height={25}  />
                             </a>
 

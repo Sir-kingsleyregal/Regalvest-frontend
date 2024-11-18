@@ -1,5 +1,5 @@
+import { formatCurrency } from '@/utils/formatCurrency';
 import React from 'react';
-import { formatCurrency } from './utils/formatCurrency';
 
 const CurrencyFormatter = ({ amount, locale, currency }) => {
     return (

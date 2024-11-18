@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 import { uploadFiles } from '@/lib';
 import dashboardService from '@/services/dashboardService';
 import Spinner from '@/components/loader/Spinner';
+import { useSession } from 'next-auth/react';
 
 const Account = ({ user, token }) => {
 
@@ -21,6 +22,7 @@ const Account = ({ user, token }) => {
     });
 
     const [loading, setLoading] = useState(false)
+    const { data: session, update } = useSession();
 
     return (
         <div className='w-full'>
@@ -45,21 +47,29 @@ const Account = ({ user, token }) => {
                             cleanImageUrl = await uploadFiles(values.profile_image, token);
                         }
 
-                        const { profile_image, email, ...filteredValues } = values;
+                        const { profile_image, phone, email, ...filteredValues } = values;
 
                         const data = {
                             ...filteredValues,
-                            ...(cleanImageUrl && { url: cleanImageUrl[0] })
+                            ...(cleanImageUrl && { profile_image: cleanImageUrl[0] })
                         };
 
                         const response = await dashboardService.updateProfile(data, token);
-                        console.log(response);
-                        // toast.success(response?.message)
+
+                        await update({
+                            ...session,
+                            user: {
+                                ...session.user,
+                                ...response.data
+                            },
+                        });
+
+                        toast.success(response?.message || 'Profile updated successfully');
 
                     } catch (error) {
-                        
+
                         const message = getErrorMessage(error);
-                        toast.error(message);
+                        toast.error(message || 'An error occurred while updating your profile.');
 
                     } finally {
                         setLoading(false);
@@ -76,14 +86,14 @@ const Account = ({ user, token }) => {
                             <h1 className='text-blue font-semibold mb-3'>Profile</h1>
 
                             <div className="border-y py-3 mb-7">
-                                <ProfileImage setFieldValue={setFieldValue} />
+                                <ProfileImage name={user?.name} image_url={user?.profile_image} setFieldValue={setFieldValue} />
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-x-4">
 
                                 <CustomInput className='py-2 rounded-[8px] text-blue font-medium bg-[#F4F6FB]' label="Full name*" name="name" type="text" />
 
-                                <CustomPhoneInput className='py-0 h-[45px] rounded-[8px] text-blue font-medium bg-[#F4F6FB]' name="phone" label="Contact information*" />
+                                <CustomPhoneInput disabled={true} className='py-0 h-[45px] rounded-[8px] text-blue font-medium bg-[#F4F6FB]' name="phone" label="Contact information*" />
 
                             </div>
 
