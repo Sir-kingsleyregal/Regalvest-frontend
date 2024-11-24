@@ -21,7 +21,7 @@ export default function InvestmentView({ session }) {
 
             {/* WALLETS AND FIAT */}
 
-            <div className={`grid gap-3 sm:gap-4 ${user?.kyc ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3 mb-5"
+            <div className={`grid gap-3 sm:gap-4 ${user?.kyc && user?.nok ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3 mb-5"
                 }`}>
 
                 {/* <Balance />
@@ -32,9 +32,10 @@ export default function InvestmentView({ session }) {
 
                 <div className="w-full"></div>
 
-                {!user?.kyc && (
+                {!user?.kyc && !user?.nok && (
                     <CompleteAccount />
                 )}
+
 
             </div>
 

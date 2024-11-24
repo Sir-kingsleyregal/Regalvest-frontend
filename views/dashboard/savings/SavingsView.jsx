@@ -19,7 +19,7 @@ export default function SavingsView({ session }) {
     const { loading, savings_packages } = useSelector((state) => state.general)
     const [savings, setSavings] = useState([])
     const [refetch, setRefetch] = useState(false)
-    const [ isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
 
     const cardBg = [
         { background: '#FFD7F1', },
@@ -50,8 +50,8 @@ export default function SavingsView({ session }) {
     }
 
     useEffect(() => {
-            fetchSavingsBalance();
-            setIsLoading(flase)
+        fetchSavingsBalance();
+        setIsLoading(flase)
     }, [refetch, accessToken]);
 
     return (
@@ -61,7 +61,7 @@ export default function SavingsView({ session }) {
 
             {/* WALLETS AND FIAT */}
 
-            <div className={`grid gap-3 sm:gap-4 ${user?.kyc ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3 mb-5"
+            <div className={`grid gap-3 sm:gap-4 ${user?.kyc && user?.nok ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3 mb-5"
                 }`}>
 
                 {/* <Balance />
@@ -72,9 +72,10 @@ export default function SavingsView({ session }) {
 
                 <div className="w-full"></div>
 
-                {!user?.kyc && (
+                {!user?.kyc && !user?.nok && (
                     <CompleteAccount />
                 )}
+
 
             </div>
 

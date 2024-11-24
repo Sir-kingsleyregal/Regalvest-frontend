@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import CompleteAccountImage from '@/public/images/dashboard/complete_account.svg'
+import Link from 'next/link'
 
 const CompleteAccount = () => {
 
@@ -11,7 +12,9 @@ const CompleteAccount = () => {
 
                 <p className="text-lg sm:text-2xl lg:text-xl 2xl:text-2xl md:text-lg md:leading-5 leading-6 tracking-tight text-white">Complete <br /> Account Setup</p>
 
+                <Link href='settings'>
                 <button className="btn bg-white text-black py-2 rounded-lg px-3 font-medium text-xs">Complete now</button>
+                </Link>
 
             </div>
 

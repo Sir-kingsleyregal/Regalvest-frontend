@@ -13,9 +13,6 @@ const FundWalletModal = ({ open, setOpen }) => {
     const { wallet, wLoading } = useSelector((state) => state.wallet);
     const [walletData, setWalletData] = useState(null)
 
-    console.log(walletData);
-
-
     const confirmAction = () => {
 
         const userConfirmed = window.confirm(
@@ -69,15 +66,17 @@ const FundWalletModal = ({ open, setOpen }) => {
 
                     </select>
 
-                    <div className="bg-[#f1fcf5] rounded-lg w-full p-3 md:p-5 mt-5">
+                    {walletData && (
+                        <div className="bg-[#f1fcf5] rounded-lg p-3 md:p-5 mt-5">
 
-                        <ol className="text-blue list-inside text-xs space-y-2">
+                            <ol className="text-blue list-inside text-xs space-y-2">
 
-                            {walletData?.deposit_address && (<li> <span className="font-bold">Deposit Address:</span> {walletData?.deposit_address} </li>)}
+                                {walletData?.deposit_address && (<li> <span className="font-bold break-words ">Deposit Address:</span> {walletData?.deposit_address} </li>)}
 
-                        </ol>
+                            </ol>
 
-                    </div>
+                        </div>
+                    )}
 
                 </div>
 
