@@ -4,27 +4,46 @@ import SavingsTransactionTable from '@/components/dashboard/user/savings/Savings
 import usersService from '@/services/usersService';
 import { useEffect, useState } from 'react';
 
-const SavingsTransaction = ({ token }) => {
+const SavingsTransaction = ({ token, refetch }) => {
 
     const [transactions, setTransactions] = useState([]);
     const [loading, setLoading] = useState(false)
+    const [totalPages, setTotalPages] = useState(0)
+
+    // PAGINATION
+    const [params, setParams] = useState({
+        page: 1,
+        perPage: 10,
+    });
+
+    const handlePageChange = (newPage) => {
+        setParams((prevSearchCriteria) => ({
+            ...prevSearchCriteria,
+            page: newPage,
+        }));
+    };
 
     const getTransaction = async () => {
         setLoading(true)
         try {
-            const response = await usersService.getTransactionHistory(token)
-            console.log(response);
-            setTransactions(response.data);
+            const response = await usersService.getSavingsHistory(token, params)
+            setTransactions(response.data?.rows || []);
+            setTotalPages(response.data.count)
         } catch (error) {
 
         } finally {
             setLoading(false)
         }
     }
-
     useEffect(() => {
         getTransaction();
-    }, [token])
+    }, [params, refetch]);
+
+    // useEffect(() => {
+    //     if (refetch) {
+    //         getTransaction();
+    //     }
+    // }, [refetch]);
 
     return (
         <div className="flex-1 w-full flex flex-col min-w-0 break-words py-5 bg-white shadow-soft-xl rounded-lg bg-clip-border mt-4">
@@ -54,7 +73,12 @@ const SavingsTransaction = ({ token }) => {
                     ) : (
                         <>
                             <SavingsTransactionTable transactions={transactions} />
-                            <Pagination />
+                            <Pagination
+                                currentPage={params?.page}
+                                totalItems={totalPages}
+                                perPage={params?.perPage}
+                                onPageChange={handlePageChange}
+                            />
                         </>
                     )}
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { useField } from 'formik';
 import CurrencyInput from 'react-currency-input-field';
 
-function CustomInput({ label, className, formGroupClass, currencyType = 'NGN', ...props }) {
+function CustomCurrencyInput({ label, className, formGroupClass, currencyType = '', ...props }) {
     const [field, meta, helpers] = useField(props);
 
     const isCrypto = /^[A-Za-z]{3,5}$/.test(currencyType);
@@ -37,4 +37,4 @@ function CustomInput({ label, className, formGroupClass, currencyType = 'NGN', .
     );
 }
 
-export default CustomInput;
+export default CustomCurrencyInput;

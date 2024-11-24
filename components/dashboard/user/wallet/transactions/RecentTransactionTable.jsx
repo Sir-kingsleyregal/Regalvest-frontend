@@ -1,3 +1,5 @@
+import { formatCurrency } from "@/utils/formatCurrency";
+import moment from "moment";
 import React from "react";
 
 const getStatusStyles = (status) => {
@@ -24,9 +26,26 @@ const getStatusStyles = (status) => {
     return { textColor, bgColor, dotColor };
 };
 
-const RecentTransactionTable = ({  transactions, selectedStatus }) => {
+const getTypeStyles = (status) => {
+    let textColor, bgColor;
 
-    const filteredData = selectedStatus === 'view all'
+    switch (status) {
+        case "credit":
+            textColor = "text-[#027A48]";
+            bgColor = "bg-[#ECFDF3]";
+            break;
+        case "debit":
+            textColor = "text-orange";
+            bgColor = "bg-[#FEEAEA]";
+            break;
+    }
+
+    return { textColor, bgColor };
+};
+
+const RecentTransactionTable = ({ transactions, selectedStatus }) => {
+
+    const filteredData = selectedStatus === 'all'
         ? transactions
         : transactions.filter((transaction) => transaction.status.toLowerCase() === selectedStatus);
 
@@ -40,24 +59,32 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                             <thead className="bg-stone-50 rounded-tl-lg rounded-tr-lg border-y text-secondary uppercase font-medium">
                                 <tr>
 
-                                    <th
+                                    {/* <th
                                         scope="col"
-                                        className="px-6 py-3 text-left whitespace-nowrap"
-                                    >
+                                        className="px-6 py-3 text-left whitespace-nowrap">
                                         <div className="flex items-center gap-x-2">
                                             <span className="text-[12px] font-normal tracking-tight ">
                                                 Transaction ID
                                             </span>
                                         </div>
-                                    </th>
+                                    </th> */}
 
                                     <th
                                         scope="col"
-                                        className="px-6 py-3 text-left whitespace-nowrap"
-                                    >
+                                        className="px-6 py-3 text-left whitespace-nowrap">
                                         <div className="flex items-center gap-x-2">
                                             <span className="text-[12px] font-normal tracking-tight">
-                                                transaction method
+                                                transaction Desc
+                                            </span>
+                                        </div>
+                                    </th>
+
+                                    <th
+                                        scope="col"
+                                        className="px-6 py-3 text-left whitespace-nowrap">
+                                        <div className="flex items-center gap-x-2">
+                                            <span className="text-[12px] font-normal tracking-tight">
+                                                transaction Type
                                             </span>
                                         </div>
                                     </th>
@@ -68,7 +95,7 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                                     >
                                         <div className="flex items-center gap-x-2">
                                             <span className="text-[12px] font-normal tracking-tight ">
-                                                Price
+                                                Amount
                                             </span>
                                         </div>
                                     </th>
@@ -79,18 +106,7 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                                     >
                                         <div className="flex items-center gap-x-2">
                                             <span className="text-[12px] font-normal tracking-tight ">
-                                                Customer
-                                            </span>
-                                        </div>
-                                    </th>
-
-                                    <th
-                                        scope="col"
-                                        className="px-6 py-3 text-left whitespace-nowrap"
-                                    >
-                                        <div className="flex items-center gap-x-2">
-                                            <span className="text-[12px] font-normal tracking-tight ">
-                                                Date
+                                                fee
                                             </span>
                                         </div>
                                     </th>
@@ -106,6 +122,16 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                                         </div>
                                     </th>
 
+                                    <th
+                                        scope="col"
+                                        className="px-6 py-3 text-left whitespace-nowrap">
+                                        <div className="flex items-center gap-x-2">
+                                            <span className="text-[12px] font-normal tracking-tight ">
+                                                Date
+                                            </span>
+                                        </div>
+                                    </th>
+
                                 </tr>
                             </thead>
 
@@ -113,35 +139,39 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                                 {filteredData.map((transaction) => (
                                     <tr key={transaction.id}>
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
+                                        {/* <td className="px-6 py-3 whitespace-nowrap">
                                             <span className="block text-xs text-dark/80 ">
                                                 {transaction.id}
                                             </span>
+                                        </td> */}
+
+                                        <td className="px-6 py-3 w-96 min-w-[20rem]">
+                                            <span className="block text-xs text-black capitalize">
+                                                {transaction.type}
+                                            </span>
                                         </td>
 
                                         <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="block text-xs text-black ">
-                                                {transaction.payment_method}
+                                            <span
+                                                className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getTypeStyles(transaction?.transaction_type || 'debit').bgColor
+                                                    } ${getTypeStyles(transaction?.transaction_type || 'debit').textColor
+                                                    }`}>
+                                                    {transaction?.transaction_type || 'Debit'}
+                                            </span>
+                                        </td>
+
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span className="block text-xs text-black uppercase">
+                                                {formatCurrency(transaction?.amount, transaction?.currency)} - {transaction?.currency}
                                             </span>
                                         </td>
 
                                         <td className="px-6 py-3 whitespace-nowrap">
                                             <span className="block text-xs text-black ">
-                                                {transaction.customer}
+                                                {transaction.fee}
                                             </span>
                                         </td>
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="text-xs text-black">
-                                                {transaction.price}
-                                            </span>
-                                        </td>
-
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="text-xs text-black">
-                                                {transaction.date}
-                                            </span>
-                                        </td>
 
                                         <td className="px-6 py-3 whitespace-nowrap">
                                             <span
@@ -149,7 +179,6 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                                                     } ${getStatusStyles(transaction.status).textColor
                                                     }`}
                                             >
-
                                                 <div className="flex items-center gap-x-1">
                                                     <div className={`h-1 w-1 p-[3px] rounded-full ${getStatusStyles(transaction.status).dotColor}`}></div>
                                                     {transaction.status}
@@ -158,6 +187,11 @@ const RecentTransactionTable = ({  transactions, selectedStatus }) => {
                                             </span>
                                         </td>
 
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span className="text-xs text-black">
+                                                {moment(transaction.createdAt).format('LLL')}
+                                            </span>
+                                        </td>
 
                                     </tr>
                                 ))}

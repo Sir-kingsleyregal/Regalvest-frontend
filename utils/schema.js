@@ -64,6 +64,12 @@ export const savingsSchema = Yup.object().shape({
   end_date: Yup.date().required('End date is required'),
 });
 
+export const swapSchema = Yup.object().shape({
+  from_wallet: Yup.string().required('Sender wallet is required'),
+  to_wallet: Yup.string().required('Receiver wallet is required'),
+  from_amount: Yup.number().required('Amount is required'),
+});
+
 export const investmentSchema = Yup.object().shape({
   currency: Yup.string().required('Currency is required'),
   slot: Yup.string().required('Slot is required'),
@@ -79,4 +85,26 @@ export const PasswordChangeSchema = Yup.object({
   confirm_password: Yup.string()
     .required('Confirm password is required')
     .oneOf([Yup.ref('password'), null], 'Passwords must match'),
+});
+
+const cryptoOrMoneyRegex = /^[0-9]+(\.[0-9]+)?$/; 
+
+export const CrytoWithdrawalschema = Yup.object().shape({
+    wallet_id: Yup.string()
+        .required('Select wallet'),
+    receiver_address: Yup.string()
+        .required('Receiver address is required')
+        .matches(
+            /^[a-zA-Z0-9]+$/, 
+            'Receiver address must be alphanumeric'
+        ),
+    amount: Yup.string()
+        .required('Amount is required')
+        .matches(
+            cryptoOrMoneyRegex,
+            'Amount must be in a valid cryptocurrency or monetary format'
+        ),
+    narration: Yup.string()
+        .required()
+        .max(255, 'Narration cannot exceed 255 characters')
 });

@@ -18,7 +18,7 @@ const DashboardView = ({ session }) => {
 
             <div className="flex flex-col md:flex-row md:items-center justify-between flex-wrap gap-y-3 bg-blue rounded-xl py-5 md:py-2 px-5 mb-5">
 
-                <p className="text-xs tracking-tight text-white"> <span className="font-semibold">Hey John -</span> Here’s what’s happening on your  RegalVest dashboard </p>
+                <p className="text-xs tracking-tight text-white"> <span className="font-semibold">Hey <span className="capitalize">{ user.name }</span> -</span> Here’s what’s happening on your  RegalVest dashboard </p>
 
                 <div className="flex items-center gap-x-2 justify-end">
 

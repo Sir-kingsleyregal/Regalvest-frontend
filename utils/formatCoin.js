@@ -6,7 +6,7 @@ export const getFormattedCoin = (currency, amount) => {
   try {
     return formatCoin(currency, parseFloat(amount));
   } catch (error) {
-    console.error('Error formatting coin amount:', error);
+    // console.error('Error formatting coin amount:', error);
     return amount; 
   }
 };

@@ -1,6 +1,5 @@
 'use client'
 import BreadChrumb from '@/components/dashboard/BreadChrumb';
-import NewsLayout from '@/components/dashboard/news/NewsLayout';
 import CompleteAccount from '@/components/dashboard/user/CompleteAccount';
 // import Balance from '@/components/dashboard/user/savings/Balance';
 // import Roi from '@/components/dashboard/user/savings/Roi';
@@ -8,21 +7,19 @@ import SavingsCard from '@/components/dashboard/user/savings/SavingsCard';
 import SavingsCardLoader from '@/components/dashboard/user/savings/SavingsCardLoader';
 import SavingsSideBar from '@/components/dashboard/user/savings/SavingsSideBar';
 import ContainerCard from '@/components/ui/cards/ContainerCard';
-import { fetchWallet } from '@/redux/features/walletSlice';
 import { EachElement } from "@/utils/Each";
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import SavingsTransaction from './SavingsTransaction';
+import usersService from '@/services/usersService';
 
 export default function SavingsView({ session }) {
 
-    const dispatch = useDispatch();
     const { accessToken, ...user } = session?.user
     const { loading, savings_packages } = useSelector((state) => state.general)
-
-    useEffect(() => {
-        dispatch(fetchWallet())
-    }, [dispatch]);
+    const [savings, setSavings] = useState([])
+    const [refetch, setRefetch] = useState(false)
+    const [ isLoading, setIsLoading] = useState(false)
 
     const cardBg = [
         { background: '#FFD7F1', },
@@ -44,6 +41,18 @@ export default function SavingsView({ session }) {
         });
         setOpen(true)
     };
+
+    // FETCH SAVINGS BALANACE FOR PLANS
+    const fetchSavingsBalance = async () => {
+        setIsLoading(true)
+        const response = await usersService.getSavingsBlanace(accessToken)
+        setSavings(response?.data)
+    }
+
+    useEffect(() => {
+            fetchSavingsBalance();
+            setIsLoading(flase)
+    }, [refetch, accessToken]);
 
     return (
         <>
@@ -73,7 +82,7 @@ export default function SavingsView({ session }) {
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
 
-                    {loading ? (
+                    {loading || isLoading ? (
 
                         [...Array(6)].map((_, index) => (
                             <SavingsCardLoader key={index} />
@@ -86,8 +95,12 @@ export default function SavingsView({ session }) {
                             const colorIndex = index % cardBg.length;
                             const cardColor = cardBg[colorIndex];
 
+                            const savingsBalance = savings.find(savingsItem => savingsItem.package_id === item.id);
+                            const totalAmountSaved = savingsBalance ? savingsBalance.total_amount_saved : '0.00';
+
+
                             return (
-                                <SavingsCard onClick={() => handleCardClick(index)} bg={cardColor.background} title={item.name} desc={item.description} />
+                                <SavingsCard onClick={() => handleCardClick(index)} bg={cardColor.background} title={item.name} desc={item.description} currency={item?.currency} totalAmountSaved={totalAmountSaved} />
                             )
 
                         }} />
@@ -100,9 +113,9 @@ export default function SavingsView({ session }) {
 
             {/* Transactions */}
 
-            <SavingsTransaction token={accessToken} />
+            <SavingsTransaction token={accessToken} refetch={refetch} />
 
-            <SavingsSideBar token={accessToken} open={open} setOpen={setOpen} data={selectedSavings} />
+            <SavingsSideBar token={accessToken} open={open} setOpen={setOpen} data={selectedSavings} setRefetch={setRefetch} />
 
         </>
     );

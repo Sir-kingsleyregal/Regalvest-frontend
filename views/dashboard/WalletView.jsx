@@ -39,13 +39,14 @@ export default function WalletView({ session }) {
 
                 <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[55%] md:flex-none flex">
 
-                    <WithdrawFundTransfer />
+                    <WithdrawFundTransfer token={accessToken} />
 
                 </div>
 
                 <div className="w-full flex-col px-1.5 md:w-[45%] md:flex-none flex">
 
-                    <LinkCard />
+                    {/* <LinkCard /> */}
+                    <WhyRegalVideo />
 
                 </div>
 
@@ -56,22 +57,22 @@ export default function WalletView({ session }) {
 
             <div className="flex flex-wrap mt-3 -mx-1.5">
 
-                <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[65%] md:flex-none flex">
+                {/* <div className="w-full flex-col px-1.5 mb-5 md:mb-0 md:w-[65%] md:flex-none flex">
 
                     <CardDetails />
 
-                </div>
+                </div> */}
 
                 <div className="w-full flex-col px-1.5 md:w-[35%]">
 
-                    <WhyRegalVideo />
+                    {/* <WhyRegalVideo /> */}
 
                 </div>
 
             </div>
 
             {/* TRANSCATIONS */}
-            <RecentTransactions />
+            <RecentTransactions token={accessToken} />
 
         </>
     );

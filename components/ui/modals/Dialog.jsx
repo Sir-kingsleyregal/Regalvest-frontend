@@ -6,11 +6,13 @@ function DialogContainer({ open, onClose, size, children, backdropClick }) {
 
     if (!open) return null;
 
-    let maxWidthClass = 'max-w-xl';
+    let maxWidthClass = 'max-w-2xl';
     if (size === 'small') {
         maxWidthClass = 'max-w-md';
     } else if (size === 'medium') {
-        maxWidthClass = 'max-w-lg';
+        maxWidthClass = 'max-w-xl';
+    } else if (size === 'large') {
+        maxWidthClass = 'max-w-3xl';
     }
 
     const handleBackdropClick = () => {

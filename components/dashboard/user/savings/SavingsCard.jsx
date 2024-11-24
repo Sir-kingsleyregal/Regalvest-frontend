@@ -1,6 +1,7 @@
+import { formatCurrency } from '@/utils/formatCurrency';
 import React from 'react'
 
-const SavingsCard = ({ bg, title, desc, onClick }) => {
+const SavingsCard = ({ bg, title, desc, onClick, currency, totalAmountSaved }) => {
 
     let color
     let text
@@ -34,7 +35,7 @@ const SavingsCard = ({ bg, title, desc, onClick }) => {
 
             </div>
 
-            <h2 className={`text-3xl font-bold text-black absolute bottom-7  ${text}`}>$0.00</h2>
+            <h2 className={`text-3xl font-bold text-black absolute bottom-7  ${text}`}> { formatCurrency(totalAmountSaved, currency)} </h2>
 
         </div>
     )

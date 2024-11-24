@@ -70,14 +70,14 @@ const SavingsTransactionTable = ({ transactions }) => {
                                     <tr key={transaction.id}>
 
                                         <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="block text-xs text-dark/80 ">
-                                                {transaction.package_id}
+                                            <span className="block text-xs text-dark/80 capitalize">
+                                                {transaction?.package?.name}
                                             </span>
                                         </td>
 
                                         <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="block text-xs text-black ">
-                                                {transaction.wallet_id}
+                                            <span className="block text-xs text-black capitalize">
+                                                {transaction?.wallet?.currency}
                                             </span>
                                         </td>
 

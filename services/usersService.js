@@ -26,8 +26,38 @@ const createSavings = async (payload, token) => {
     return response.data;
 };
 
-const getTransactionHistory = async (token) => {
+const swapCurrency = async (payload, token) => {
+    const response = await axios.post("/wallet/swap", payload, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
+const withdrawalCypto = async (payload, token) => {
+    const response = await axios.post("/wallet/withdraw", payload, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
+const getSavingsHistory = async (token, query) => {    
     const response = await axios.get('savings/all', {
+        params: query,
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
+const getTransactionHistory = async (token, query) => {    
+    const response = await axios.get('transaction/all', {
+        params: query,
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
+const getSavingsBlanace = async (token) => {    
+    const response = await axios.get('savings/all/summary', {
         headers: { Authorization: `Bearer ${token}` }
     });
     return response.data;
@@ -37,7 +67,11 @@ const usersService = {
     getOrCreateWallet,
     getCurrencyConversion,
     createSavings,
-    getTransactionHistory
+    getTransactionHistory,
+    getSavingsBlanace,
+    getSavingsHistory,
+    swapCurrency,
+    withdrawalCypto
 };
 
 export default usersService;
