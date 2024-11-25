@@ -2,18 +2,18 @@ import Link from 'next/link';
 import React from 'react';
 
 const WealthCard = ({ item }) => {
-    const { bg, name, link } = item;
+    const { name, photo_url } = item;
 
     return (
-        <Link href={link}>
+        <Link href={`invest/${item.id}`}>
 
-            <div className="relative h-36 sm:h-60 p-5 rounded-2xl overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${bg})` }}>
+            <div className="relative h-36 sm:h-60 p-5 rounded-2xl overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${photo_url})` }}>
 
                 {/* Gradient Overlay */}
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-dark"></div>
 
                 {/* Content */}
-                <h2 className="text-white absolute bottom-4 sm:bottom-6 text-base font-bold">{name}</h2>
+                <h2 className="text-white absolute bottom-4 text-sm md:text-base font-bold capitalize">{name}</h2>
 
             </div>
 

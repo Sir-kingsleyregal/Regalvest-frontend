@@ -48,7 +48,7 @@ function DialogContainer({ open, onClose, size, children, backdropClick }) {
                             leaveFrom="opacity-100 scale-100"
                             leaveTo="opacity-0 scale-95"
                         >
-                            <Dialog.Panel className={`w-full ${maxWidthClass} transform overflow-hidden rounded-xl bg-white text-left align-middle shadow-xl transition-all`}>
+                            <Dialog.Panel className={`w-full ${maxWidthClass} transform overflow-hidden rounded-xl bg-white text-left align-middle shadow-xl transition-all !font-Llfga`}>
 
                                 {children}
 

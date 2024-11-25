@@ -71,9 +71,9 @@ export const swapSchema = Yup.object().shape({
 });
 
 export const investmentSchema = Yup.object().shape({
-  currency: Yup.string().required('Currency is required'),
-  slot: Yup.string().required('Slot is required'),
-  source: Yup.string().required('Source is required'),
+  wallet_id: Yup.string().required('Choose a wallet required'),
+  unit: Yup.number().required('Slot is required'),
+  amount: Yup.string().required('Amount is required'),
 });
 
 export const PasswordChangeSchema = Yup.object({

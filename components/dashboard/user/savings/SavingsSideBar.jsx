@@ -154,7 +154,7 @@ const SavingsSideBar = ({ open, setOpen, data, token, setRefetch }) => {
                                         label="What name will you like to call this plan?"
                                         name="name"
                                         type="text"
-                                        placeholder="Please Enter" />
+                                        placeholder="Please enter plan name" />
 
                                     <div className="mb-2">
                                         <CustomSelect

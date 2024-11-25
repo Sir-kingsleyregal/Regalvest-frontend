@@ -1,18 +1,18 @@
 'use client'
 import BreadChrumb from '@/components/dashboard/BreadChrumb';
+import Empty from '@/components/dashboard/Empty';
 import NewsLayout from '@/components/dashboard/news/NewsLayout';
 import CompleteAccount from '@/components/dashboard/user/CompleteAccount';
-import Balance from '@/components/dashboard/user/invest/Balance';
-import Roi from '@/components/dashboard/user/invest/Roi';
 import WealthCard from '@/components/dashboard/user/invest/WealthCard';
 import Portfolio from '@/components/dashboard/user/invest/portfolio/Portfolio';
 import ContainerCard from '@/components/ui/cards/ContainerCard';
-import investjson from '@/jsons/invest'
 import { EachElement } from '@/utils/Each';
+import { useSelector } from 'react-redux';
 
 export default function InvestmentView({ session }) {
 
     const { accessToken, ...user } = session?.user
+    const { categories, loading } = useSelector((state) => state.investment);
 
     return (
         <>
@@ -51,15 +51,32 @@ export default function InvestmentView({ session }) {
 
             <ContainerCard title="Build Wealth" desc="Tell us how wealthy you want to be at retirement and we'll build a personalized investment plan for you.">
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3 md:gap-5">
+                {loading ? (
 
-                    <EachElement of={investjson} render={(item, index) => (
+                    <div className="flex justify-center items-center h-full py-12">
+                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-gray-500">
+                        </div>
+                    </div>
 
-                        <WealthCard item={item} />
+                ) : !categories.length ? (
 
-                    )} />
+                    <div className="py-12">
+                        <Empty content="No Investment Category Avaiable" />
+                    </div>
 
-                </div>
+                ) : (
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3 md:gap-5">
+
+                        <EachElement of={categories} render={(item, index) => (
+
+                            <WealthCard item={item} />
+
+                        )} />
+
+                    </div>
+
+                )}
 
             </ContainerCard>
 

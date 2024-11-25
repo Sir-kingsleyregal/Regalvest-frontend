@@ -1,3 +1,4 @@
+import { authFetch } from "@/actions";
 import { axios } from "@/lib";
 
 const getOrCreateWallet = async (payload, token) => {
@@ -63,6 +64,11 @@ const getSavingsBlanace = async (token) => {
     return response.data;
 };
 
+const createInvestment = async (payload) => {
+    const response = await authFetch('/investment', 'POST', payload)
+    return response.data;
+};
+
 const usersService = {
     getOrCreateWallet,
     getCurrencyConversion,
@@ -71,7 +77,8 @@ const usersService = {
     getSavingsBlanace,
     getSavingsHistory,
     swapCurrency,
-    withdrawalCypto
+    withdrawalCypto,
+    createInvestment
 };
 
 export default usersService;

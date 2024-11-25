@@ -40,7 +40,7 @@ const Slider = ({ open, onClose, children, backdropClick = true }) => {
                             >
                                 <Dialog.Panel className="pointer-events-auto relative w-screen max-w-md">
 
-                                    <div className="flex h-full flex-col overflow-y-scroll bg-white rounded-l-xl">
+                                    <div className="flex h-full flex-col overflow-y-scroll bg-white rounded-l-xl !font-Llfga">
 
                                         <div className="pt-5 px-7">
 
