@@ -1,6 +1,6 @@
 import { formatCurrency } from "@/utils/formatCurrency";
 import moment from "moment";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const getStatusStyles = (status) => {
     let textColor, bgColor, dotColor;
@@ -48,6 +48,24 @@ const RecentTransactionTable = ({ transactions, selectedStatus }) => {
     const filteredData = selectedStatus === 'all'
         ? transactions
         : transactions.filter((transaction) => transaction.status.toLowerCase() === selectedStatus);
+
+        const [formattedTransactions, setFormattedTransactions] = useState([]);
+
+    useEffect(() => {
+        const updatedTransactions = filteredData.map((transaction) => {
+            let formattedAmount = '';
+            formatCurrency(transaction?.amount, transaction?.currency, (result) => {
+                formattedAmount = result;
+            });
+
+            return {
+                ...transaction,
+                formattedAmount, 
+            };
+        });
+
+        setFormattedTransactions(updatedTransactions);
+    }, [filteredData]);
 
     return (
         <div className="">
@@ -136,65 +154,68 @@ const RecentTransactionTable = ({ transactions, selectedStatus }) => {
                             </thead>
 
                             <tbody className="divide-y divide-gray-200 tracking-tight">
-                                {filteredData.map((transaction) => (
-                                    <tr key={transaction.id}>
+                                {formattedTransactions.map((transaction) => (
 
-                                        {/* <td className="px-6 py-3 whitespace-nowrap">
+                                        <tr key={transaction.id}>
+
+                                            {/* <td className="px-6 py-3 whitespace-nowrap">
                                             <span className="block text-xs text-dark/80 ">
                                                 {transaction.id}
                                             </span>
                                         </td> */}
 
-                                        <td className="px-6 py-3 w-96 min-w-[20rem]">
-                                            <span className="block text-xs text-black capitalize">
-                                                {transaction.type}
-                                            </span>
-                                        </td>
+                                            <td className="px-6 py-3 w-96 min-w-[20rem]">
+                                                <span className="block text-xs text-black capitalize">
+                                                    {transaction.type}
+                                                </span>
+                                            </td>
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span
-                                                className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getTypeStyles(transaction?.transaction_type || 'debit').bgColor
-                                                    } ${getTypeStyles(transaction?.transaction_type || 'debit').textColor
-                                                    }`}>
+                                            <td className="px-6 py-3 whitespace-nowrap">
+                                                <span
+                                                    className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getTypeStyles(transaction?.transaction_type || 'debit').bgColor
+                                                        } ${getTypeStyles(transaction?.transaction_type || 'debit').textColor
+                                                        }`}>
                                                     {transaction?.transaction_type || 'Debit'}
-                                            </span>
-                                        </td>
+                                                </span>
+                                            </td>
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="block text-xs text-black uppercase">
-                                                {formatCurrency(transaction?.amount, transaction?.currency)} - {transaction?.currency}
-                                            </span>
-                                        </td>
+                                            <td className="px-6 py-3 whitespace-nowrap">
+                                                <span className="block text-xs text-black uppercase">
+                                                    { transaction?.formattedAmount }
+                                                </span>
+                                            </td>
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="block text-xs text-black ">
-                                                {transaction.fee}
-                                            </span>
-                                        </td>
+                                            <td className="px-6 py-3 whitespace-nowrap">
+                                                <span className="block text-xs text-black ">
+                                                    {transaction.fee}
+                                                </span>
+                                            </td>
 
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span
-                                                className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getStatusStyles(transaction.status).bgColor
-                                                    } ${getStatusStyles(transaction.status).textColor
-                                                    }`}
-                                            >
-                                                <div className="flex items-center gap-x-1">
-                                                    <div className={`h-1 w-1 p-[3px] rounded-full ${getStatusStyles(transaction.status).dotColor}`}></div>
-                                                    {transaction.status}
-                                                </div>
+                                            <td className="px-6 py-3 whitespace-nowrap">
+                                                <span
+                                                    className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getStatusStyles(transaction.status).bgColor
+                                                        } ${getStatusStyles(transaction.status).textColor
+                                                        }`}
+                                                >
+                                                    <div className="flex items-center gap-x-1">
+                                                        <div className={`h-1 w-1 p-[3px] rounded-full ${getStatusStyles(transaction.status).dotColor}`}></div>
+                                                        {transaction.status}
+                                                    </div>
 
-                                            </span>
-                                        </td>
+                                                </span>
+                                            </td>
 
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="text-xs text-black">
-                                                {moment(transaction.createdAt).format('LLL')}
-                                            </span>
-                                        </td>
+                                            <td className="px-6 py-3 whitespace-nowrap">
+                                                <span className="text-xs text-black">
+                                                    {moment(transaction.createdAt).format('LLL')}
+                                                </span>
+                                            </td>
 
-                                    </tr>
-                                ))}
+                                        </tr>
+
+                                    )
+                                )}
                             </tbody>
 
                         </table>

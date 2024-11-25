@@ -1,15 +1,30 @@
 import getSymbolFromCurrency from 'currency-symbol-map';
+import cryptoData from '@/jsons/currency';
 
-export const formatCurrency = (amount, currency) => {
-    try {
-        const symbol = getSymbolFromCurrency(currency.toUpperCase());
-        if (!symbol) {
-            // throw new Error(`No symbol found for currency: ${currency}`);
+export const formatCurrency = (amount, currency, callback) => {
+    const upperCurrency = currency.toUpperCase();
+
+    const fiatSymbol = getSymbolFromCurrency(upperCurrency);
+    if (fiatSymbol) {
+        const formattedValue = `${fiatSymbol}${Number(amount).toLocaleString()}`;
+        if (typeof callback === 'function') {
+            callback(formattedValue);
         }
-        // Format amount with symbol
-        return `${symbol}${Number(amount).toLocaleString()}`;
-    } catch (error) {
-        // console.error("Error formatting currency:", error);
-        return amount; // Fallback to returning raw amount
+        return formattedValue;
     }
+
+    const cryptoEntry = cryptoData.find((crypto) => crypto.symbol.toUpperCase() === upperCurrency);
+    if (cryptoEntry) {
+        const formattedValue = `${upperCurrency} ${Number(amount).toLocaleString()} (${cryptoEntry.name})`;
+        if (typeof callback === 'function') {
+            callback(formattedValue);
+        }
+        return formattedValue;
+    }
+
+    const fallbackValue = `${amount} ${currency}`;
+    if (typeof callback === 'function') {
+        callback(fallbackValue);
+    }
+    return fallbackValue;
 };
