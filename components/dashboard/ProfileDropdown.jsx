@@ -40,18 +40,18 @@ const ProfileDropdown = ({ user }) => {
     return (
         <div ref={profileMenu} className="relative inline-flex">
 
-            <div onClick={toggleDropdown} className="flex items-center gap-x-1 bg-white border border-gray-300 py-1.5 px-2 rounded-xl text-black cursor-pointer w-full">
+            <div onClick={toggleDropdown} className="flex items-center gap-x-1.5 bg-white border border-gray-300 py-1.5 px-2 rounded-xl text-black cursor-pointer ">
 
                 {/* <img className="inline-block h-[1.5rem] w-[1.5rem] object-cover mb-0 pb-0 rounded-full" src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80' alt="Image Description" /> */}
 
                 { user?.profile_image ? (
                     <Image className='h-[1.7rem] w-[1.7rem] object-cover rounded-full' width={500} height={500} alt={user?.name} src={user?.profile_image} />
                 ) : (
-                    <Avatar name={user?.name} size='h-[1.7rem] w-[1.7rem]' bgColor="bg-blue" textColor="text-white" fontSize="text-xs" />
+                    <Avatar name={user?.name} size='h-[1.7rem] w-[1.7rem]' bgColor="bg-blue" textColor="text-white" fontSize="text-[12px]" />
                 ) }
 
                 <div className='hidden lg:block'>
-                    <p className='pb-0 font-medium text-xs 2xl:text-sm tracking-tight capitalize w-20 truncate'> { user?.name } </p>
+                    <p className='pb-0 font-medium text-xs 2xl:text-sm tracking-tight capitalize w-auto max-w-20 truncate'> { user?.name } </p>
                 </div>
 
                 <div className="hidden sm:block">

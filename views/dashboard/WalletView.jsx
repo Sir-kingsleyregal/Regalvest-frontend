@@ -20,14 +20,14 @@ export default function WalletView({ session }) {
 
             {/* WALLETS AND FIAT */}
 
-            <div className={`grid gap-3 sm:gap-4 ${user?.kyc && user?.nok ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
+            <div className={`grid gap-3 sm:gap-4 ${user?.kyc ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
                 }`}>
 
                 <FlatWallet token={accessToken} />
 
                 <CrytoWallet token={accessToken} />
 
-                {!user?.kyc && !user?.nok && (
+                {!user?.kyc && (
                     <CompleteAccount />
                 )}
 

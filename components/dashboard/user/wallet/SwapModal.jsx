@@ -7,6 +7,7 @@ import useCurrencyConversion from '@/lib/useCurrencyConversion';
 import { fetchWallet } from '@/redux/features/walletSlice';
 import usersService from '@/services/usersService';
 import { getErrorMessage } from '@/utils/errorUtils';
+import { getFormattedCoin } from '@/utils/formatCoin';
 import { swapSchema } from '@/utils/schema';
 import { useDebounce } from '@/utils/useDebounce';
 import { Form, Formik } from 'formik';
@@ -22,7 +23,17 @@ const SwapModal = ({ open, setOpen, token }) => {
 
     const dispatch = useDispatch()
     const { wallet, wLoading } = useSelector((state) => state.wallet);
-    const [ loading, setLoading ] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [ amount, setAmount ] = useState(null)
+
+    const percentages = [25, 50, 75, 100];
+
+    const handlePercentageClick = (percentage, walletAmount, setFieldValue) => {
+        if (walletAmount) {
+            const calculatedAmount = (walletAmount * percentage) / 100;
+            setFieldValue('from_amount', calculatedAmount);
+        }
+    };
 
     return (
         <Dialog open={open} onClose={closeDialog} backdropClick={true} size="medium" >
@@ -40,12 +51,12 @@ const SwapModal = ({ open, setOpen, token }) => {
                         from_amount: null
                     }}
                     validationSchema={swapSchema}
-                    onSubmit={ async (values, actions) => {
+                    onSubmit={async (values, actions) => {
 
-                        const confirmAction = window.confirm( "Are you sure you want to proceed with the currency swap?");
+                        const confirmAction = window.confirm("Are you sure you want to proceed with the currency swap?");
 
                         if (!confirmAction) {
-                            return; 
+                            return;
                         }
 
                         const fromWallet = wallet.find(item => item.currency === values.from_wallet);
@@ -79,6 +90,8 @@ const SwapModal = ({ open, setOpen, token }) => {
                 >
                     {({ values, setFieldValue, errors, touched }) => {
 
+                        const walletV = wallet.find(item => item.currency === values.from_wallet);
+
                         const debouncedAmount = useDebounce(values.from_amount, 500);
                         const debouncedCurrency = useDebounce(values.to_wallet, 500);
                         const debouncedConvertFrom = useDebounce(values.from_wallet, 500);
@@ -94,35 +107,73 @@ const SwapModal = ({ open, setOpen, token }) => {
 
                             <Form autoComplete='off'>
 
-                                <CustomSelect
-                                    formGroupClass='mb-2'
-                                    className="py-2 rounded-xl uppercase"
-                                    label="From"
-                                    name="from_wallet">
-                                    <option value="" disabled selected>Select currency</option>
-                                    {wallet && wallet?.map((item, index) => (
-                                        <option key={index} value={item?.currency} className='uppercase'> {item?.currency} </option>
+                                <div className="grid md:grid-cols-2 gap-x-5">
+
+                                    <CustomSelect
+                                        formGroupClass='mb-4'
+                                        className="py-2 rounded-xl capitalize"
+                                        label="From"
+                                        name="from_wallet"
+                                        onChange={(e) => {
+                                            setFieldValue("from_wallet", e.target.value);
+                                            setFieldValue("from_amount", ''); 
+                                        }}>
+                                        <option value="" disabled selected>Select currency</option>
+                                        {wallet && wallet?.map((item, index) => (
+                                            <option key={index} value={item?.currency} className='uppercase'> {item?.currency} </option>
+                                        ))}
+                                    </CustomSelect>
+
+                                    <CustomSelect
+                                        formGroupClass='mb-4'
+                                        className="py-2 rounded-xl capitalize"
+                                        label="To"
+                                        name="to_wallet">
+                                        <option value="" disabled selected>Select currency</option>
+                                        {wallet && wallet?.map((item, index) => (
+                                            <option key={index} value={item?.currency} className='uppercase'> {item?.currency} </option>
+                                        ))}
+                                    </CustomSelect>
+
+                                </div>
+
+                                <CustomInput formGroupClass="mb-3" className='py-2 rounded-[8px] text-blue font-medium' label="Amount" name="from_amount" type="text" />
+
+                                <div className="flex items-center gap-2 pt-5 pb-7">
+                                    {percentages.map((percentage) => (
+                                        <Button
+                                            key={percentage}
+                                            type="button"
+                                            className="w-full !py-1.5 bg-dark !text-[12px] text-white"
+                                            onClick={() =>
+                                                handlePercentageClick(
+                                                    percentage,
+                                                    walletV?.amount,
+                                                    setFieldValue
+                                                )
+                                            }
+                                        >
+                                            {percentage}%
+                                        </Button>
                                     ))}
-                                </CustomSelect>
+                                </div>
 
-                                <CustomSelect
-                                    formGroupClass='mb-2'
-                                    className="py-2 rounded-xl uppercase"
-                                    label="To"
-                                    name="to_wallet">
-                                    <option value="" disabled selected>Select currency</option>
-                                    {wallet && wallet?.map((item, index) => (
-                                        <option key={index} value={item?.currency} className='uppercase'> {item?.currency} </option>
-                                    ))}
-                                </CustomSelect>
+                                <div className="flex sm:items-center justify-between flex-wrap flex-col sm:flex-row">
 
-                                <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' label="Amount" name="from_amount" type="text" />
+                                    {walletV && (
+                                        <div className="flex justify-end text-xs mb-3">
+                                            Your Balance: {getFormattedCoin(walletV?.currency, walletV?.amount)}
+                                            <span className="uppercase pl-1"> {walletV?.currency} </span>
+                                        </div>
+                                    )}
 
-                                <CurrencyConversionStatus
-                                    cLoading={cLoading}
-                                    error={error}
-                                    convertedData={convertedData}
-                                />
+                                    <CurrencyConversionStatus
+                                        cLoading={cLoading}
+                                        error={error}
+                                        convertedData={convertedData}
+                                    />
+
+                                </div>
 
                                 <div className="flex items-center gap-x-5 justify-end mt-5">
 
@@ -130,7 +181,7 @@ const SwapModal = ({ open, setOpen, token }) => {
                                         Cancel
                                     </Button>
 
-                                    <Button loading={loading} disabled={ cLoading || wLoading || loading } type="submit" className="btn-primary w-full">
+                                    <Button loading={loading} disabled={cLoading || wLoading || loading} type="submit" className="btn-primary w-full">
                                         Continue
                                     </Button>
 

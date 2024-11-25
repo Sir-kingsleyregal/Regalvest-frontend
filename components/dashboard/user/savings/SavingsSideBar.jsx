@@ -102,6 +102,8 @@ const SavingsSideBar = ({ open, setOpen, data, token, setRefetch }) => {
                         }} >
                         {({ values, setFieldValue }) => {
 
+                            const walletV = wallet.find(item => item.id === values.wallet_id);
+
                             const debouncedAmount = useDebounce(values.amount, 500);
                             const debouncedCurrency = useDebounce(values.currency, 500);
                             const debouncedConvertTo = useDebounce(values.convert_to, 500);
@@ -154,16 +156,25 @@ const SavingsSideBar = ({ open, setOpen, data, token, setRefetch }) => {
                                         type="text"
                                         placeholder="Please Enter" />
 
-                                    <CustomSelect
-                                        formGroupClass='mb-2'
-                                        className="py-2 rounded-xl"
-                                        label="Choose a source of funds"
-                                        name="wallet_id">
-                                        <option value="" disabled selected>Select fund source</option>
-                                        {wallet && wallet?.map((item, index) => (
-                                            <option key={index} value={item?.id} className='uppercase'> {item?.currency} </option>
-                                        ))}
-                                    </CustomSelect>
+                                    <div className="mb-2">
+                                        <CustomSelect
+                                            formGroupClass=''
+                                            className="py-2 rounded-xl"
+                                            label="Choose a source of funds"
+                                            name="wallet_id">
+                                            <option value="" disabled selected>Select fund source</option>
+                                            {wallet && wallet?.map((item, index) => (
+                                                <option key={index} value={item?.id} className='uppercase'> {item?.currency} </option>
+                                            ))}
+                                        </CustomSelect>
+
+                                        {walletV && (
+                                            <div className="flex justify-end text-xs mb-3">
+                                                Your Balance: {getFormattedCoin(walletV?.currency, walletV?.amount)}
+                                                <span className="uppercase pl-1"> {walletV?.currency} </span>
+                                            </div>
+                                        )}
+                                    </div>
 
                                     <CustomInput
                                         fformGroupClass='mb-2'

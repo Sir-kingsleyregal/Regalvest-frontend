@@ -5,6 +5,7 @@ import Button from '@/components/ui/buttons/Button';
 import { fetchWallet } from '@/redux/features/walletSlice';
 import usersService from '@/services/usersService';
 import { getErrorMessage } from '@/utils/errorUtils';
+import { getFormattedCoin } from '@/utils/formatCoin';
 import { CrytoWithdrawalschema } from '@/utils/schema';
 import { Form, Formik } from 'formik';
 import React, { useState } from 'react'
@@ -16,10 +17,10 @@ const CrytoWithdrawal = ({ token, closeDialog }) => {
     const dispatch = useDispatch()
     const [loading, setLaoding] = useState(false)
     const { wallet, wLoading } = useSelector((state) => state.wallet);
+    const cryptoWallets = wallet?.filter((item) => !['ngn', 'usd', 'ghs'].includes(item.currency.toLowerCase()));
 
     return (
         <>
-
 
             <div className="bg-[#f1fcf5] rounded-lg w-full p-3 md:p-5 mb-5">
 
@@ -69,20 +70,29 @@ const CrytoWithdrawal = ({ token, closeDialog }) => {
                 }}>
                 {({ values, setFieldValue, errors, touched }) => {
 
+                    const walletV = wallet.find(item => item.id === values.wallet_id);
+
                     return (
 
                         <Form autoComplete='off'>
 
-                            <CustomSelect
-                                formGroupClass='mb-2'
-                                className="py-2 rounded-xl uppercase"
-                                label="Select Wallet"
-                                name="wallet_id">
-                                <option value="" disabled selected>Select wallet</option>
-                                {wallet && wallet?.map((item, index) => (
-                                    <option key={index} value={item?.id} className='uppercase'> {item?.currency} </option>
-                                ))}
-                            </CustomSelect>
+                            <div className="mb-2">
+                                <CustomSelect
+                                    className="py-2 rounded-xl capitalize"
+                                    label="Select Wallet"
+                                    name="wallet_id">
+                                    <option value="" disabled selected>Select wallet</option>
+                                    {cryptoWallets && cryptoWallets?.map((item, index) => (
+                                        <option key={index} value={item?.id} className='uppercase'> {item?.currency} </option>
+                                    ))}
+                                </CustomSelect>
+                                {walletV && (
+                                    <div className="flex justify-end text-xs">
+                                        Your Balance: {getFormattedCoin(walletV?.currency, walletV?.amount)}
+                                        <span className="uppercase pl-1"> { walletV?.currency } </span>
+                                    </div>
+                                )}
+                            </div>
 
                             <CustomInput formGroupClass="mb-2" className='py-2 rounded-[8px] text-blue font-medium' label="Receiver Address" name="receiver_address" type="text" />
 
