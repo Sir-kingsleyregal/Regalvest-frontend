@@ -69,6 +69,11 @@ const createInvestment = async (payload) => {
     return response.data;
 };
 
+const getInvestment = async () => {
+    const response = await authFetch('/investment/summary')
+    return response.data;
+};
+
 const usersService = {
     getOrCreateWallet,
     getCurrencyConversion,
@@ -78,7 +83,8 @@ const usersService = {
     getSavingsHistory,
     swapCurrency,
     withdrawalCypto,
-    createInvestment
+    createInvestment,
+    getInvestment
 };
 
 export default usersService;

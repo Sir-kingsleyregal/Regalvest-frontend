@@ -2,12 +2,12 @@ import ArrowIcon from '@/components/icons/ArrowIcon'
 import EyeIcon from '@/components/icons/EyeIcon'
 import React, { useEffect, useState } from 'react'
 import FiatWalletDropdown from './FiatWalletDropdown'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { selectFiatCurrency } from '@/redux/features/generalSlice'
 import usersService from '@/services/usersService'
 import { handleWalletError } from '@/utils/handleWalletError'
-import CurrencyFormatter from '@/components/CurrencyFormatter'
 import { formatCurrency } from '@/utils/formatCurrency'
+import { fetchWallet } from '@/redux/features/walletSlice'
 
 const FlatWallet = ({ token }) => {
 
@@ -16,13 +16,15 @@ const FlatWallet = ({ token }) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [selected, setSelected] = useState(false)
+  const dispatch = useDispatch()
 
-  const fetchWallet = async ({ symbol, token }) => {
+  const fetchWalletData = async ({ symbol, token }) => {
     setError(null)
     setLoading(true)
     try {
       const response = await usersService.getOrCreateWallet(symbol, token)
       setWalletData(response?.data);
+      dispatch(fetchWallet())
     } catch (error) {
       const errorMessage = handleWalletError(error);
       setError(errorMessage);
@@ -33,7 +35,7 @@ const FlatWallet = ({ token }) => {
 
   useEffect(() => {
     if (fiats && fiats.length > 0 && fiats[0]?.symbol && token) {
-      fetchWallet({ symbol: fiats[0].symbol, token })
+      fetchWalletData({ symbol: fiats[0].symbol, token })
     } else {
       console.log('Fiats are not yet available, waiting for data...')
     }
@@ -42,7 +44,7 @@ const FlatWallet = ({ token }) => {
   // HANDLE FETCH WALLET
   const handleFiatSelection = async (fiat) => {
     setSelected(true)
-    fetchWallet({ symbol: fiat?.symbol, token})
+    fetchWalletData({ symbol: fiat?.symbol, token})
   }
 
   return (

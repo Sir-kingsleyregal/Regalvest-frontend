@@ -3,10 +3,11 @@ import EyeIcon from '@/components/icons/EyeIcon'
 import React, { useEffect, useState } from 'react'
 import CryptoWalletDropdown from './CryptoWalletDropdown'
 import { selectCryptoCurrency } from '@/redux/features/generalSlice'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import usersService from '@/services/usersService'
 import { getFormattedCoin } from '@/utils/formatCoin'
 import { handleWalletError } from '@/utils/handleWalletError'
+import { fetchWallet } from '@/redux/features/walletSlice'
 
 const CrytoWallet = ({ token }) => {
 
@@ -15,13 +16,15 @@ const CrytoWallet = ({ token }) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [selected, setSelected] = useState(false)
+  const dispatch = useDispatch()
 
-  const fetchWallet = async ({ symbol, token }) => {
+  const fetchWalletData = async ({ symbol, token }) => {
     setError(null)
     setLoading(true)
     try {
       const response = await usersService.getOrCreateWallet(symbol, token)
       setWalletData(response?.data);
+      dispatch(fetchWallet())
     } catch (error) {
       const errorMessage = handleWalletError(error);
       setError(errorMessage);
@@ -32,7 +35,7 @@ const CrytoWallet = ({ token }) => {
 
   useEffect(() => {
     if (cryptos && cryptos.length > 0 && cryptos[0]?.symbol && token) {
-      fetchWallet({ symbol: cryptos[0].symbol, token })
+      fetchWalletData({ symbol: cryptos[0].symbol, token })
     } else {
       console.log('Cryptos are not yet available, waiting for data...')
     }
@@ -41,7 +44,7 @@ const CrytoWallet = ({ token }) => {
   // HANDLE FETCH WALLET
   const handleCryptoSelection = async (crypto) => {
     setSelected(true)
-    fetchWallet({ symbol: crypto?.symbol, token })
+    fetchWalletData({ symbol: crypto?.symbol, token })
   }
 
   return (
