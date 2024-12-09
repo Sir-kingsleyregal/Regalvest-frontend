@@ -48,63 +48,82 @@ const InvestmentCard = ({ item }) => {
                     <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/10 py-1.5 my-3">
 
                         {/* ROI */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>EXPECTED ROI</h2>
-                            <div className="flex items-center gap-x-1.5">
-                                <p className="text-success font-medium text-xs"> {roi}% </p>
-                                <p>in {duration} Months</p>
+                        {roi && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>EXPECTED ROI</h2>
+                                <div className="flex items-center gap-x-1.5">
+                                    <p className="text-success font-medium text-xs"> {roi}% </p>
+                                    <p>in {duration} Months</p>
+                                </div>
                             </div>
-                        </div>
+                        )}
 
-                        {/* PRICE */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>UNIT PRICE</h2>
-                            <p className="text-success font-medium text-xs"> { formattedUnitPrice } </p>
-                        </div>
+                        {/* UNIT PRICE */}
+                        {unit_price && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>UNIT PRICE</h2>
+                                <p className="text-success font-medium text-xs"> {formattedUnitPrice} </p>
+                            </div>
+                        )}
 
-                        {/* PRICE */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>MIN PRICE</h2>
-                            <p className="text-success font-medium text-xs"> { formattedMinPrice } </p>
-                        </div>
+                        {/* MIN PRICE */}
+                        {min_price && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>MIN PRICE</h2>
+                                <p className="text-success font-medium text-xs"> {formattedMinPrice} </p>
+                            </div>
+                        )}
 
-                        {/* PRICE */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>MAX PRICE</h2>
-                            <p className="text-success font-medium text-xs"> { formattedMaxPrice } </p>
-                        </div>
+                        {/* MAX PRICE */}
+                        {max_price && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>MAX PRICE</h2>
+                                <p className="text-success font-medium text-xs"> {formattedMaxPrice} </p>
+                            </div>
+                        )}
 
-                        {/* INVESTORS */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>DOCUMENT TITLE</h2>
-                            <p className="text-success font-medium text-xs"> {document_title || 'NULL'} </p>
-                        </div>
+                        {/* DOCUMENT TITLE */}
+                        {document_title && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>DOCUMENT TITLE</h2>
+                                <p className="text-success font-medium text-xs"> {document_title} </p>
+                            </div>
+                        )}
 
-                        {/* INVESTORS */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>PAYOUT TYPE</h2>
-                            <p className="text-success font-medium text-xs"> {payout_type || 'NULL'} </p>
-                        </div>
-
-                        {/* INVESTORS */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>INVESTORS</h2>
-                            <p className="text-success font-medium text-xs"> {investors} </p>
-                        </div>
-
-                        {/* INVESTORS */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>INVESTMENT TYPE</h2>
-                            <p className="text-success font-medium text-xs"> {investment_type || 'NULL'} </p>
-                        </div>
+                        {/* PAYOUT TYPE */}
+                        {payout_type && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>PAYOUT TYPE</h2>
+                                <p className="text-success font-medium text-xs"> {payout_type} </p>
+                            </div>
+                        )}
 
                         {/* INVESTORS */}
-                        <div className="space-y-0.5 text-[11px]">
-                            <h2 className='text-medium'>STATUS</h2>
-                            <p className={`${!availability_status == 'Available' ? 'text-red-600' : 'text-success'} font-medium text-xs`}> {availability_status} </p>
-                        </div>
+                        {investors && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>INVESTORS</h2>
+                                <p className="text-success font-medium text-xs"> {investors} </p>
+                            </div>
+                        )}
+
+                        {/* INVESTMENT TYPE */}
+                        {investment_type && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>INVESTMENT TYPE</h2>
+                                <p className="text-success font-medium text-xs"> {investment_type} </p>
+                            </div>
+                        )}
+
+                        {/* STATUS */}
+                        {availability_status && (
+                            <div className="space-y-0.5 text-[11px]">
+                                <h2 className='text-medium'>STATUS</h2>
+                                <p className={`${availability_status !== 'Available' ? 'text-red-600' : 'text-success'} font-medium text-xs`}> {availability_status} </p>
+                            </div>
+                        )}
 
                     </div>
+
 
                     <button onClick={() => handleSelect(item)} disabled={!availability_status == 'Available'} className={`${!availability_status == 'Available' ? 'cursor-not-allowed' : 'cursor-pointer'} flex items-center gap-x-2 text-primary text-xs font-medium disabled:opacity-50`}>
                         Invest now
