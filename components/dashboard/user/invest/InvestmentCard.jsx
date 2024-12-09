@@ -48,7 +48,6 @@ const InvestmentCard = ({ item }) => {
                     <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/10 py-1.5 my-3">
 
                         {/* ROI */}
-                        {roi && (
                             <div className="space-y-0.5 text-[11px]">
                                 <h2 className='text-medium'>EXPECTED ROI</h2>
                                 <div className="flex items-center gap-x-1.5">
@@ -56,7 +55,6 @@ const InvestmentCard = ({ item }) => {
                                     <p>in {duration} Months</p>
                                 </div>
                             </div>
-                        )}
 
                         {/* UNIT PRICE */}
                         {unit_price && (
@@ -99,12 +97,10 @@ const InvestmentCard = ({ item }) => {
                         )}
 
                         {/* INVESTORS */}
-                        {investors && (
-                            <div className="space-y-0.5 text-[11px]">
-                                <h2 className='text-medium'>INVESTORS</h2>
-                                <p className="text-success font-medium text-xs"> {investors} </p>
-                            </div>
-                        )}
+                        <div className="space-y-0.5 text-[11px]">
+                            <h2 className='text-medium'>INVESTORS</h2>
+                            <p className="text-success font-medium text-xs">  {investors.toLocaleString()} </p>
+                        </div>
 
                         {/* INVESTMENT TYPE */}
                         {investment_type && (

@@ -26,9 +26,6 @@ const Portfolio = () => {
         getPortfolio();
     }, []);
 
-    console.log(datas);
-    
-
     return (
         <div className="min-h-20 px-1 flex justify-center flex-col">
 
@@ -41,7 +38,7 @@ const Portfolio = () => {
 
             ) :
 
-                !portfolio.length ? (
+                datas.length < 1 ? (
 
                     <div className="py-5">
                         <Empty content='Your portfolio will appear here.' />

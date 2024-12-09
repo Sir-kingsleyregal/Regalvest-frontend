@@ -22,7 +22,7 @@
     { 
         "title": "P2P",
         "desc": "Our peer-to-peer crypto trading platform allows you to safely trade with millions of users around the world.",
-        "comingsoon": false
+        "comingsoon": true
     },
     { 
         "title": "Convert",

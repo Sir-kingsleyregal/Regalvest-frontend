@@ -22,17 +22,17 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
     }
 
     return (
-        <div className='flex-1 h-full relative p-5 2xl:p-6 rounded-lg tracking-tighter flex flex-col justify-center' style={{ backgroundColor: bg }}>
+        <div className='flex-1 h-full relative p-5 rounded-lg tracking-tighter flex flex-col justify-center' style={{ backgroundColor: bg }}>
 
             <div className="w-[75%] md:w-[80%]">
 
                 <h2 className='text-lg 2xl:text-xl font-semibold text-[#71717A] pb-1' style={{ color: color }}> {title} </h2>
 
-                <p className={`text-[12px] 2xl:text-xs leading-[17.5px] ${comingsoon && 'mb-2'} `}> {desc} </p>
+                <p className={`text-[12px] 2xl:text-xs leading-[17.5px] mb-2 `}> {desc} </p>
 
             </div>
 
-            {comingsoon && <span className='text-xs font-bold underline-offset-1 underline text-primary' >Coming soon</span>}
+            <span className='text-xs font-bold underline-offset-1 underline text-primary' >Coming soon</span>
 
             <TradeCardShape color={color} className='absolute bottom-0 right-0' />
 
