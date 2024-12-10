@@ -29,7 +29,7 @@ const walletSlice = createSlice({
                 state.error = null;
             })
             .addCase(fetchWallet.fulfilled, (state, action) => {
-                state.wallet = action.payload.data;
+                state.wallet = action.payload.data.rows;
                 state.wLoading = false;
             })
             .addCase(fetchWallet.rejected, (state, action) => {
