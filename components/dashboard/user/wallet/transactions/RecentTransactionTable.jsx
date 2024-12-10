@@ -1,5 +1,6 @@
 import { formatCurrency } from "@/utils/formatCurrency";
 import moment from "moment";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 const getStatusStyles = (status) => {
@@ -43,13 +44,13 @@ const getTypeStyles = (status) => {
     return { textColor, bgColor };
 };
 
-const RecentTransactionTable = ({ transactions, selectedStatus }) => {
+const RecentTransactionTable = ({ transactions, selectedStatus, admin }) => {
 
     const filteredData = selectedStatus === 'all'
         ? transactions
         : transactions.filter((transaction) => transaction.status.toLowerCase() === selectedStatus);
 
-        const [formattedTransactions, setFormattedTransactions] = useState([]);
+    const [formattedTransactions, setFormattedTransactions] = useState([]);
 
     useEffect(() => {
         const updatedTransactions = filteredData.map((transaction) => {
@@ -60,7 +61,7 @@ const RecentTransactionTable = ({ transactions, selectedStatus }) => {
 
             return {
                 ...transaction,
-                formattedAmount, 
+                formattedAmount,
             };
         });
 
@@ -86,6 +87,19 @@ const RecentTransactionTable = ({ transactions, selectedStatus }) => {
                                             </span>
                                         </div>
                                     </th> */}
+
+                                    {admin && (
+                                        <th
+                                            scope="col"
+                                            className="px-6 py-3 text-left whitespace-nowrap">
+                                            <div className="flex items-center gap-x-2">
+                                                <span className="text-xs font-normal tracking-wide text-[#A3AED0] ">
+                                                    Customer
+                                                </span>
+                                            </div>
+                                        </th>
+                                    )}
+
 
                                     <th
                                         scope="col"
@@ -135,7 +149,7 @@ const RecentTransactionTable = ({ transactions, selectedStatus }) => {
                                     >
                                         <div className="flex items-center gap-x-2">
                                             <span className="text-[12px] font-normal tracking-tight ">
-                                                Status
+                                                TYPE
                                             </span>
                                         </div>
                                     </th>
@@ -156,65 +170,90 @@ const RecentTransactionTable = ({ transactions, selectedStatus }) => {
                             <tbody className="divide-y divide-gray-200 tracking-tight">
                                 {formattedTransactions.map((transaction) => (
 
-                                        <tr key={transaction.id}>
+                                    <tr key={transaction.id}>
 
-                                            {/* <td className="px-6 py-3 whitespace-nowrap">
+                                        {/* <td className="px-6 py-3 whitespace-nowrap">
                                             <span className="block text-xs text-dark/80 ">
                                                 {transaction.id}
                                             </span>
                                         </td> */}
 
-                                            <td className="px-6 py-3 w-96 min-w-[20rem]">
-                                                <span className="block text-xs text-black capitalize">
-                                                    {transaction.type}
-                                                </span>
-                                            </td>
-
+                                        {admin && (
                                             <td className="px-6 py-3 whitespace-nowrap">
-                                                <span
-                                                    className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getTypeStyles(transaction?.transaction_type || 'debit').bgColor
-                                                        } ${getTypeStyles(transaction?.transaction_type || 'debit').textColor
-                                                        }`}>
-                                                    {transaction?.transaction_type || 'Debit'}
-                                                </span>
-                                            </td>
-
-                                            <td className="px-6 py-3 whitespace-nowrap">
-                                                <span className="block text-xs text-black uppercase">
-                                                    { transaction?.formattedAmount }
-                                                </span>
-                                            </td>
-
-                                            <td className="px-6 py-3 whitespace-nowrap">
-                                                <span className="block text-xs text-black ">
-                                                    {transaction.fee}
-                                                </span>
-                                            </td>
-
-
-                                            <td className="px-6 py-3 whitespace-nowrap">
-                                                <span
-                                                    className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getStatusStyles(transaction.status).bgColor
-                                                        } ${getStatusStyles(transaction.status).textColor
-                                                        }`}
-                                                >
-                                                    <div className="flex items-center gap-x-1">
-                                                        <div className={`h-1 w-1 p-[3px] rounded-full ${getStatusStyles(transaction.status).dotColor}`}></div>
-                                                        {transaction.status}
+                                                <div className="pr-2">
+                                                    <div className="flex items-center gap-x-3">
+                                                        <div className="rounded-full bg-[#ECF6FA] flex items-center justify-center p-1">
+                                                            <Image
+                                                                width={100} height={100}
+                                                                className="inline-block max-w-8 max-h-8 rounded-full object-cover"
+                                                                src={transaction?.user?.profile_image || ''}
+                                                                alt="Image Description"
+                                                            />
+                                                        </div>
+                                                        <div className="grow">
+                                                            <span className="block capitalize text-xs font-medium text-blue">
+                                                                {transaction?.user.name}
+                                                            </span>
+                                                            <span className="block capitalize text-[12px] font-medium text-blue -mt-1.5">
+                                                                {transaction?.user.email}
+                                                            </span>
+                                                        </div>
                                                     </div>
-
-                                                </span>
+                                                </div>
                                             </td>
+                                        )}
 
-                                            <td className="px-6 py-3 whitespace-nowrap">
-                                                <span className="text-xs text-black">
-                                                    {moment(transaction.createdAt).format('LLL')}
-                                                </span>
-                                            </td>
+                                        <td className="px-6 py-3 w-96 min-w-[20rem]">
+                                            <span className="block text-xs text-black capitalize">
+                                                {transaction.type}
+                                            </span>
+                                        </td>
 
-                                        </tr>
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span
+                                                className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-center ${getTypeStyles(transaction?.transaction_type || 'debit').bgColor
+                                                    } ${getTypeStyles(transaction?.transaction_type || 'debit').textColor
+                                                    }`}>
+                                                {transaction?.transaction_type || 'Debit'}
+                                            </span>
+                                        </td>
 
-                                    )
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span className="block text-xs text-black uppercase">
+                                                {transaction?.formattedAmount}
+                                            </span>
+                                        </td>
+
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span className="block text-xs text-black ">
+                                                {transaction.fee}
+                                            </span>
+                                        </td>
+
+
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span
+                                                className={`inline-flex items-center justify-center gap-1.5 py-0.5 px-3 tracking-tight rounded-full text-[12px] capitalize text-left ${getStatusStyles(transaction.status).bgColor
+                                                    } ${getStatusStyles(transaction.status).textColor
+                                                    }`}
+                                            >
+                                                <div className="flex items-center gap-x-1">
+                                                    <div className={`h-1 w-1 p-[3px] rounded-full ${getStatusStyles(transaction.status).dotColor}`}></div>
+                                                    {transaction.status}
+                                                </div>
+
+                                            </span>
+                                        </td>
+
+                                        <td className="px-6 py-3 whitespace-nowrap">
+                                            <span className="text-xs text-black">
+                                                {moment(transaction.createdAt).format('LLL')}
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                )
                                 )}
                             </tbody>
 

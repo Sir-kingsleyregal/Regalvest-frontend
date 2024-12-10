@@ -48,19 +48,27 @@ const NavBar = ({ open, setOpen }) => {
 
                     <div className="flex flex-row items-center justify-end gap-x-4">
 
-                        <LanguageDropdown />
+                        {session.user.role === 'user' && (
 
-                        {/* INBOX */}
-                        <div className="relative cursor-pointer mt-1 pt-1">
-                            <div className="absolute w-[18px] h-[18px] -top-1 -right-2 rounded-full text-white flex items-center justify-center text-[11px] bg-primary">0</div>
-                            <InboxIcon color='#000' width="20" height="21" />
-                        </div>
+                            <>
 
-                        {/* NOTIFICATION */}
-                        <div className="relative cursor-pointer lg:me-3">
-                            <div className="absolute w-[18px] h-[18px] -top-1 -right-2 rounded-full text-white flex items-center justify-center text-[11px] bg-primary">2</div>
-                            <BellIcon color='#000' width="20" height="21" />
-                        </div>
+                                <LanguageDropdown />
+
+                                {/* INBOX */}
+                                <div className="relative cursor-pointer mt-1 pt-1">
+                                    <div className="absolute w-[18px] h-[18px] -top-1 -right-2 rounded-full text-white flex items-center justify-center text-[11px] bg-primary">0</div>
+                                    <InboxIcon color='#000' width="20" height="21" />
+                                </div>
+
+                                {/* NOTIFICATION */}
+                                <div className="relative cursor-pointer lg:me-3">
+                                    <div className="absolute w-[18px] h-[18px] -top-1 -right-2 rounded-full text-white flex items-center justify-center text-[11px] bg-primary">2</div>
+                                    <BellIcon color='#000' width="20" height="21" />
+                                </div>
+
+                            </>
+
+                        )}
 
                         <ProfileDropdown user={session?.user} />
 

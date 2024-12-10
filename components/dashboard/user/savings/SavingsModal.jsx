@@ -1,3 +1,5 @@
+'use client'
+
 import ButtonOne from '@/components/ui/buttons/ButtonOne'
 import DialogContainer from '@/components/ui/modals/Dialog'
 import { XCircleIcon } from '@heroicons/react/24/outline'

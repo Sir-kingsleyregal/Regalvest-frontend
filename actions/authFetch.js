@@ -1,7 +1,7 @@
 import { getSession } from "next-auth/react";
 import axios from "axios";
 
-export default async function authFetch(url, method = "GET", body) {
+export default async function authFetch(url, method = "GET", body = null, params = {}) {
   
   const session = await getSession();
 
@@ -14,6 +14,7 @@ export default async function authFetch(url, method = "GET", body) {
         Accept: "application/json",
       },
       data: body,
+      params
     });
 
     return response.data;

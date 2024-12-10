@@ -1,4 +1,4 @@
-import CustomCheckbox from '@/components/FormElements/CustomCheckbox'
+'use client'
 import CustomInput from '@/components/FormElements/CustomInput'
 import CustomSelect from '@/components/FormElements/CustomSelect'
 import ButtonOne from '@/components/ui/buttons/ButtonOne'

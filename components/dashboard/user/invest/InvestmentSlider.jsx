@@ -1,3 +1,5 @@
+'use client'
+
 import CustomSelect from '@/components/FormElements/CustomSelect'
 import ButtonOne from '@/components/ui/buttons/ButtonOne'
 import Slider from '@/components/ui/modals/Slider'
