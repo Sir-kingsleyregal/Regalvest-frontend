@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import adminService from "@/services/adminService";
 import { getErrorMessage } from "@/utils/errorUtils";
 import Image from "next/image";
-import UpdateInvestmentCategory from "../investment/category/updateInvestmentCategory";
+import UpdateInvestmentCategory from "../investment/category/UpdateInvestmentCategory";
 
 const InvestmentCategoryTable = ({ datas, fetchData }) => {
 

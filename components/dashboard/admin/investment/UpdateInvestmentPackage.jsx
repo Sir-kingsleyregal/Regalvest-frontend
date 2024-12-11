@@ -72,6 +72,7 @@ export default function UpdateInvestmentPackage({ open, setOpen, fetchData, data
 
                 <Formik
                     initialValues={{
+                        id: data?.id ||'',
                         name: data?.name ||'',
                         description: data?.desc ||'',
                         investment_category_id: data?.investment_category_id ||'',
