@@ -44,7 +44,7 @@ const getUserDetail = async (params) => {
 
 const aprpoveKYC = async (payload) => {
     const response = await authFetch('/profile/kyc/approve', 'POST', payload)
-    return response.data;
+    return response;
 };
 
 const getTransactionHistory = async (token, query) => {    
