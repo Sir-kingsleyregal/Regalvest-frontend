@@ -134,6 +134,11 @@ const addInvesmentPackage = async (payload) => {
     return response;
 };
 
+const updateInvesmentPackage = async (payload) => {
+    const response = await authFetch('/investment/package/update', 'POST', payload)
+    return response;
+};
+
 const deleteInvestmentPackage = async (payload) => {
     const response = await authFetch('/investment/package/delete', 'POST', payload)
     return response;
@@ -163,7 +168,8 @@ const adminService = {
     editInvesmentCategory,
     getInvestmentPackages,
     addInvesmentPackage,
-    deleteInvestmentPackage
+    deleteInvestmentPackage,
+    updateInvesmentPackage
 }
 
 export default adminService

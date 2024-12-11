@@ -5,8 +5,8 @@ import toast from "react-hot-toast";
 import adminService from "@/services/adminService";
 import { getErrorMessage } from "@/utils/errorUtils";
 import Image from "next/image";
-import UpdateInvestmentCategory from "../investment/category/updateInvestmentCategory";
 import { formatCurrency } from "@/utils/formatCurrency";
+import UpdateInvestmentPackage from "./UpdateInvestmentPackage";
 
 const InvestmentPackageTable = ({ datas, fetchData }) => {
 
@@ -14,6 +14,7 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
 
     // EDIT MODAL
     const [edit, setEdit] = useState(false)
+    
     const hanldeEditModal = (plan) => {
         setPlan(plan)
         setEdit(true)
@@ -370,7 +371,7 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
                 </div>
             </div>
 
-            <UpdateInvestmentCategory open={edit} setOpen={setEdit} data={plan} fetchData={fetchData} />
+            <UpdateInvestmentPackage open={edit} setOpen={setEdit} data={plan} fetchData={fetchData} />
 
         </>
     );
