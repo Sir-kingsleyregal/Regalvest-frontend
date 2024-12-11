@@ -14,11 +14,13 @@ import { uploadFiles } from '@/lib';
 import CustomFileInput from '@/components/FormElements/CustomFileInput';
 import { getSession } from 'next-auth/react';
 import { selectFiatCurrency } from '@/redux/features/generalSlice';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomSelect from '@/components/FormElements/CustomSelect';
+import { fetchInPlan } from '@/redux/features/investmentSlice';
 
 export default function AddInvestmentPlan({ open, setOpen, fetchData }) {
 
+    const dispatch = useDispatch()
     const fiat_wallet = useSelector(selectFiatCurrency)
     const { categories } = useSelector((state) => state.investment);
 
@@ -118,6 +120,8 @@ export default function AddInvestmentPlan({ open, setOpen, fetchData }) {
                             const response = await adminService.addInvesmentPackage(data);
 
                             toast.success(response.message, { duration: 4000 })
+
+                            dispatch(fetchInPlan());
 
                             setOpen(false)
                             await fetchData()

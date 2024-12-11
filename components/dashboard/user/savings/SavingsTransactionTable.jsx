@@ -98,7 +98,7 @@ const SavingsTransactionTable = ({ transactions, admin }) => {
                                                             <span className="block capitalize text-xs font-medium text-blue">
                                                                 {transaction?.user.name}
                                                             </span>
-                                                            <span className="block capitalize text-[12px] font-medium text-blue -mt-1.5">
+                                                            <span className="block text-[12px] font-medium text-blue -mt-1.5">
                                                                 {transaction?.user.email}
                                                             </span>
                                                         </div>

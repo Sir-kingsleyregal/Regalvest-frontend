@@ -13,8 +13,11 @@ import { getErrorMessage } from '@/utils/errorUtils';
 import { uploadFiles } from '@/lib';
 import CustomFileInput from '@/components/FormElements/CustomFileInput';
 import { getSession } from 'next-auth/react';
+import { useDispatch } from 'react-redux';
 
 export default function UpdateInvestmentCategory({ open, setOpen, fetchData, data }) {
+
+    const dispatch = useDispatch()
 
     function closeModal() {
         setOpen(false)
@@ -69,6 +72,7 @@ export default function UpdateInvestmentCategory({ open, setOpen, fetchData, dat
                             toast.success(response.message, { duration: 4000 })
 
                             setOpen(false)
+                            dispatch(fetchInCategory())
                             await fetchData()
 
                         } catch (error) {

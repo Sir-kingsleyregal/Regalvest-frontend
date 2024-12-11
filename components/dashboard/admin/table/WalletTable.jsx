@@ -102,7 +102,7 @@ const WalletTable = ({ wallets }) => {
                                                             <span className="block capitalize text-xs font-medium text-blue">
                                                                 {wallet?.user.name}
                                                             </span>
-                                                            <span className="block capitalize text-[12px] font-medium text-blue -mt-1.5">
+                                                            <span className="block text-[12px] font-medium text-blue -mt-1.5">
                                                                 {wallet?.user.email}
                                                             </span>
                                                         </div>
