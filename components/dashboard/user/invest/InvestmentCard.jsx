@@ -48,16 +48,16 @@ const InvestmentCard = ({ item }) => {
                     <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/10 py-1.5 my-3">
 
                         {/* ROI */}
-                            <div className="space-y-0.5 text-[11px]">
-                                <h2 className='text-medium'>EXPECTED ROI</h2>
-                                <div className="flex items-center gap-x-1.5">
-                                    <p className="text-success font-medium text-xs"> {roi}% </p>
-                                    <p>in {duration} Months</p>
-                                </div>
+                        <div className="space-y-0.5 text-[11px]">
+                            <h2 className='text-medium'>EXPECTED ROI</h2>
+                            <div className="flex items-center gap-x-1.5">
+                                <p className="text-success font-medium text-xs"> {roi}% </p>
+                                <p>in {duration} Months</p>
                             </div>
+                        </div>
 
                         {/* UNIT PRICE */}
-                        {unit_price && (
+                        {(unit_price !== null && unit_price !== undefined && unit_price !== '' && unit_price !== 0 && unit_price !== '0') && (
                             <div className="space-y-0.5 text-[11px]">
                                 <h2 className='text-medium'>UNIT PRICE</h2>
                                 <p className="text-success font-medium text-xs"> {formattedUnitPrice} </p>
@@ -65,7 +65,7 @@ const InvestmentCard = ({ item }) => {
                         )}
 
                         {/* MIN PRICE */}
-                        {min_price && (
+                        {(min_price !== null && min_price !== undefined && min_price !== '' && min_price !== 0 && min_price !== '0') && (
                             <div className="space-y-0.5 text-[11px]">
                                 <h2 className='text-medium'>MIN PRICE</h2>
                                 <p className="text-success font-medium text-xs"> {formattedMinPrice} </p>
@@ -73,7 +73,7 @@ const InvestmentCard = ({ item }) => {
                         )}
 
                         {/* MAX PRICE */}
-                        {max_price && (
+                        {(max_price !== null && max_price !== undefined && max_price !== '' && max_price !== 0 && max_price !== '0') && (
                             <div className="space-y-0.5 text-[11px]">
                                 <h2 className='text-medium'>MAX PRICE</h2>
                                 <p className="text-success font-medium text-xs"> {formattedMaxPrice} </p>

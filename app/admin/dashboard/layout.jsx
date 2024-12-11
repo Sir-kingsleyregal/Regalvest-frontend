@@ -3,6 +3,7 @@
 import SideBar from "@/components/dashboard/admin/SideBar";
 import NavBar from "@/components/dashboard/navbar/Navbar";
 import { fetchCryptoCurrency, fetchFiatCurrency, selectCryptoCurrency, selectFiatCurrency } from "@/redux/features/generalSlice";
+import { fetchInCategory } from "@/redux/features/investmentSlice";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 // import { useDispatch } from "react-redux";
@@ -14,12 +15,11 @@ const DashboardLayout = ({ children }) => {
     const dispatch = useDispatch();
 
     const fiat_wallet = useSelector(selectFiatCurrency)
-    const crypto_wallet = useSelector(selectCryptoCurrency)
-    
+    const { categories } = useSelector((state) => state.investment);
 
     useEffect(() => {
         if (fiat_wallet.length === 0) dispatch(fetchFiatCurrency());
-        if (crypto_wallet.length === 0) dispatch(fetchCryptoCurrency());
+        if (categories.length === 0) dispatch(fetchInCategory());
     }, [
         dispatch
     ]);

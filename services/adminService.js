@@ -24,17 +24,17 @@ const getSavingsPlan = async (params) => {
 
 const addSavingsPlan = async (payload) => {
     const response = await authFetch('/savings/packages/add', 'POST', payload)
-    return response.data;
+    return response;
 };
 
 const updateSavingsPlan = async (payload) => {
     const response = await authFetch('/savings/packages/update', 'POST', payload)
-    return response.data;
+    return response;
 };
 
 const deletePlan = async (payload) => {
     const response = await authFetch('/savings/packages/delete', 'POST', payload)
-    return response.data;
+    return response;
 };
 
 const getUserDetail = async (params) => {
@@ -96,6 +96,49 @@ const updateSettings = async (payload, token) => {
     return response.data;
 };
 
+// INVESTMENT
+const getInvestmentHistory = async (params) => {
+    const response = await authFetch('/investment/admin/all', 'GET', null, params);
+    return response.data;
+};
+
+// INVESTMENT CATEGORY
+const getInvestmentCategory = async (params) => {
+    const response = await authFetch('/investment/category/all', 'GET', null, params);
+    return response.data;
+};
+
+const addInvesmentCategory = async (payload) => {
+    const response = await authFetch('/investment/category/add', 'POST', payload)
+    return response;
+};
+
+const editInvesmentCategory = async (payload) => {
+    const response = await authFetch('/investment/category/update', 'POST', payload)
+    return response;
+};
+
+const deleteInvestmentCategory = async (payload) => {
+    const response = await authFetch('/investment/category/delete', 'POST', payload)
+    return response;
+};
+
+// INVESTMENT PACKAGE
+const getInvestmentPackages = async (params) => {
+    const response = await authFetch('/investment/package/all', 'GET', null, params);
+    return response.data;
+};
+
+const addInvesmentPackage = async (payload) => {
+    const response = await authFetch('/investment/package/add', 'POST', payload)
+    return response;
+};
+
+const deleteInvestmentPackage = async (payload) => {
+    const response = await authFetch('/investment/package/delete', 'POST', payload)
+    return response;
+};
+
 const adminService = {
     getUser,
     getUserDetail,
@@ -112,7 +155,15 @@ const adminService = {
     getSavingsPlan,
     addSavingsPlan,
     deletePlan,
-    updateSavingsPlan
+    updateSavingsPlan,
+    getInvestmentHistory,
+    getInvestmentCategory,
+    addInvesmentCategory,
+    deleteInvestmentCategory,
+    editInvesmentCategory,
+    getInvestmentPackages,
+    addInvesmentPackage,
+    deleteInvestmentPackage
 }
 
 export default adminService
