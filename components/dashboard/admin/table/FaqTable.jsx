@@ -28,6 +28,10 @@ const FaqTable = ({ datas, fetchData, token }) => {
     // DELETE faq
     const deletefaq = async (id) => {
 
+        const confirmDelete = window.confirm('Are you sure you want to delete this FAQ?');
+
+        if (!confirmDelete) return;
+
         const data = {
             id
         }
@@ -125,7 +129,7 @@ const FaqTable = ({ datas, fetchData, token }) => {
                                             <td className="px-6 py-3 whitespace-nowrap">
                                                 <div className="">
                                                     <span className="block text-xs font-medium text-blue">
-                                                        { index + 1 }
+                                                        {index + 1}
                                                     </span>
                                                 </div>
                                             </td>

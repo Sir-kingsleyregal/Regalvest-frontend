@@ -11,7 +11,7 @@ const Expenses = () => {
             percentage: '25%'
         },
         {
-            color: '#FF6666',
+            color: '#FF8A00',
             name: 'Withdrawal',
             percentage: '25%'
         },

@@ -20,6 +20,10 @@ const datasTable = ({ datas, fetchData, token }) => {
     // DELETE Plan
     const deletePlan = async (id) => {
 
+        const confirmDelete = window.confirm('Are you sure you want to delete this plan?');
+
+        if (!confirmDelete) return;
+
         const data = {
             id
         }

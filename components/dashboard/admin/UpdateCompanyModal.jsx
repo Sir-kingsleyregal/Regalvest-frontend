@@ -83,6 +83,8 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
                         telegram: data?.telegram || '',
                         thread: data?.thread || '',
                         instagram: data?.instagram || '',
+                        tiktok: data?.tiktok || '',
+                        youtube: data?.youtube || '',
                     }}
                     validationSchema={validationSchema}
                     onSubmit={async (values, actions) => {
@@ -147,7 +149,7 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
 
                                     <CustomInput
                                         className="py-2 rounded-lg bg-[#F4F6FB]"
-                                        label="Twitter"
+                                        label="X (Twitter)"
                                         name="twitter"
                                         type="url"
                                         placeholder="John Bushmil"
@@ -155,7 +157,7 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
 
                                     <CustomInput
                                         className="py-2 rounded-lg bg-[#F4F6FB]"
-                                        label="Thread"
+                                        label="Threads"
                                         name="thread"
                                         type="url"
                                         placeholder="John Bushmil"
@@ -163,8 +165,24 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
 
                                     <CustomInput
                                         className="py-2 rounded-lg bg-[#F4F6FB]"
-                                        label="Twitter"
-                                        name="twitter"
+                                        label="Telegram"
+                                        name="telegram"
+                                        type="url"
+                                        placeholder="John Bushmil"
+                                    />
+
+                                    <CustomInput
+                                        className="py-2 rounded-lg bg-[#F4F6FB]"
+                                        label="YouTube"
+                                        name="youTube"
+                                        type="url"
+                                        placeholder="John Bushmil"
+                                    />
+
+                                    <CustomInput
+                                        className="py-2 rounded-lg bg-[#F4F6FB]"
+                                        label="TikTok"
+                                        name="tiktok"
                                         type="url"
                                         placeholder="John Bushmil"
                                     />

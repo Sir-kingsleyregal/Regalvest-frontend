@@ -23,5 +23,10 @@
         "title": "Earn",
         "desc": "Lorem ipsum dolor sit amet.",
         "comingsoon": true
+    },
+    { 
+        "title": "Moments",
+        "desc": "Lorem ipsum dolor sit amet.",
+        "comingsoon": true
     }
 ]

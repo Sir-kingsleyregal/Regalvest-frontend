@@ -8,6 +8,7 @@ import usersService from '@/services/usersService'
 import { getFormattedCoin } from '@/utils/formatCoin'
 import { handleWalletError } from '@/utils/handleWalletError'
 import { fetchWallet } from '@/redux/features/walletSlice'
+import { EyeSlashIcon } from '@heroicons/react/24/outline'
 
 const CrytoWallet = ({ token }) => {
 
@@ -16,6 +17,8 @@ const CrytoWallet = ({ token }) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [selected, setSelected] = useState(false)
+  const [showBalance, setShowBalance] = useState(false);
+
   const dispatch = useDispatch()
 
   const fetchWalletData = async ({ symbol, token }) => {
@@ -47,14 +50,29 @@ const CrytoWallet = ({ token }) => {
     fetchWalletData({ symbol: crypto?.symbol, token })
   }
 
+  useEffect(() => {
+    const savedVisibility = localStorage.getItem('cryptoBalanceVisible')
+    setShowBalance(savedVisibility === 'true')
+  }, [])
+
+  const toggleBalanceVisibility = () => {
+    const newVisibility = !showBalance
+    setShowBalance(newVisibility)
+    localStorage.setItem('cryptoBalanceVisible', newVisibility)
+  }
+
   return (
     <div className="space-y-2 bg-white tracking-tight relative flex flex-col w-full p-5  rounded-lg bg-clip-border ">
 
       <div className="flex items-center justify-between">
         <h2 className='uppercase text-xs text-gray-500'>Crypto Wallet</h2>
-        {/* <div className="cursor-pointer">
-          <EyeIcon color='#8E48EF' height={23} width={23} />
-        </div> */}
+        <div onClick={toggleBalanceVisibility} className="cursor-pointer">
+          {showBalance ? (
+            <EyeSlashIcon className="text-primary w-5 h-5" />
+          ) : (
+            <EyeIcon color="#8E48EF" height={23} width={23} />
+          )}
+        </div>
       </div>
 
       {cryptos && cryptos.length > 0 ? (
@@ -76,7 +94,9 @@ const CrytoWallet = ({ token }) => {
       <div className="flex items-center gap-x-0.5 pt-2">
         <ArrowIcon color='#47D16C' />
         <h2 className='text-2xl sm:text-3xl font-semibold euclid'>
-          {getFormattedCoin(walletData?.currency, walletData?.amount || 0)}
+          <h2 className='text-2xl sm:text-3xl font-semibold euclid'>
+            {showBalance ? getFormattedCoin(walletData?.currency, walletData?.amount || 0) : '******'}
+          </h2>
         </h2>
       </div>
 

@@ -91,7 +91,7 @@ export const lineChartOptionsTotalSpent = {
 // DOUGHT CHART
 export const donutChartOptions = {
   labels: ["Investment", "Deposit", "Withdrawal", "Savings"],
-  colors: ["#8E48EF", "#006AFF", "#FF6666", "#42BD53"],
+  colors: ["#8E48EF", "#FF8A00", "#42BD53", "#010080"],
   chart: {
     width: "20px",
     type: "donut",
@@ -113,7 +113,7 @@ export const donutChartOptions = {
     enabled: false,
   },
   fill: {
-    colors: ["#8E48EF", "#006AFF", "#FF6666", "#42BD53"],
+    colors: ["#8E48EF", "#010080", "#FF8A00", "#42BD53"],
   },
   tooltip: {
     enabled: true,

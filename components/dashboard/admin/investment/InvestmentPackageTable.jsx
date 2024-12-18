@@ -14,7 +14,7 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
 
     // EDIT MODAL
     const [edit, setEdit] = useState(false)
-    
+
     const hanldeEditModal = (plan) => {
         setPlan(plan)
         setEdit(true)
@@ -22,6 +22,10 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
 
     // DELETE Plan
     const deletePlan = async (id) => {
+
+        const confirmDelete = window.confirm('Are you sure you want to delete this plan?');
+
+        if (!confirmDelete) return;
 
         const data = {
             id
@@ -280,7 +284,7 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
                                             <td className="px-6 py-3 whitespace-nowrap">
                                                 <div className="">
                                                     <span className="block text-xs capitalize font-medium text-blue">
-                                                        { formatCurrency(plan.unit_price, plan.currency) || 'N/A'}
+                                                        {formatCurrency(plan.unit_price, plan.currency) || 'N/A'}
                                                     </span>
                                                 </div>
                                             </td>
@@ -288,7 +292,7 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
                                             <td className="px-6 py-3 whitespace-nowrap">
                                                 <div className="">
                                                     <span className="block text-xs capitalize font-medium text-blue">
-                                                        { formatCurrency(plan.min_price, plan.currency)  || 'N/A'}
+                                                        {formatCurrency(plan.min_price, plan.currency) || 'N/A'}
                                                     </span>
                                                 </div>
                                             </td>
@@ -296,7 +300,7 @@ const InvestmentPackageTable = ({ datas, fetchData }) => {
                                             <td className="px-6 py-3 whitespace-nowrap">
                                                 <div className="">
                                                     <span className="block text-xs capitalize font-medium text-blue">
-                                                        { formatCurrency(plan.max_price, plan.currency)  || 'N/A'}
+                                                        {formatCurrency(plan.max_price, plan.currency) || 'N/A'}
                                                     </span>
                                                 </div>
                                             </td>

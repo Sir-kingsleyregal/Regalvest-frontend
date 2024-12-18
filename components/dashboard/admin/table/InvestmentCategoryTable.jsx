@@ -21,6 +21,10 @@ const InvestmentCategoryTable = ({ datas, fetchData }) => {
     // DELETE Plan
     const deletePlan = async (id) => {
 
+        const confirmDelete = window.confirm('Are you sure you want to delete this category?');
+
+        if (!confirmDelete) return;
+
         const data = {
             id
         }

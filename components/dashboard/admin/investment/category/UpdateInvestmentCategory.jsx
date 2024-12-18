@@ -14,6 +14,7 @@ import { uploadFiles } from '@/lib';
 import CustomFileInput from '@/components/FormElements/CustomFileInput';
 import { getSession } from 'next-auth/react';
 import { useDispatch } from 'react-redux';
+import { fetchInCategory } from '@/redux/features/investmentSlice';
 
 export default function UpdateInvestmentCategory({ open, setOpen, fetchData, data }) {
 

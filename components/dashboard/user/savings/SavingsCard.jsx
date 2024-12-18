@@ -25,7 +25,7 @@ const SavingsCard = ({ bg, title, desc, onClick, currency, totalAmountSaved }) =
 
 
     return (
-        <div onClick={onClick} className='flex-1  relative p-8 2xl:p-10 h-[250px] rounded-lg tracking-tighter cursor-pointer' style={{ backgroundColor: bg }}>
+        <div onClick={onClick} className='flex-1 relative p-6 h-full overflow-hidden max-h-[190px] rounded-xl tracking-tighter cursor-pointer' style={{ backgroundColor: bg }}>
 
             <div className="pb-5">
 
@@ -35,7 +35,7 @@ const SavingsCard = ({ bg, title, desc, onClick, currency, totalAmountSaved }) =
 
             </div>
 
-            <h2 className={`text-3xl font-bold text-black absolute bottom-7  ${text}`}> { formatCurrency(totalAmountSaved, currency)} </h2>
+            <h2 className={`text-3xl font-bold text-black  ${text}`}> { formatCurrency(totalAmountSaved, currency)} </h2>
 
         </div>
     )

@@ -15,19 +15,24 @@ import SettingsIcon from '@/components/icons/SettingsIcon';
 import ExchangeIcon from '@/components/icons/ExchangeIcon';
 import { XMarkIcon } from "@heroicons/react/24/solid"
 import { signOut } from 'next-auth/react';
+import WalletIcon3 from '@/components/icons/WalletIcon3';
+import PayIcon2 from '@/components/icons/PayIcon2';
+import SavingsIcon2 from '@/components/icons/SavingsIcon2';
+import TransferIcon from '@/components/icons/TransferIcon';
+import ExploreIcon2 from '@/components/icons/ExploreIcon2';
 
 const SideBar = ({ open, setOpen }) => {
 
     const pathname = usePathname()
 
     const links = [
-        { href: '/dashboard/wallet', icon: <WalletIcon color='#FFF' />, text: 'Wallet' },
-        { href: '/dashboard/trade', icon: <TradeIcon color='#FFF' />, text: 'Trade' },
-        { href: '/dashboard/pay', icon: <PayIcon color='#FFF' />, text: 'Pay' },
-        { href: '/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
-        { href: '/dashboard/invest', icon: <InvestIcon color='#FFF' />, text: 'Invest' },
-        { href: '/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange' },
-        { href: '/dashboard/explore', icon: <AcademyIcon color='#FFF' />, text: 'Explore' },
+        { href: '/dashboard/wallet', icon: <WalletIcon3 color='#FFF' />, text: 'Wallet' },
+        { href: '/dashboard/trade', icon: <Image width={22} height={22} alt='Trade' src='/images/trade_icon.svg' />, text: 'Trade' },
+        { href: '/dashboard/pay', icon: <PayIcon2 color='#FFF' />, text: 'Pay' },
+        { href: '/dashboard/savings', icon: <SavingsIcon2  width={22} height={22} color='#FFF' />, text: 'Smart save' },
+        { href: '/dashboard/invest', icon: <Image width={25} height={22} alt='Trade' src='/images/investment_icon.svg' />, text: 'Wealth' },
+        { href: '/dashboard/exchange', icon: <TransferIcon color='#FFF' />, text: 'Exchange' },
+        { href: '/dashboard/explore', icon: <ExploreIcon2 color='#FFF' />, text: 'Explore' },
         { href: '/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
     ];
 

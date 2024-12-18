@@ -19,7 +19,7 @@ export default function SettingsView({ session }) {
     { name: 'Privacy & Security', value: 'security' },
     { name: 'Referral', value: 'referral' },
     { name: 'FAQs', value: 'faq' },
-    // { name: 'Support', value: 'support' },
+    { name: 'Support', value: 'support' },
     // { name: 'Notifications', value: 'notification' },
     { name: 'Community', value: 'community' },
   ];
@@ -46,7 +46,7 @@ export default function SettingsView({ session }) {
                   <div
                     key={status}
                     className={`cursor-pointer text-[12px] ${activeTab === status.value
-                      ? 'bg-[#E0E5F2] text-blue rounded-lg px-2 transition-all duration-300'
+                      ? 'bg-[#E0E5F2] text-blue rounded-lg px-5 transition-all duration-300'
                       : 'bg-white text-[#A3AED0]'
                       } p-2 transition-all duration-300 font-medium`}
                     onClick={() => handleTabClick(status.value)}

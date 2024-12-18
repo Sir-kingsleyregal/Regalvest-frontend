@@ -17,8 +17,8 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
         color = '#42BD53'
     } else if (bg === '#F9FEED') {
         color = '#8BBE1B'
-    } else if(bg === '#F4F6F6') {
-        color = '#8E48EF'
+    } else if (bg === '#F4F6F6') {
+        color = '#202046'
     }
 
     return (
@@ -28,11 +28,13 @@ const TradeCard = ({ bg, title, desc, comingsoon }) => {
 
                 <h2 className='text-lg 2xl:text-xl font-semibold text-[#71717A] pb-1' style={{ color: color }}> {title} </h2>
 
-                <p className={`text-[12px] 2xl:text-xs leading-[17.5px] mb-2 `}> {desc} </p>
+                <p className={`text-[12px] 2xl:text-xs leading-[17.5px] mb-2 text-[#71717A] `}> {desc} </p>
 
             </div>
 
-            <span className='text-xs font-bold underline-offset-1 underline text-primary' >Coming soon</span>
+            {comingsoon && (
+                <span className='text-xs font-bold underline-offset-1 underline text-primary' >Coming soon</span>
+            )}
 
             <TradeCardShape color={color} className='absolute bottom-0 right-0' />
 

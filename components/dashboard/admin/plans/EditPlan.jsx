@@ -10,8 +10,13 @@ import { useState } from 'react';
 import Spinner from '@/components/loader/Spinner';
 import adminService from '@/services/adminService';
 import { getErrorMessage } from '@/utils/errorUtils';
+import { useSelector } from 'react-redux';
+import { selectFiatCurrency } from '@/redux/features/generalSlice';
+import CustomSelect from '@/components/FormElements/CustomSelect';
 
 export default function EditPlan({ open, setOpen, fetchData, plan }) {
+
+    const fiat_wallet = useSelector(selectFiatCurrency) 
 
     function closeModal() {
         setOpen(false)
@@ -41,6 +46,7 @@ export default function EditPlan({ open, setOpen, fetchData, plan }) {
                         id: plan?.id ||'',
                         name: plan?.name ||'',
                         description: plan?.description ||'',
+                        currency: plan?.currency ||'',
                         roi: plan?.roi ||'',
                         duration: plan?.duration ||''
                     }}
@@ -102,6 +108,17 @@ export default function EditPlan({ open, setOpen, fetchData, plan }) {
                                 />
 
                                 </div>
+
+                                <CustomSelect
+                                    formGroupClass=''
+                                    className="py-2 rounded-xl"
+                                    label="Select Currency"
+                                    name="currency">
+                                    <option value="" disabled selected>Select currency</option>
+                                    {fiat_wallet && fiat_wallet?.map((item, index) => (
+                                        <option key={index} value={item?.symbol} className='uppercase'> {item?.symbol} </option>
+                                    ))}
+                                </CustomSelect>
 
                                 <TextArea className="py-2 rounded-lg bg-[#F4F6FB] h-32" name="description" label="Description" />
 

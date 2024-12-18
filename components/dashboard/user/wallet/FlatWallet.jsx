@@ -8,6 +8,7 @@ import usersService from '@/services/usersService'
 import { handleWalletError } from '@/utils/handleWalletError'
 import { formatCurrency } from '@/utils/formatCurrency'
 import { fetchWallet } from '@/redux/features/walletSlice'
+import { EyeSlashIcon } from '@heroicons/react/24/outline'
 
 const FlatWallet = ({ token }) => {
 
@@ -16,6 +17,7 @@ const FlatWallet = ({ token }) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [selected, setSelected] = useState(false)
+  const [showBalance, setShowBalance] = useState(false);
   const dispatch = useDispatch()
 
   const fetchWalletData = async ({ symbol, token }) => {
@@ -44,7 +46,18 @@ const FlatWallet = ({ token }) => {
   // HANDLE FETCH WALLET
   const handleFiatSelection = async (fiat) => {
     setSelected(true)
-    fetchWalletData({ symbol: fiat?.symbol, token})
+    fetchWalletData({ symbol: fiat?.symbol, token })
+  }
+
+  useEffect(() => {
+    const savedVisibility = localStorage.getItem('fiatBalanceVisible')
+    setShowBalance(savedVisibility === 'true')
+  }, [])
+
+  const toggleBalanceVisibility = () => {
+    const newVisibility = !showBalance
+    setShowBalance(newVisibility)
+    localStorage.setItem('fiatBalanceVisible', newVisibility)
   }
 
   return (
@@ -52,9 +65,13 @@ const FlatWallet = ({ token }) => {
 
       <div className="flex items-center justify-between">
         <h2 className='uppercase text-xs text-gray-500'>Fiat Wallet</h2>
-        {/* <div className="cursor-pointer">
-          <EyeIcon color='#8E48EF' height={23} width={23} />
-        </div> */}
+        <div onClick={toggleBalanceVisibility} className="cursor-pointer">
+          {showBalance ? (
+            <EyeSlashIcon className="text-primary w-5 h-5" />
+          ) : (
+            <EyeIcon color="#8E48EF" height={23} width={23} />
+          )}
+        </div>
       </div>
 
 
@@ -76,7 +93,8 @@ const FlatWallet = ({ token }) => {
 
       <div className="flex items-center gap-x-0.5 pt-2">
         <ArrowIcon color='#47D16C' />
-        <h2 className='text-2xl sm:text-3xl font-semibold euclid'> { formatCurrency(walletData?.amount || 0, walletData?.currency || 'usd') } </h2>
+        <h2 className='text-2xl sm:text-3xl font-semibold euclid'>
+          {showBalance ? formatCurrency(walletData?.amount || 0, walletData?.currency || 'usd') : '******'} </h2>
       </div>
 
       {selected && error && !loading && (

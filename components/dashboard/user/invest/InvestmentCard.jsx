@@ -121,10 +121,15 @@ const InvestmentCard = ({ item }) => {
                     </div>
 
 
-                    <button onClick={() => handleSelect(item)} disabled={!availability_status == 'Available'} className={`${!availability_status == 'Available' ? 'cursor-not-allowed' : 'cursor-pointer'} flex items-center gap-x-2 text-primary text-xs font-medium disabled:opacity-50`}>
+                    <button onClick={() => handleSelect(item)}
+                        disabled={availability_status !== 'Available'}
+                        className={`flex items-center gap-x-2 text-primary text-xs font-medium 
+                ${availability_status === 'Available' ? 'cursor-pointer' : 'cursor-not-allowed'} 
+                disabled:opacity-50`} >
                         Invest now
-                        <ArrowRightIcon className='h-4 w-4' />
+                        <ArrowRightIcon className="h-4 w-4" />
                     </button>
+
 
                 </div>
 

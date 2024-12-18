@@ -14,6 +14,7 @@ import usersService from '@/services/usersService'
 import toast from 'react-hot-toast'
 import { getErrorMessage } from '@/utils/errorUtils'
 import { getFormattedCoin } from '@/utils/formatCoin'
+import CustomInput from '@/components/FormElements/CustomInput'
 
 const InvestmentSlider = ({ open, setOpen, data }) => {
 
@@ -121,18 +122,11 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
                                         type="text" />
 
 
-                                    <CustomSelect
+                                    <CustomInput
                                         formGroupClass='mb-3'
                                         className="py-2 rounded-xl"
                                         label="How many number of slot do you want to purchase?"
-                                        name="unit">
-                                        <option value="" disabled selected>Select slot</option>
-                                        {[...Array(10).keys()].map((i) => (
-                                            <option key={i + 1} value={i + 1}>
-                                                {i + 1}
-                                            </option>
-                                        ))}
-                                    </CustomSelect>
+                                        name="unit" type='number' />
 
                                 </Form>
 
