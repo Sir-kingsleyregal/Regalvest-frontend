@@ -10,7 +10,7 @@ const LinkCard = () => {
     return (
         <>
 
-            <div className="flex-1 w-full flex flex-col min-w-0 break-words bg-white shadow-soft-xl rounded-lg bg-clip-border p-5 tracking-tight">
+            <div className="w-full flex flex-col h-full min-w-0 break-words bg-white shadow-soft-xl rounded-lg bg-clip-border p-5 tracking-tight">
 
                 <h2 className="text-lg font-medium text-black">
                     No linked card

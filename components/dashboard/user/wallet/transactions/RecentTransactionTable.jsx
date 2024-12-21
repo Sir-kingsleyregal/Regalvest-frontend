@@ -100,6 +100,18 @@ const RecentTransactionTable = ({ transactions, selectedStatus, admin }) => {
                                         </th>
                                     )}
 
+                                    {admin && (
+                                        <th
+                                            scope="col"
+                                            className="px-6 py-3 text-left whitespace-nowrap">
+                                            <div className="flex items-center gap-x-2">
+                                                <span className="text-xs font-normal tracking-wide text-[#A3AED0] ">
+                                                    Wallet
+                                                </span>
+                                            </div>
+                                        </th>
+                                    )}
+
 
                                     <th
                                         scope="col"
@@ -198,6 +210,24 @@ const RecentTransactionTable = ({ transactions, selectedStatus, admin }) => {
                                                                 {transaction?.user.email}
                                                             </span>
                                                         </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        )}
+
+                                        {admin && (
+                                            <td className="px-6 py-3 whitespace-nowrap">
+                                                <div className="pr-2">
+                                                    <div className="grow">
+                                                        <span className="block capitalize text-xs font-medium text-blue">
+                                                            <b>Currency:</b> {transaction?.wallet?.currency}
+                                                        </span>
+                                                        <span className="block text-[12px] font-medium text-blue -mt-1.5">
+                                                            <b>Balance: </b> {transaction?.wallet?.amount}
+                                                        </span>
+                                                        <span className="block text-[12px] font-medium text-blue -mt-1.5">
+                                                            <b>Address: </b> {transaction?.wallet?.deposit_address}
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </td>

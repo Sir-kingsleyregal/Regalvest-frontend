@@ -1,5 +1,6 @@
 import { authFetch } from "@/actions";
 import { axios } from "@/lib";
+import axiosApi from "axios";
 
 const getOrCreateWallet = async (payload, token) => {
     const response = await axios.get(`/wallet/user/${payload}`, {
@@ -74,6 +75,17 @@ const getInvestment = async () => {
     return response.data;
 };
 
+const verifyAccountNumber = async (account, code) => {
+    const response = await axiosApi.post(
+        'https://dashboard.rundeliverys.com/api/v1/paystack/validate', 
+        {
+            account_number: account,
+            bank_code: code,
+        }
+    );
+    return response.data;
+};
+
 const usersService = {
     getOrCreateWallet,
     getCurrencyConversion,
@@ -84,7 +96,8 @@ const usersService = {
     swapCurrency,
     withdrawalCypto,
     createInvestment,
-    getInvestment
+    getInvestment,
+    verifyAccountNumber
 };
 
 export default usersService;

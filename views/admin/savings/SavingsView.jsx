@@ -8,6 +8,8 @@ import SavingsTransactionTable from '@/components/dashboard/user/savings/Savings
 import BreadCrumb from '@/components/dashboard/admin/BreadCrumb';
 import Button from '@/components/ui/buttons/Button';
 import Link from 'next/link';
+import DashboardFilter from '@/components/dashboard/DashboardFilter';
+import { removeEmptyFields } from '@/utils/EmptyFields';
 
 const SavingsView = () => {
 
@@ -19,6 +21,9 @@ const SavingsView = () => {
     const [params, setParams] = useState({
         page: 1,
         perPage: 50,
+        email: '',
+        startDate: '', 
+        endDate: ''
     });
 
     const handlePageChange = (newPage) => {
@@ -28,10 +33,22 @@ const SavingsView = () => {
         }));
     };
 
+    const handleFilterChange = (filter) => {
+        setParams((prevParams) => ({
+            ...prevParams,
+            email: filter.searchQuery,
+            page: 1,
+            startDate: filter.startDate,
+            endDate: filter.endDate
+        }));
+    };
+
+    const cleanedSearchCriteria = removeEmptyFields(params);
+
     const getTransaction = async () => {
         setLoading(true)
         try {
-            const response = await adminService.getSavingsHistory(params)
+            const response = await adminService.getSavingsHistory(cleanedSearchCriteria)
             setTransactions(response?.rows || []);
             setTotalPages(response.count)
         } catch (error) {
@@ -75,6 +92,10 @@ const SavingsView = () => {
                 </div>
 
                 <div className="pt-5 pb-1 text-xs">
+
+                    <div className="px-5 border-b pb-5">
+                        <DashboardFilter showStatusFilter={false} onFilterChange={handleFilterChange} placeholder='Search By Email' />
+                    </div>
 
                     <div className="min-h-40 px-1 flex justify-center flex-col">
 

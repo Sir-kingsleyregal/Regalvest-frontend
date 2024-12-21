@@ -7,7 +7,7 @@ const CardDetails = () => {
     return (
         <>
 
-            <div className="flex-1 w-full flex flex-col min-w-0 break-words py-5 bg-white rounded-lg bg-clip-border">
+            <div className="flex-1 w-full flex flex-col h-full min-w-0 break-words py-5 bg-white rounded-lg bg-clip-border">
 
                 <div className="px-5 border-b pb-3">
                     <p className="text-base text-black font-medium">Card Details</p>

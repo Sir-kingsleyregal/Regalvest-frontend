@@ -65,9 +65,9 @@ const RecentTransactions = ({ token }) => {
 
             <div className="pt-5 pb-1 text-xs">
 
-                <div className="px-5 border-b pb-5">
+                {/* <div className="px-5 border-b pb-5">
                     <DashboardFilter active={active} statuses={statuses} onFilterChange={handleFilterChange} />
-                </div>
+                </div> */}
 
                 <div className="min-h-40 px-1 flex justify-center flex-col">
 

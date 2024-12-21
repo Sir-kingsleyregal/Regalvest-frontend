@@ -17,7 +17,7 @@ const FlatWallet = ({ token }) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [selected, setSelected] = useState(false)
-  const [showBalance, setShowBalance] = useState(false);
+  const [showBalance, setShowBalance] = useState(true);
   const dispatch = useDispatch()
 
   const fetchWalletData = async ({ symbol, token }) => {

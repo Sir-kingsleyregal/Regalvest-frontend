@@ -8,6 +8,8 @@ import BreadCrumb from '@/components/dashboard/admin/BreadCrumb';
 import Button from '@/components/ui/buttons/Button';
 import Link from 'next/link';
 import InvestmentTable from '@/components/dashboard/admin/table/InvestmentTable';
+import DashboardFilter from '@/components/dashboard/DashboardFilter';
+import { removeEmptyFields } from '@/utils/EmptyFields';
 
 const InvestmentView = () => {
 
@@ -19,6 +21,9 @@ const InvestmentView = () => {
     const [params, setParams] = useState({
         page: 1,
         perPage: 50,
+        email: '',
+        startDate: '',
+        endDate: ''
     });
 
     const handlePageChange = (newPage) => {
@@ -28,10 +33,22 @@ const InvestmentView = () => {
         }));
     };
 
+    const handleFilterChange = (filter) => {
+        setParams((prevParams) => ({
+            ...prevParams,
+            email: filter.searchQuery,
+            page: 1,
+            startDate: filter.startDate,
+            endDate: filter.endDate
+        }));
+    };
+
+    const cleanedSearchCriteria = removeEmptyFields(params);
+
     const getTransaction = async () => {
         setLoading(true)
         try {
-            const response = await adminService.getInvestmentHistory(params)
+            const response = await adminService.getInvestmentHistory(cleanedSearchCriteria)
             setTransactions(response.rows || []);
             setTotalPages(response.count)
         } catch (error) {
@@ -58,15 +75,15 @@ const InvestmentView = () => {
                 />
 
                 <div className="flex items-center gap-y-2 gap-x-3 flex-wrap">
-                    
+
                     <Link href='investment/category'>
                         <Button className='bg-primary text-white' >Investment Category</Button>
                     </Link>
-                    
+
                     <Link href='investment/package'>
                         <Button className='bg-blue text-white' >Investment Package</Button>
                     </Link>
-                    
+
                 </div>
 
             </div>
@@ -83,6 +100,10 @@ const InvestmentView = () => {
                 </div>
 
                 <div className="pt-5 pb-1 text-xs">
+
+                    <div className="px-5 border-b pb-5">
+                        <DashboardFilter showStatusFilter={false} onFilterChange={handleFilterChange} placeholder='Search By Email' />
+                    </div>
 
                     <div className="min-h-40 px-1 flex justify-center flex-col">
 

@@ -6,19 +6,20 @@ import Pagination from '@/components/dashboard/Pagination';
 import Empty from '@/components/dashboard/Empty';
 import RecentTransactionTable from '@/components/dashboard/user/wallet/transactions/RecentTransactionTable';
 import adminService from '@/services/adminService';
+import { removeEmptyFields } from '@/utils/EmptyFields';
 
 const AdminTransactionView = ({ session }) => {
 
     const { accessToken } = session?.user
-    
+
     const statuses = ['all', 'successful', 'failed', 'pending'];
 
     const [selectedFilters, setSelectedFilters] = useState({ status: statuses[0] });
     const active = statuses[0]
     const activeTab = selectedFilters.status
-    const handleFilterChange = (filter) => {
-        setSelectedFilters((prevFilters) => ({ ...prevFilters, ...filter }));
-    };
+    // const handleFilterChange = (filter) => {
+    //     setSelectedFilters((prevFilters) => ({ ...prevFilters, ...filter }));
+    // };
 
     const [transactions, setTransactions] = useState([]);
     const [loading, setLoading] = useState(false)
@@ -27,8 +28,23 @@ const AdminTransactionView = ({ session }) => {
     // PAGINATION
     const [params, setParams] = useState({
         page: 1,
-        perPage: 10,
+        perPage: 50,
+        email: '',
+        startDate: '', 
+        endDate: ''
     });
+
+    const handleFilterChange = (filter) => {
+        setParams((prevParams) => ({
+            ...prevParams,
+            email: filter.searchQuery,
+            page: 1,
+            startDate: filter.startDate, 
+            endDate: filter.endDate
+        }));
+    };
+
+    const cleanedSearchCriteria = removeEmptyFields(params);
 
     const handlePageChange = (newPage) => {
         setParams((prevSearchCriteria) => ({
@@ -40,7 +56,7 @@ const AdminTransactionView = ({ session }) => {
     const getTransaction = async () => {
         setLoading(true)
         try {
-            const response = await adminService.getTransactionHistory(accessToken, params)
+            const response = await adminService.getTransactionHistory(accessToken, cleanedSearchCriteria)
             setTransactions(response.data?.rows || []);
             setTotalPages(response.data.count)
         } catch (error) {
@@ -70,7 +86,7 @@ const AdminTransactionView = ({ session }) => {
             <div className="pt-5 pb-1 text-xs">
 
                 <div className="px-5 border-b pb-5">
-                    <DashboardFilter active={active} statuses={statuses} onFilterChange={handleFilterChange} />
+                    <DashboardFilter showStatusFilter={true} placeholder='Search By Email' active={active} statuses={statuses} onFilterChange={handleFilterChange} />
                 </div>
 
                 <div className="min-h-40 px-1 flex justify-center flex-col">

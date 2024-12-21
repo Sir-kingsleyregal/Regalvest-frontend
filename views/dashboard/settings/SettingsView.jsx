@@ -8,11 +8,13 @@ import Notifications from "@/components/dashboard/user/settings/Notification/Not
 import Referral from "@/components/dashboard/user/settings/Referral";
 import Security from "@/components/dashboard/user/settings/Security";
 import Support from "@/components/dashboard/user/settings/Support";
-import { useState } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 export default function SettingsView({ session }) {
 
   const { accessToken, ...user } = session?.user
+  const [ banksList, setBankList ] = useState([])
 
   const statuses = [
     { name: 'Account', value: 'account' },
@@ -28,6 +30,19 @@ export default function SettingsView({ session }) {
   const handleTabClick = (status) => {
     setActiveTab(status);
   };
+
+  const fetchBanksList = async () => {
+    const response = await axios.get('https://api.paystack.co/bank?country=nigeria')
+    const formattedBanks = response?.data?.data?.map((bank) => ({
+      value: bank.code,
+      label: bank.name,
+    }));
+    setBankList(formattedBanks);
+  }
+
+  useEffect(() => {
+    fetchBanksList()
+  }, [])
 
   return (
     <>
@@ -64,7 +79,7 @@ export default function SettingsView({ session }) {
         <div className="pt-5 pb-1 p-3 md:p-5">
 
           {/* GENERAL */}
-          {activeTab === 'account' && <General token={accessToken} user={user} />}
+          {activeTab === 'account' && <General banksList={banksList} token={accessToken} user={user} />}
 
           {/* KYC */}
           {activeTab === 'kyc' && <KYC user={user} token={accessToken} /> }
