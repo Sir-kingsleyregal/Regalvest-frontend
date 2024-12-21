@@ -12,8 +12,8 @@ import Spinner from '@/components/loader/Spinner';
 import Select from 'react-select';
 import usersService from '@/services/usersService';
 import { useDebounce } from '@/utils/useDebounce';
-import { useSelector } from 'react-redux';
-import { selectbank } from '@/redux/features/bankSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchBankDetails, selectbank } from '@/redux/features/bankSlice';
 
 const BankDetails = ({ banksList, token }) => {
 
@@ -30,6 +30,8 @@ const BankDetails = ({ banksList, token }) => {
     const [error, setError] = useState(null)
 
     const bankDetails = useSelector(selectbank);
+
+    const dispatch = useDispatch()
 
     return (
         <div className='w-full'>
@@ -57,6 +59,7 @@ const BankDetails = ({ banksList, token }) => {
 
                         const response = await usersService.addBankAccount(payload);
                         toast.success(response?.message)
+                        dispatch(fetchBankDetails());
 
                     } catch (error) {
 
