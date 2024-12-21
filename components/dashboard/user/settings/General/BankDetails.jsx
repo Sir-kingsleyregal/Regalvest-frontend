@@ -9,10 +9,11 @@ import EditIcon from '@/components/icons/EditIcon';
 import { getErrorMessage } from '@/utils/errorUtils';
 import toast from 'react-hot-toast';
 import Spinner from '@/components/loader/Spinner';
-import { useSession } from 'next-auth/react';
 import Select from 'react-select';
 import usersService from '@/services/usersService';
 import { useDebounce } from '@/utils/useDebounce';
+import { useSelector } from 'react-redux';
+import { selectbank } from '@/redux/features/bankSlice';
 
 const BankDetails = ({ banksList, token }) => {
 
@@ -25,25 +26,46 @@ const BankDetails = ({ banksList, token }) => {
     });
 
     const [loading, setLoading] = useState(false)
-    const { data: session, update } = useSession();
     const [accountNameLoading, setAccountNameLoading] = useState(false);
     const [error, setError] = useState(null)
+
+    const bankDetails = useSelector(selectbank);
 
     return (
         <div className='w-full'>
 
             <Formik
                 initialValues={{
-                    acct_number: '',
+                    acct_number: bankDetails?.acct_number || '',
                     bank_details: null,
-                    acct_name: '',
+                    acct_name: bankDetails?.acct_name || '',
                 }}
+                enableReinitialize
                 validationSchema={validationSchema}
                 onSubmit={async (values, actions) => {
 
                     setLoading(true)
 
-                    console.log(values);
+                    const payload = {
+                        acct_number: values.acct_number,
+                        acct_name: values.acct_name,
+                        bank_code: values.bank_details?.value,
+                        bank_name: values.bank_details?.label,
+                    }
+                    
+                    try {
+
+                        const response = await usersService.addBankAccount(payload);
+                        toast.success(response?.message)
+
+                    } catch (error) {
+
+                        const message = getErrorMessage(error);
+                        toast.error(message);
+
+                    } finally {
+                        setLoading(false);
+                    }
 
                 }}>
 
@@ -77,6 +99,18 @@ const BankDetails = ({ banksList, token }) => {
                         verifyAccountNumber();
                     }, [accountNumber, values.bank_details, setFieldValue, token]);
 
+                    useEffect(() => {
+                        
+                        if (bankDetails?.bank_code && banksList.length > 0) {
+                            const selectedBank = banksList.find(bank => bank.value == bankDetails.bank_code);
+            
+                            if (selectedBank) {
+                                setFieldValue('bank_details', selectedBank); 
+                            }
+                        }
+
+                    }, [bankDetails?.bank_code, banksList, setFieldValue]);
+
                     return (
 
                         <Form autoComplete='off'>
@@ -93,7 +127,7 @@ const BankDetails = ({ banksList, token }) => {
                                         <label className="form-label">Bank*</label>
                                         <Select
                                             options={banksList}
-                                            value={values.bank_name}
+                                            value={values.bank_details}
                                             onChange={(selectedOption) => {
                                                 setFieldValue('bank_details', selectedOption);
                                             }}

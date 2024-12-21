@@ -86,6 +86,11 @@ const verifyAccountNumber = async (account, code) => {
     return response.data;
 };
 
+const addBankAccount = async (payload) => {
+    const response = await authFetch('/profile/update/bank', 'POST', payload)
+    return response;
+};
+
 const usersService = {
     getOrCreateWallet,
     getCurrencyConversion,
@@ -97,7 +102,8 @@ const usersService = {
     withdrawalCypto,
     createInvestment,
     getInvestment,
-    verifyAccountNumber
+    verifyAccountNumber,
+    addBankAccount
 };
 
 export default usersService;
