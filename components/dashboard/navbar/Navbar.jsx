@@ -48,7 +48,7 @@ const NavBar = ({ open, setOpen }) => {
 
                     <div className="flex flex-row items-center justify-end gap-x-4">
 
-                        {session.user.role == 'user' && (
+                        { session.user.role == 'user' && (
 
                             <>
 
@@ -62,7 +62,7 @@ const NavBar = ({ open, setOpen }) => {
 
                                 {/* NOTIFICATION */}
                                 <div className="relative cursor-pointer lg:me-3">
-                                    <div className="absolute w-[18px] h-[18px] -top-1 -right-2 rounded-full text-white flex items-center justify-center text-[11px] bg-primary">2</div>
+                                    <div className="absolute w-[18px] h-[18px] -top-1 -right-2 rounded-full text-white flex items-center justify-center text-[11px] bg-primary">0</div>
                                     <BellIcon color='#000' width="20" height="21" />
                                 </div>
 

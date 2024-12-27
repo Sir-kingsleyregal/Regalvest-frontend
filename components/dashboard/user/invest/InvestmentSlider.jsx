@@ -33,7 +33,7 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
     // const [modalOpen, setModalOpen] = useState(false)
 
     // FAQ MODAL
-    const [faqOpen, setFaqOpen] = useState(false)
+    // const [faqOpen, setFaqOpen] = useState(false)
 
     return (
         <>
@@ -134,7 +134,7 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
                         }}
                     </Formik>
 
-                    <p className="text-xs font-medium tracking-tight mt-5">Need more clarity? <span onClick={() => setFaqOpen(true)} className="text-primary cursor-pointer">Read the FAQs</span></p>
+                    {/* <p className="text-xs font-medium tracking-tight mt-5">Need more clarity? <span onClick={() => setFaqOpen(true)} className="text-primary cursor-pointer">Read the FAQs</span></p> */}
 
                 </div>
 
@@ -154,7 +154,7 @@ const InvestmentSlider = ({ open, setOpen, data }) => {
 
             {/* <InvestmentModal open={modalOpen} setOpen={setModalOpen} data={data} /> */}
 
-            <InvestmentFaq open={faqOpen} setOpen={setFaqOpen} />
+            {/* <InvestmentFaq open={faqOpen} setOpen={setFaqOpen} /> */}
 
         </>
     )
