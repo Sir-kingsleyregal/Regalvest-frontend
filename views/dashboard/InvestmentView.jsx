@@ -61,7 +61,9 @@ export default function InvestmentView({ session }) {
                 ) : !categories.length ? (
 
                     <div className="py-12">
+                        
                         <Empty content="No Investment Category Avaiable" />
+
                     </div>
 
                 ) : (

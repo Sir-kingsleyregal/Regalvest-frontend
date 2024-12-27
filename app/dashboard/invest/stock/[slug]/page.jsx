@@ -1,3 +1,5 @@
+'use client'
+
 import PreviousPage from '@/components/dashboard/PreviousPage'
 import ContainerCard from '@/components/ui/cards/ContainerCard'
 import React from 'react'
