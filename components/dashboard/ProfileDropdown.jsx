@@ -68,7 +68,7 @@ const ProfileDropdown = ({ user }) => {
 
                 <div className="px-4 space-y-3">
 
-                    {user.role === 'user' && (
+                    {user.role == 'user' && (
 
                         <>
 
@@ -84,7 +84,7 @@ const ProfileDropdown = ({ user }) => {
 
                     )}
 
-                    {user.role == 'user' ? (
+                    { user.role == 'user' ? (
                         <Link href="javascript:void(0)" onClick={async () => await signOut()} class="block w-full cursor-pointer">
                             Sign Out
                         </Link>

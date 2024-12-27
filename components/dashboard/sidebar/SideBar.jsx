@@ -29,7 +29,7 @@ const SideBar = ({ open, setOpen }) => {
         { href: '/dashboard/wallet', icon: <WalletIcon3 color='#FFF' />, text: 'Wallet' },
         { href: '/dashboard/trade', icon: <Image width={22} height={22} alt='Trade' src='/images/trade_icon.svg' />, text: 'Trade' },
         { href: '/dashboard/pay', icon: <PayIcon2 color='#FFF' />, text: 'Pay' },
-        { href: '/dashboard/savings', icon: <SavingsIcon2  width={22} height={22} color='#FFF' />, text: 'Smart save' },
+        { href: '/dashboard/savings', icon: <SavingsIcon2  width={22} height={22} color='#FFF' />, text: 'SmartSave' },
         { href: '/dashboard/invest', icon: <Image width={25} height={22} alt='Trade' src='/images/investment_icon.svg' />, text: 'Wealth' },
         { href: '/dashboard/exchange', icon: <TransferIcon color='#FFF' />, text: 'Exchange' },
         { href: '/dashboard/explore', icon: <ExploreIcon2 color='#FFF' />, text: 'Explore' },

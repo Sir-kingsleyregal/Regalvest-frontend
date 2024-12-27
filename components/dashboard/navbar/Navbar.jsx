@@ -48,7 +48,7 @@ const NavBar = ({ open, setOpen }) => {
 
                     <div className="flex flex-row items-center justify-end gap-x-4">
 
-                        {session.user.role === 'user' && (
+                        {session.user.role == 'user' && (
 
                             <>
 
