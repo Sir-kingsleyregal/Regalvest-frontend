@@ -3,6 +3,7 @@
 import NavBar from "@/components/dashboard/navbar/Navbar";
 import SideBar from "@/components/dashboard/sidebar/SideBar";
 import { fetchBankDetails, selectbank } from "@/redux/features/bankSlice";
+import { fetchOverviewChart, fetchPercentageChart } from "@/redux/features/chartSlice";
 import { fetchCompanyDetails, fetchCryptoCurrency, fetchFaqs, fetchFiatCurrency, fetchSavingsPackages, selectCryptoCurrency, selectFiatCurrency, selectsavings_packages } from "@/redux/features/generalSlice";
 import { fetchInCategory, fetchInPlan } from "@/redux/features/investmentSlice";
 import { fetchWallet } from "@/redux/features/walletSlice";
@@ -22,6 +23,7 @@ const DashboardLayout = ({ children }) => {
     const bankDetails = useSelector(selectbank);
     const wallet = useSelector((state) => state.wallet.wallet);
     const { categories, plans } = useSelector((state) => state.investment);
+    const { overview, percentage } = useSelector((state) => state.chart);
     
 
     useEffect(() => {
@@ -31,6 +33,8 @@ const DashboardLayout = ({ children }) => {
         if (faq.length === 0) dispatch(fetchFaqs());
         if (!companyDetails) dispatch(fetchCompanyDetails());
         if (!bankDetails) dispatch(fetchBankDetails());
+        if (!overview) dispatch(fetchOverviewChart());
+        if (!percentage) dispatch(fetchPercentageChart());
         if (wallet.length === 0) dispatch(fetchWallet());
         if (categories.length === 0) dispatch(fetchInCategory());
         if (plans.length === 0) dispatch(fetchInPlan());

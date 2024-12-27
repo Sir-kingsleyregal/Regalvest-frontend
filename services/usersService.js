@@ -91,6 +91,11 @@ const addBankAccount = async (payload) => {
     return response;
 };
 
+const getGraphData = async (params) => {
+    const response = await authFetch('/analytics/graph', 'GET', null, params);
+    return response.data;
+};
+
 const usersService = {
     getOrCreateWallet,
     getCurrencyConversion,
@@ -103,7 +108,8 @@ const usersService = {
     createInvestment,
     getInvestment,
     verifyAccountNumber,
-    addBankAccount
+    addBankAccount,
+    getGraphData
 };
 
 export default usersService;

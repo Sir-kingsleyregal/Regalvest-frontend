@@ -21,7 +21,6 @@ export const lineChartOptionsTotalSpent = {
   },
   chart: {
     type: "area",
-
     toolbar: {
       show: false,
     },
@@ -87,54 +86,7 @@ export const lineChartOptionsTotalSpent = {
   },
 };
 
-
-// DOUGHT CHART
-export const donutChartOptions = {
-  labels: ["Investment", "Deposit", "Withdrawal", "Savings"],
-  colors: ["#8E48EF", "#FF8A00", "#42BD53", "#010080"],
-  chart: {
-    width: "20px",
-    type: "donut",
-  },
-  plotOptions: {
-    pie: {
-      donut: {
-        labels: {
-          show: true,
-        },
-      },
-    },
-  },
-  labels: ["Investment", "Deposit", "Withdrawal", "Savings"],
-  legend: {
-    show: false,
-  },
-  dataLabels: {
-    enabled: false,
-  },
-  fill: {
-    colors: ["#8E48EF", "#010080", "#FF8A00", "#42BD53"],
-  },
-  tooltip: {
-    enabled: true,
-    theme: "dark",
-    style: {
-      fontSize: "12px",
-      fontFamily: 'Euclid Circular A',
-      backgroundColor: "#000000",
-    },
-  },
-  responsive: [
-    {
-      breakpoint: undefined,
-      options: {
-        chart: {
-          height: 250,
-        },
-      },
-    },
-  ]
-};
+export const donutChartData = [25, 15, 25, 35];
 
 export const polarAreaChartOptions = {
   series: [42, 47, 52, 58, 65],
@@ -177,5 +129,3 @@ export const polarAreaChartOptions = {
   },
 };
 
-
-export const donutChartData = [25, 15, 25, 35];

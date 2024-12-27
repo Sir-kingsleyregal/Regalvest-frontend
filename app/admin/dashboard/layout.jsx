@@ -2,6 +2,7 @@
 
 import SideBar from "@/components/dashboard/admin/SideBar";
 import NavBar from "@/components/dashboard/navbar/Navbar";
+import { fetchOverviewChart, fetchPercentageChart } from "@/redux/features/chartSlice";
 import { fetchCryptoCurrency, fetchFiatCurrency, selectCryptoCurrency, selectFiatCurrency } from "@/redux/features/generalSlice";
 import { fetchInCategory } from "@/redux/features/investmentSlice";
 import { useEffect, useState } from "react";
@@ -16,10 +17,13 @@ const DashboardLayout = ({ children }) => {
 
     const fiat_wallet = useSelector(selectFiatCurrency)
     const { categories } = useSelector((state) => state.investment);
+    const { overview, percentage } = useSelector((state) => state.chart);
 
     useEffect(() => {
         if (fiat_wallet.length === 0) dispatch(fetchFiatCurrency());
         if (categories.length === 0) dispatch(fetchInCategory());
+        if (!overview) dispatch(fetchOverviewChart());
+        if (!percentage) dispatch(fetchPercentageChart());
     }, [
         dispatch
     ]);
@@ -34,7 +38,9 @@ const DashboardLayout = ({ children }) => {
                 <NavBar open={open} setOpen={setOpen} />
 
                 <div className="w-full p-3 md:p-6 m-auto overflow-x-hidden bg-[#F4F7FE]">
+
                     {children}
+
                 </div>
 
             </main>
