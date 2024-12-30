@@ -5,7 +5,7 @@ const CompleteAccount = () => {
     return (
         <div className="bg-[#852ffd05] border border-[#8d3cff1e] p-2 rounded-xl w-full">
 
-            <div className="h-full  flex-1 bg-[url('/images/completed_account.jpg')] relative bg-cover bg-center rounded-xl flex items-center flex-col justify-center">
+            <div className="flex-1 bg-[url('/images/completed_account.jpg')] relative bg-cover bg-center rounded-lg flex items-center flex-col justify-center h-full min-h-36 sm:min-h-32 2xl:min-h-40">
 
                 <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-transparent via-[rgba(0,0,0,0.47)] to-[rgba(0,0,0,0.2)]"></div>
 
