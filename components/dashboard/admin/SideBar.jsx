@@ -16,6 +16,7 @@ import { XMarkIcon } from "@heroicons/react/24/solid"
 import { signOut } from 'next-auth/react';
 import SidebarLink from '../sidebar/SidebarLink';
 import { UsersIcon } from '@heroicons/react/24/outline';
+import ExploreIcon2 from '@/components/icons/ExploreIcon2';
 
 const SideBar = ({ open, setOpen }) => {
 
@@ -25,11 +26,13 @@ const SideBar = ({ open, setOpen }) => {
         { href: '/admin/dashboard/user', icon: <UsersIcon className='size-6 text-white' />, text: 'Users' },
         { href: '/admin/dashboard/wallet', icon: <WalletIcon color='#FFF' />, text: 'Wallet' },
         { href: '/admin/dashboard/transactions', icon: <TradeIcon color='#FFF' />, text: 'Transactions' },
-        // { href: '/admin/dashboard/pay', icon: <PayIcon color='#FFF' />, text: 'Pay' },
         { href: '/admin/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
         { href: '/admin/dashboard/investment', icon: <InvestIcon color='#FFF' />, text: 'Investments' },
         // { href: '/admin/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange' },
         { href: '/admin/dashboard/faq', icon: <AcademyIcon color='#FFF' />, text: 'FAQ' },
+        { href: '/admin/dashboard/testimonial', icon: <ExploreIcon2 color='#FFF' />, text: 'Testimonial' },
+        { href: '/admin/dashboard/contact', icon: <ExploreIcon2 color='#FFF' />, text: 'Contact' },
+        { href: '/admin/dashboard/subscriber', icon: <ExploreIcon2 color='#FFF' />, text: 'Subscriber' },
         { href: '/admin/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
     ];
 

@@ -1,12 +1,17 @@
 import Container from '@/containers/Container';
-import Image from 'next/image';
 import React, { useRef } from 'react';
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Link from 'next/link';
+import { useSelector } from 'react-redux';
+import { StarIcon } from '@heroicons/react/24/solid';
+import Image from 'next/image';
 
 const Testimonial = () => {
+
+    const testimonial = useSelector((state) => state.general.testimonial);
+
     const sliderRef = useRef(null);
 
     const settings = {
@@ -38,6 +43,7 @@ const Testimonial = () => {
 
     return (
         <div className="py-16" style={{ background: 'linear-gradient(180deg, #F1EBFF 91.12%, #FFFFFF 100%)' }}>
+
             <Container>
                 <div className="max-w-2xl m-auto text-center space-y-3 mb-12">
                     <h3 className="text-2xl font-semibold text-black lg:text-4xl tracking-tighter">See what our customers are saying</h3>
@@ -54,41 +60,38 @@ const Testimonial = () => {
 
                     <Slider ref={sliderRef} {...settings}>
 
-                        <div className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full">
-                            <Image src='/images/star.svg' width={85} height={16} />
-                            <p className='text-xs leading-5 text-blue'>“ I love how this Regalvest app allows me to invest in my future with just a few taps on my phone. The investment options are easy to understand, and the returns have been impressive so far. Thank you for making investing so accessible”</p>
-                            <div className="flex items-center gap-x-2 pt-4">
-                                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
-                                <div>
-                                    <h3 className="text-sm font-semibold text-blue">Leslie Alexander</h3>
-                                    <p className="text-[12px] text-gray-600">Freelance React Developer</p>
-                                </div>
-                            </div>
-                        </div>
+                        {testimonial.map((item) => (
+                            <div key={item.id} className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full">
 
-                        <div className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full">
-                            <Image src='/images/star.svg' width={85} height={16} />
-                            <p className='text-xs leading-5 text-blue'>“ I love how this Regalvest app allows me to invest in my future with just a few taps on my phone. The investment options are easy to understand, and the returns have been impressive so far. Thank you for making investing so accessible”</p>
-                            <div className="flex items-center gap-x-2 pt-4">
-                                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
-                                <div>
-                                    <h3 className="text-sm font-semibold text-blue">Leslie Alexander</h3>
-                                    <p className="text-[12px] text-gray-600">Freelance React Developer</p>
+                                <div className="flex gap-x-1">
+                                    {[...Array(5)].map((_, index) => (
+                                        <StarIcon
+                                            key={index}
+                                            className={`h-5 w-5 ${index < item.rating ? 'text-yellow-500' : 'text-gray-300'}`}
+                                        />
+                                    ))}
                                 </div>
-                            </div>
-                        </div>
 
-                        <div className="space-y-4 rounded-md bg-white p-5 sm:p-6 w-full">
-                            <Image src='/images/star.svg' width={85} height={16} />
-                            <p className='text-xs leading-5 text-blue'>“ I love how this Regalvest app allows me to invest in my future with just a few taps on my phone. The investment options are easy to understand, and the returns have been impressive so far. Thank you for making investing so accessible”</p>
-                            <div className="flex items-center gap-x-2 pt-4">
-                                <img className="h-10 w-10 rounded-full" src="https://astrolus-premium.netlify.app/images/avatars/avatar-3.webp" alt="user avatar" width="400" height="400" loading="lazy" />
-                                <div>
-                                    <h3 className="text-sm font-semibold text-blue">Leslie Alexander</h3>
-                                    <p className="text-[12px] text-gray-600">Freelance React Developer</p>
+                                <p className='text-xs leading-5 text-blue'>“ {item.testimonial}”</p>
+
+                                <div className="flex items-center gap-x-2 pt-4">
+                                    { item?.profile_url && (
+                                    <Image className="h-10 w-10 object-cover rounded-full"
+                                        src={item.profile_url || ''}
+                                        alt={item.name}
+                                        width="500"
+                                        height="500"/>
+                                    )}
+
+                                    <div>
+                                        <h3 className="text-sm font-semibold text-blue">{item.name}</h3>
+                                        <p className="text-[12px] text-gray-600">{item.title}</p>
+                                    </div>
+
                                 </div>
+
                             </div>
-                        </div>
+                        ))}
 
                     </Slider>
 

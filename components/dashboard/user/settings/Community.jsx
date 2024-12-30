@@ -31,32 +31,54 @@ const Community = () => {
                         <div className="flex items-center flex-wrap gap-5 xl:gap-x-7 mt-3">
 
                             <a href={companyDetails?.twitter} target="_blank" rel="noopener noreferrer">
-                                <Image src={X} width={26} height={25}  />
+                                <Image src={X} width={26} height={25} />
                             </a>
 
                             <a href={companyDetails?.linkedin} target="_blank" rel="noopener noreferrer">
-                                <Image src={Linkedin} width={26} height={25}  />
+                                <Image src={Linkedin} width={26} height={25} />
                             </a>
 
                             <a href={companyDetails?.telegram} target="_blank" rel="noopener noreferrer">
-                                <Image src={Telegram} width={26} height={25}  />
+                                <Image src={Telegram} width={26} height={25} />
                             </a>
 
                             <a href={companyDetails?.facebook} target="_blank" rel="noopener noreferrer">
-                                <Image src={Facebook} width={26} height={25}  />
+                                <Image src={Facebook} width={26} height={25} />
                             </a>
 
                             <a href={companyDetails?.instagram} target="_blank" rel="noopener noreferrer">
-                                <Image src={Instagram} width={26} height={25}  />
+                                <Image src={Instagram} width={26} height={25} />
                             </a>
 
                             <a href={companyDetails?.thread} target="_blank" rel="noopener noreferrer">
-                                <Image src={Thread} width={26} height={25}  />
+                                <Image src={Thread} width={26} height={25} />
                             </a>
 
                             <a href={companyDetails?.whatsapp} target="_blank" rel="noopener noreferrer">
-                                <Image src={Whatsapp} width={26} height={25}  />
+                                <Image src={Whatsapp} width={26} height={25} />
                             </a>
+
+                            {companyDetails?.tiktok && (
+                                <a
+                                    href={companyDetails.tiktok}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center rounded-full"
+                                >
+                                    <i className="fa-brands fa-tiktok text-lg"></i>
+                                </a>
+                            )}
+
+                            {companyDetails?.youtube && (
+                                <a
+                                    href={companyDetails.youtube}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center rounded-full"
+                                >
+                                    <i className="fa-brands fa-youtube text-red-600 text-xl"></i>
+                                </a>
+                            )}
 
                         </div>
 

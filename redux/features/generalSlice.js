@@ -8,6 +8,11 @@ export const fetchFaqs = createAsyncThunk('general/fetchFaqs', async () => {
     return response.data;
 });
 
+export const fetchTest = createAsyncThunk('general/fetchTest', async () => {
+    const response = await axios.get(`${BASE_URL}/testimonial`);
+    return response.data;
+});
+
 export const fetchCompanyDetails = createAsyncThunk('general/fetchCompanyDetails', async () => {
     const response = await axios.get(`${BASE_URL}/profile/company-details`);
     return response.data;
@@ -37,7 +42,8 @@ const generalSlice = createSlice({
         faq: [],
         crypto_currency: [],
         fiat_currency: [],
-        faq: [],
+        testimonial: [],
+        // faq: [],
         companyDetails: null,
         savings_packages: [],
     },
@@ -46,6 +52,10 @@ const generalSlice = createSlice({
 
         builder.addCase(fetchFaqs.fulfilled, (state, action) => {
             state.faq = action.payload.data;
+        });
+
+        builder.addCase(fetchTest.fulfilled, (state, action) => {
+            state.testimonial = action.payload.data.rows;
         });
 
         builder.addCase(fetchCryptoCurrency.fulfilled, (state, action) => {

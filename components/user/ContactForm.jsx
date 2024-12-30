@@ -6,6 +6,9 @@ import ButtonOne from '@/components/ui/buttons/ButtonOne'
 import TextArea from '@/components/FormElements/TextArea'
 import { ContactSchema } from '@/utils/schema'
 import ButtonTwo from '../ui/buttons/ButtonTwo'
+import toast from 'react-hot-toast'
+import { getErrorMessage } from '@/utils/errorUtils'
+import usersService from '@/services/usersService'
 
 const ContactForm = () => {
 
@@ -24,12 +27,25 @@ const ContactForm = () => {
 
                 setLoading(true)
 
-                setTimeout(() => {
-                    setLoading(false)
-                }, 2000);
+                try {
 
-            }}
-        >
+                    const response = await usersService.contactAPI(values)
+
+                    toast.success(response.message, { duration: 4000 })
+
+                    actions.resetForm()
+
+                } catch (error) {
+
+                    const message = getErrorMessage(error)
+
+                    toast.error(message,);
+
+                } finally {
+                    setLoading(false);
+                }
+
+            }}>
 
             {(props) => (
 
@@ -43,7 +59,7 @@ const ContactForm = () => {
 
                     <TextArea className='h-24' label="Write us a message" name="message" placeholder="Type your message" />
 
-                    <ButtonTwo className='bg-black w-full justify-center py-3'> Send </ButtonTwo>
+                    <ButtonTwo className='bg-black w-full justify-center py-3'> { loading ? 'Loading .....' : 'Send' } </ButtonTwo>
 
                 </Form>
 

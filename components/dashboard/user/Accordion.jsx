@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 
 function Accordion({ data }) {
 
-    const [activeAccordion, setActiveAccordion] = useState(null);
+    const [activeAccordion, setActiveAccordion] = useState(0);
 
     const toggleAccordion = (index) => {
         setActiveAccordion(index === activeAccordion ? null : index);

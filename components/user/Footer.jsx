@@ -1,3 +1,4 @@
+'use client'
 import Container from '@/containers/Container'
 import React from 'react'
 import PlayStore from '@/public/images/play_store.svg'
@@ -5,9 +6,13 @@ import AppStore from '@/public/images/app_store.svg'
 import Image from 'next/image'
 import Link from 'next/link'
 import { EnvelopeOpenIcon } from '@heroicons/react/24/outline'
-import { ArrowLongRightIcon } from '@heroicons/react/24/solid'
+import { useSelector } from 'react-redux'
+import Subscribe from './Subscribe'
 
 const Footer = () => {
+
+  const companyDetails = useSelector((state) => state.general.companyDetails);
+
   return (
     <Container>
 
@@ -53,15 +58,7 @@ const Footer = () => {
 
               {/* SUBCRIPTION BUTTON */}
 
-              <div className="relative">
-
-                <input type='email' className="block w-full pl-5 pr-16 py-3.5 text-xs text-dark bg-white rounded-full" placeholder="Enter your email" required />
-
-                <button type="submit" className="text-white absolute end-1.5 top-1.5 bg-primary rounded-full text-xs p-3.5">
-                  <ArrowLongRightIcon className='w-4 h-4' />
-                </button>
-
-              </div>
+             <Subscribe />
 
               <p className="text-xs text-white/70 tracking-tight">
                 By subscribing you agree to with our <Link className='text-white underline' href='/policy'>Privacy Policy</Link>
@@ -91,31 +88,95 @@ const Footer = () => {
               <p className='text-xs text-white/90 lg:pt-2 font-light leading-5'>Trade. Save. Pay. Invest.  Remit. Send. <br className='hidden lg:block' /> Watch. Play. Explore.  Regalvest is the <br className='hidden lg:block' /> super platform that does it all.</p>
 
               <div className="flex items-center gap-3 flex-wrap text-white">
-                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
-                  <i className="fa-brands fa-instagram text-lg"></i>
-                </Link>
+                {companyDetails?.instagram && (
+                  <Link
+                    href={companyDetails.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-instagram text-lg"></i>
+                  </Link>
+                )}
 
-                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
-                  <i className="fa-brands fa-linkedin-in text-lg"></i>
-                </Link>
+                {companyDetails?.linkedin && (
+                  <Link
+                    href={companyDetails.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-linkedin-in text-lg"></i>
+                  </Link>
+                )}
 
-                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
-                  <i className="fa-brands fa-facebook-f text-lg"></i>
-                </Link>
+                {companyDetails?.facebook && (
+                  <Link
+                    href={companyDetails.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-facebook-f text-lg"></i>
+                  </Link>
+                )}
 
-                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
-                  <i className="fa-brands fa-x-twitter text-lg"></i>
-                </Link>
+                {companyDetails?.twitter && (
+                  <Link
+                    href={companyDetails.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-x-twitter text-lg"></i>
+                  </Link>
+                )}
 
-                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
-                  <i className="fa-brands fa-telegram text-lg"></i>
-                </Link>
+                {companyDetails?.telegram && (
+                  <Link
+                    href={companyDetails.telegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-telegram text-lg"></i>
+                  </Link>
+                )}
 
-                <Link href="#" className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full">
-                  <i className="fa-brands fa-youtube text-lg"></i>
-                </Link>
+                {companyDetails?.youtube && (
+                  <Link
+                    href={companyDetails.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-youtube text-lg"></i>
+                  </Link>
+                )}
+
+                {companyDetails?.tiktok && (
+                  <Link
+                    href={companyDetails.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-tiktok text-lg"></i>
+                  </Link>
+                )}
+
+                {companyDetails?.whatsapp && (
+                  <Link
+                    href={companyDetails.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-[#BABABA] rounded-full"
+                  >
+                    <i className="fa-brands fa-whatsapp text-lg"></i>
+                  </Link>
+                )}
+
               </div>
-
 
             </div>
 
@@ -208,7 +269,7 @@ const Footer = () => {
                 </li>
 
                 <li>
-                  <span className="font-semibold text-white">Email:</span> <br /> hello@regalvest.com
+                  <span className="font-semibold text-white">Email:</span> <br /> {companyDetails?.email}
                 </li>
 
               </ul>

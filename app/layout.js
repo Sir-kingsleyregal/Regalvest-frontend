@@ -9,6 +9,7 @@ import NextTopLoader from 'nextjs-toploader';
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import ReduxProvider from '@/redux/ReduxProvider';
+import { FetchPublic } from '@/utils/fetchPublic';
 
 export const metadata = seoMeta(0)
 
@@ -45,9 +46,13 @@ export default async function RootLayout({ children }) {
 
             <SpeedInsights />
 
+
+            <FetchPublic />
+
           </ReduxProvider>
 
         </AuthProvider>
+
 
         <Toaster
           position="top-center"

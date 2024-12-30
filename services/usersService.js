@@ -42,6 +42,16 @@ const withdrawalCypto = async (payload, token) => {
     return response.data;
 };
 
+const contactAPI = async (payload) => {
+    const response = await axios.post("/contact/add", payload);
+    return response.data;
+};
+
+const subscribeApi = async (payload) => {
+    const response = await axios.post("/subscriber/add", payload);
+    return response.data;
+};
+
 const getSavingsHistory = async (token, query) => {    
     const response = await axios.get('savings/all', {
         params: query,
@@ -109,7 +119,9 @@ const usersService = {
     getInvestment,
     verifyAccountNumber,
     addBankAccount,
-    getGraphData
+    getGraphData,
+    contactAPI,
+    subscribeApi
 };
 
 export default usersService;

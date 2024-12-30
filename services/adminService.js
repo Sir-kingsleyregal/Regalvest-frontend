@@ -144,6 +144,43 @@ const deleteInvestmentPackage = async (payload) => {
     return response;
 };
 
+// Subscribers
+const getSubscribers = async (params) => {
+    const response = await authFetch('/subscriber', 'GET', null, params);
+    return response.data;
+};
+
+const getContacts = async (params) => {
+    const response = await authFetch('/contact', 'GET', null, params);
+    return response.data;
+};
+
+const deleteContact = async (payload) => {
+    const response = await authFetch('/contact/delete', 'POST', payload)
+    return response;
+};
+
+// TESTIMONIAL
+const getTestimonial = async () => {
+    const response = await authFetch('/testimonial', 'GET');
+    return response.data;
+};
+
+const deleteTestimonial = async (payload) => {
+    const response = await authFetch('/testimonial/delete', 'POST', payload)
+    return response;
+};
+
+const AddTestimonial = async (payload) => {
+    const response = await authFetch('/testimonial/add', 'POST', payload)
+    return response;
+};
+
+const UpdateTestimonial = async (payload) => {
+    const response = await authFetch('/testimonial/update', 'POST', payload)
+    return response;
+};
+
 const adminService = {
     getUser,
     getUserDetail,
@@ -169,7 +206,14 @@ const adminService = {
     getInvestmentPackages,
     addInvesmentPackage,
     deleteInvestmentPackage,
-    updateInvesmentPackage
+    updateInvesmentPackage,
+    getSubscribers,
+    getContacts,
+    deleteContact,
+    getTestimonial,
+    deleteTestimonial,
+    AddTestimonial,
+    UpdateTestimonial
 }
 
 export default adminService

@@ -1,0 +1,25 @@
+'use client'
+
+import { fetchCompanyDetails, fetchFaqs, fetchTest } from '@/redux/features/generalSlice';
+import React, { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
+
+export const FetchPublic = () => {
+
+    const dispatch = useDispatch();
+
+    const faq = useSelector((state) => state.general.faq);
+    const testimonial = useSelector((state) => state.general.testimonial);
+    const companyDetails = useSelector((state) => state.general.companyDetails);
+    
+    useEffect(() => {
+        if (faq.length === 0) dispatch(fetchFaqs());
+        if (testimonial.length === 0) dispatch(fetchTest());
+        if (!companyDetails) dispatch(fetchCompanyDetails());
+    }, [
+        dispatch
+    ]);
+
+
+  return null
+}
