@@ -69,7 +69,7 @@ const SavingsView = () => {
                 <BreadCrumb
                     title="Savings"
                     segments={[
-                        { title: 'Dashboard', link: '/admin/dashboard' },
+                        { title: 'Dashboard', link: '/kirakira/dashboard' },
                         { title: 'Savings' }
                     ]}
                 />

@@ -46,7 +46,7 @@ const FaqView = ({ session }) => {
         <BreadCrumb
           title="Faqs"
           segments={[
-            { title: 'Dashboard', link: '/admin/dashboard' },
+            { title: 'Dashboard', link: '/kirakira/dashboard' },
             { title: 'Faqs' }
           ]}
         />

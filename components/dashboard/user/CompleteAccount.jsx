@@ -1,9 +1,10 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 const CompleteAccount = () => {
     return (
-        <div className="bg-[#852ffd05] border border-[#8d3cff1e] p-2 rounded-xl w-full">
+        <Link href='/dashboard/settings' className="bg-[#852ffd05] border border-[#8d3cff1e] p-2 rounded-xl w-full">
 
             <div className="flex-1 bg-[url('/images/completed_account.jpg')] relative bg-cover bg-center rounded-lg flex items-center flex-col justify-center h-full min-h-36 sm:min-h-32 2xl:min-h-40">
 
@@ -23,7 +24,7 @@ const CompleteAccount = () => {
 
             </div>
 
-        </div>
+        </Link>
     );
 };
 

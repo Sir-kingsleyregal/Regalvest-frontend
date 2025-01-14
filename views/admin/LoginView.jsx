@@ -54,7 +54,7 @@ const LoginView = () => {
 
                             if (res?.ok) {
                                 toast.success("User logged in successfully!");
-                                router.replace(callbackUrl || "/admin/dashboard");
+                                router.replace(callbackUrl || "/kirakira/dashboard");
                             } else {
                                 const error = res?.error || 'Login failed';
                                 toast.error(error);

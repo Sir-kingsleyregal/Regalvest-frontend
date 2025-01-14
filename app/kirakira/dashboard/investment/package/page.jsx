@@ -1,8 +1,8 @@
 'use client'
 
 import BreadCrumb from '@/components/dashboard/admin/BreadCrumb'
-import AddPlan from '@/components/dashboard/admin/plans/AddPlan'
-import PlansTable from '@/components/dashboard/admin/table/PlansTable'
+import AddInvestmentPlan from '@/components/dashboard/admin/investment/AddInvestmentPlan'
+import InvestmentPackageTable from '@/components/dashboard/admin/investment/InvestmentPackageTable'
 import Empty from '@/components/dashboard/Empty'
 import Button from '@/components/ui/buttons/Button'
 import adminService from '@/services/adminService'
@@ -17,12 +17,12 @@ const page = () => {
     }
 
     const [loading, setLoading] = useState(false)
-    const [plans, setPlans] = useState([])
+    const [packages, setPackages] = useState([])
 
     const fetchData = async () => {
         try {
-            const response = await adminService.getSavingsPlan()
-            setPlans(response);
+            const response = await adminService.getInvestmentPackages()
+            setPackages(response.rows);
         } catch (error) {
         } finally {
             setLoading(false);
@@ -41,15 +41,15 @@ const page = () => {
             <div className="flex items-end justify-between flex-wrap">
 
                 <BreadCrumb
-                    title="Savings Plan"
+                    title="Investment Packages"
                     segments={[
-                        { title: 'Dashboard', link: '/admin/dashboard' },
-                        { title: 'Savings', link: '/admin/dashboard/savings' },
-                        { title: 'Savings Plan' }
+                        { title: 'Dashboard', link: '/kirakira/dashboard' },
+                        { title: 'Investments', link: '/kirakira/dashboard/investment' },
+                        { title: 'Investment Packages' }
                     ]}
                 />
 
-                <Button onClick={handleAddPlan} className='bg-primary text-white' >Add Savings Plan</Button>
+                <Button onClick={handleAddPlan} className='bg-primary text-white' >Add Investment Package</Button>
 
             </div>
 
@@ -64,17 +64,17 @@ const page = () => {
 
                 ) :
 
-                    !plans.length ? (
+                    !packages.length ? (
 
                         <div className="py-12">
-                            <Empty content='No Savings Plan Available' />
+                            <Empty content='No Investment Package Available' />
                         </div>
 
                     ) : (
 
                         <>
 
-                            <PlansTable datas={plans} fetchData={fetchData} />
+                            <InvestmentPackageTable datas={packages} fetchData={fetchData} />
 
                         </>
 
@@ -82,7 +82,7 @@ const page = () => {
 
             </div>
 
-            <AddPlan open={addPlan} setOpen={setAddPlan} fetchData={fetchData} />
+            <AddInvestmentPlan open={addPlan} setOpen={setAddPlan} fetchData={fetchData} />
 
         </>
     )

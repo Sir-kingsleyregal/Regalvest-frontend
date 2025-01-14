@@ -64,7 +64,10 @@ const FlatWallet = ({ token }) => {
     <div className="space-y-2 bg-white tracking-tight relative flex flex-col w-full p-5  rounded-lg bg-clip-border ">
 
       <div className="flex items-center justify-between">
-        <h2 className='uppercase text-xs text-gray-500'>Fiat Wallet</h2>
+        <h2 className='uppercase text-xs text-gray-500'>
+          Fiat Wallet
+          <span className='text-[11.5px] pl-1 text-primary'>(Select to create/view wallet) </span>
+        </h2>
         <div onClick={toggleBalanceVisibility} className="cursor-pointer">
           {showBalance ? (
             <EyeSlashIcon className="text-primary w-5 h-5" />

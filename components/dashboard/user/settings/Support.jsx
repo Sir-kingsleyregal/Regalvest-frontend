@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 const Support = () => {
 
-  const companyDetails = useSelector((state) => state.general.companyDetails);
+  const companyDetails = useSelector((state) => state?.general?.companyDetails);
 
   return (
     <div className="w-full tracking-tight">
@@ -25,14 +25,14 @@ const Support = () => {
                 Get help when you need it. Our dedicated support team is here to assist you with any questions or concerns.
               </h3>
 
-              <a className='text-xs sm:text-sm' href={`mailto:${companyDetails.email}`}>
-                Email: {companyDetails.email}
+              <a className='text-xs sm:text-sm' href={`mailto:${companyDetails?.email}`}>
+                Email: {companyDetails?.email}
               </a>
 
               <br />
 
-              <a className='text-xs sm:text-sm' href={`tel:${companyDetails.phone}`}>
-                Phone: {companyDetails.phone}
+              <a className='text-xs sm:text-sm' href={`tel:${companyDetails?.phone}`}>
+                Phone: {companyDetails?.phone}
               </a>
 
 

@@ -6,7 +6,7 @@ import LanguageDropdown from '../LanguageDropdown';
 import ProfileDropdown from '../ProfileDropdown';
 import { useSession } from 'next-auth/react';
 
-const NavBar = ({ open, setOpen }) => {
+const NavBar = ({ open, setOpen, role }) => {
 
     const pathname = usePathname()
     const trimmedPathname = pathname.substring(1);
@@ -48,7 +48,7 @@ const NavBar = ({ open, setOpen }) => {
 
                     <div className="flex flex-row items-center justify-end gap-x-4">
 
-                        { session.user.role == 'user' && (
+                        { role == 'user' && (
 
                             <>
 
@@ -70,7 +70,7 @@ const NavBar = ({ open, setOpen }) => {
 
                         )}
 
-                        <ProfileDropdown user={session?.user} />
+                        <ProfileDropdown role={role} user={session?.user} />
 
                     </div>
 

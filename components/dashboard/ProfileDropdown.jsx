@@ -5,7 +5,7 @@ import { signOut } from 'next-auth/react';
 import Image from 'next/image';
 import Avatar from '../Avatar';
 
-const ProfileDropdown = ({ user }) => {
+const ProfileDropdown = ({ user, role }) => {
 
     const [open, setOpen] = useState(false);
 
@@ -68,7 +68,7 @@ const ProfileDropdown = ({ user }) => {
 
                 <div className="px-4 space-y-3">
 
-                    {user.role == 'user' && (
+                    {role == 'user' && (
 
                         <>
 
@@ -84,12 +84,12 @@ const ProfileDropdown = ({ user }) => {
 
                     )}
 
-                    { user.role == 'user' ? (
+                    { role == 'user' ? (
                         <Link href="javascript:void(0)" onClick={async () => await signOut()} class="block w-full cursor-pointer">
                             Sign Out
                         </Link>
                     ) : (
-                        <Link href="javascript:void(0)" onClick={async () => await signOut({ callbackUrl: '/admin/login' })} class="block w-full cursor-pointer">
+                        <Link href="javascript:void(0)" onClick={async () => await signOut({ callbackUrl: '/kirakira/login' })} class="block w-full cursor-pointer">
                             Sign Out
                         </Link>
                     )}

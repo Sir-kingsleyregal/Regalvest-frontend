@@ -34,8 +34,8 @@ const page = ({ params }) => {
             <BreadCrumb
                 title="Users"
                 segments={[
-                    { title: 'Dashboard', link: '/admin/dashboard' },
-                    { title: 'Users', link: '/admin/dashboard/user' },
+                    { title: 'Dashboard', link: '/kirakira/dashboard' },
+                    { title: 'Users', link: '/kirakira/dashboard/user' },
                     { title: 'Users Details,' }
                 ]}
             />

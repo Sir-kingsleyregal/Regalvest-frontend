@@ -44,14 +44,14 @@ const CryptoWalletDropdown = ({ cryptos = [], onSelectCrypto }) => {
                     {cryptos.map((crypto) => (
 
                         <li>
-                            <a href='javascript:void(0)' onClick={() => handlecryptoSelect(crypto)} className={`flex cursor-pointer items-center font-medium gap-x-2 px-4 py-2 text-xs hover:bg-gray-100 ${selectedCrypto === crypto && 'bg-gray-100'} `}>
+                            <a href='javascript:void(0)' onClick={() => handlecryptoSelect(crypto)} className={`flex cursor-pointer items-center font-medium gap-x-2 px-4 py-2 text-xs hover:bg-gray-100 ${selectedCrypto === crypto && 'bg-gray-100'} ${crypto.status !== true && 'pointer-events-none opacity-50'}`}>
 
                                 <div className="flex items-center gap-x-2">
                                     {crypto.logo && <Image src={crypto?.logo || ''} alt='Logo' width={100} height={100} className='w-6 rounded-full object-cover' />}
                                     {crypto.name}
                                 </div>
 
-                                {crypto.status != true && <span>Coming Soon</span>}
+                                {crypto.status != true && <span className='text-[11px]'>Coming Soon</span>}
 
                             </a>
                         </li>

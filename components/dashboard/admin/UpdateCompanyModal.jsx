@@ -60,6 +60,14 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
         instagram: Yup.string()
             .url('Invalid URL format')
             .nullable(),
+
+            youtube: Yup.string()
+            .url('Invalid URL format')
+            .nullable(),
+
+            tiktok: Yup.string()
+            .url('Invalid URL format')
+            .nullable(),
     });
 
     return (
@@ -93,7 +101,11 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
 
                         try {
 
-                            const response = await adminService.updateSettings(values, token)
+                            const filteredValues = Object.fromEntries(
+                                Object.entries(values).filter(([_, value]) => value.trim() !== '')
+                            );
+
+                            const response = await adminService.updateSettings(filteredValues, token)
 
                             toast.success(response.message, { duration: 4000 })
 
@@ -174,7 +186,7 @@ export default function UpdateCompanyModal({ open, setOpen, fetchData, token, da
                                     <CustomInput
                                         className="py-2 rounded-lg bg-[#F4F6FB]"
                                         label="YouTube"
-                                        name="youTube"
+                                        name="youtube"
                                         type="url"
                                         placeholder="John Bushmil"
                                     />

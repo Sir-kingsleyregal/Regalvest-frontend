@@ -30,33 +30,47 @@ const Community = () => {
 
                         <div className="flex items-center flex-wrap gap-5 xl:gap-x-7 mt-3">
 
-                            <a href={companyDetails?.twitter} target="_blank" rel="noopener noreferrer">
-                                <Image src={X} width={26} height={25} />
-                            </a>
+                            {companyDetails?.twitter && (
+                                <a href={companyDetails?.twitter} target="_blank" rel="noopener noreferrer">
+                                    <Image src={X} width={26} height={25} />
+                                </a>
+                            )}
 
-                            <a href={companyDetails?.linkedin} target="_blank" rel="noopener noreferrer">
-                                <Image src={Linkedin} width={26} height={25} />
-                            </a>
+                            {companyDetails?.linkedin && (
+                                <a href={companyDetails?.linkedin} target="_blank" rel="noopener noreferrer">
+                                    <Image src={Linkedin} width={26} height={25} />
+                                </a>
+                            )}
 
-                            <a href={companyDetails?.telegram} target="_blank" rel="noopener noreferrer">
-                                <Image src={Telegram} width={26} height={25} />
-                            </a>
+                            {companyDetails?.telegram && (
+                                <a href={companyDetails?.telegram} target="_blank" rel="noopener noreferrer">
+                                    <Image src={Telegram} width={26} height={25} />
+                                </a>
+                            )}
 
-                            <a href={companyDetails?.facebook} target="_blank" rel="noopener noreferrer">
-                                <Image src={Facebook} width={26} height={25} />
-                            </a>
+                            {companyDetails?.facebook && (
+                                <a href={companyDetails?.facebook} target="_blank" rel="noopener noreferrer">
+                                    <Image src={Facebook} width={26} height={25} />
+                                </a>
+                            )}
 
-                            <a href={companyDetails?.instagram} target="_blank" rel="noopener noreferrer">
-                                <Image src={Instagram} width={26} height={25} />
-                            </a>
+                            {companyDetails?.instagram && (
+                                <a href={companyDetails?.instagram} target="_blank" rel="noopener noreferrer">
+                                    <Image src={Instagram} width={26} height={25} />
+                                </a>
+                            )}
 
-                            <a href={companyDetails?.thread} target="_blank" rel="noopener noreferrer">
-                                <Image src={Thread} width={26} height={25} />
-                            </a>
+                            {companyDetails?.thread && (
+                                <a href={companyDetails?.thread} target="_blank" rel="noopener noreferrer">
+                                    <Image src={Thread} width={26} height={25} />
+                                </a>
+                            )}
 
-                            <a href={companyDetails?.whatsapp} target="_blank" rel="noopener noreferrer">
-                                <Image src={Whatsapp} width={26} height={25} />
-                            </a>
+                            {companyDetails?.whatsapp && (
+                                <a href={companyDetails?.whatsapp} target="_blank" rel="noopener noreferrer">
+                                    <Image src={Whatsapp} width={26} height={25} />
+                                </a>
+                            )}
 
                             {companyDetails?.tiktok && (
                                 <a
@@ -71,11 +85,10 @@ const Community = () => {
 
                             {companyDetails?.youtube && (
                                 <a
-                                    href={companyDetails.youtube}
+                                    href={companyDetails?.youtube}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center justify-center rounded-full"
-                                >
+                                    className="inline-flex items-center justify-center rounded-full">
                                     <i className="fa-brands fa-youtube text-red-600 text-xl"></i>
                                 </a>
                             )}

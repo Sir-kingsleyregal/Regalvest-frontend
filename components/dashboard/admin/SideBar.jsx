@@ -6,7 +6,7 @@ import Link from 'next/link';
 import DashboardIcon from '@/components/icons/DashboardIcon';
 import WalletIcon from '@/components/icons/WalletIcon';
 import TradeIcon from '@/components/icons/TradeIcon';
-import PayIcon from '@/components/icons/PayIcon';
+// import PayIcon from '@/components/icons/PayIcon';
 import SavingsIcon from '@/components/icons/SavingsIcon';
 import InvestIcon from '@/components/icons/InvestIcon';
 import AcademyIcon from '@/components/icons/AcademyIcon';
@@ -16,24 +16,23 @@ import { XMarkIcon } from "@heroicons/react/24/solid"
 import { signOut } from 'next-auth/react';
 import SidebarLink from '../sidebar/SidebarLink';
 import { ChatBubbleBottomCenterTextIcon, EnvelopeOpenIcon, UserGroupIcon, UsersIcon } from '@heroicons/react/24/outline';
-import ExploreIcon2 from '@/components/icons/ExploreIcon2';
 
 const SideBar = ({ open, setOpen }) => {
 
     const pathname = usePathname()
 
     const links = [
-        { href: '/admin/dashboard/user', icon: <UsersIcon className='size-6 text-white' />, text: 'Users' },
-        { href: '/admin/dashboard/wallet', icon: <WalletIcon color='#FFF' />, text: 'Wallet' },
-        { href: '/admin/dashboard/transactions', icon: <TradeIcon color='#FFF' />, text: 'Transactions' },
-        { href: '/admin/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
-        { href: '/admin/dashboard/investment', icon: <InvestIcon color='#FFF' />, text: 'Investments' },
-        // { href: '/admin/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange' },
-        { href: '/admin/dashboard/faq', icon: <AcademyIcon color='#FFF' />, text: 'FAQ' },
-        { href: '/admin/dashboard/testimonial', icon: <UserGroupIcon className='w-6 h-6' color='#FFF' />, text: 'Testimonial' },
-        { href: '/admin/dashboard/contact', icon: <ChatBubbleBottomCenterTextIcon className='w-6 h-6' color='#FFF' />, text: 'Contact' },
-        { href: '/admin/dashboard/subscriber', icon: <EnvelopeOpenIcon className='w-6 h-6' color='#FFF' />, text: 'Subscriber' },
-        { href: '/admin/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
+        { href: '/kirakira/dashboard/user', icon: <UsersIcon className='size-6 text-white' />, text: 'Users' },
+        { href: '/kirakira/dashboard/wallet', icon: <WalletIcon color='#FFF' />, text: 'Wallet' },
+        { href: '/kirakira/dashboard/transactions', icon: <TradeIcon color='#FFF' />, text: 'Transactions' },
+        { href: '/kirakira/dashboard/savings', icon: <SavingsIcon color='#FFF' />, text: 'Savings' },
+        { href: '/kirakira/dashboard/investment', icon: <InvestIcon color='#FFF' />, text: 'Investments' },
+        // { href: '/kirakira/dashboard/exchange', icon: <ExchangeIcon color='#FFF' />, text: 'Exchange' },
+        { href: '/kirakira/dashboard/faq', icon: <AcademyIcon color='#FFF' />, text: 'FAQ' },
+        { href: '/kirakira/dashboard/testimonial', icon: <UserGroupIcon className='w-6 h-6' color='#FFF' />, text: 'Testimonial' },
+        { href: '/kirakira/dashboard/contact', icon: <ChatBubbleBottomCenterTextIcon className='w-6 h-6' color='#FFF' />, text: 'Contact' },
+        { href: '/kirakira/dashboard/subscriber', icon: <EnvelopeOpenIcon className='w-6 h-6' color='#FFF' />, text: 'Subscriber' },
+        { href: '/kirakira/dashboard/settings', icon: <SettingsIcon color='#FFF' />, text: 'Settings' },
     ];
 
     const handleLinkClick = () => {
@@ -60,7 +59,7 @@ const SideBar = ({ open, setOpen }) => {
                         <i className="absolute top-3 right-0 p-4 opacity-50 cursor-pointer text-white"> <XMarkIcon className='h-6 w-6 ' /> </i>
                     </div>
 
-                    <Link href="/admin/dashboard" className="block px-8 py-8 m-auto -ml-4 text-center whitespace-nowrap" onClick={handleLinkClick}>
+                    <Link href="/kirakira/dashboard" className="block px-8 py-8 m-auto -ml-4 text-center whitespace-nowrap" onClick={handleLinkClick}>
                         <Image
                             src='/images/logo_2.svg'
                             width={200}
@@ -80,10 +79,10 @@ const SideBar = ({ open, setOpen }) => {
 
                             <li className="w-full mb-2.5">
                                 <SidebarLink
-                                    href='/admin/dashboard'
+                                    href='/kirakira/dashboard'
                                     icon={<DashboardIcon color='#FFF' />}
                                     text='Dashboard'
-                                    isActive={pathname === '/admin/dashboard'}
+                                    isActive={pathname === '/kirakira/dashboard'}
                                     onClick={handleLinkClick}
                                 />
                             </li>
@@ -108,14 +107,14 @@ const SideBar = ({ open, setOpen }) => {
                         {/* <hr className="mb-4 mt-0 border-t border-[#A3AED080]" />
 
                         <SidebarLink
-                            href='/admin/dashboard/support'
+                            href='/kirakira/dashboard/support'
                             icon={<ExchangeIcon color='#FFF' />}
                             text='Support'
-                            isActive={pathname === '/admin/dashboard/support'}
+                            isActive={pathname === '/kirakira/dashboard/support'}
                             onClick={handleLinkClick}
                         /> */}
 
-                        <button onClick={async () => await signOut()} className="btn bg-[#9D91EC70] text-white font-medium flex items-center gap-x-3 mt-5 w-full py-2 justify-center">
+                        <button onClick={async () => await signOut({ callbackUrl: '/kirakira/login' })} className="btn bg-[#9D91EC70] text-white font-medium flex items-center gap-x-3 mt-5 w-full py-2 justify-center">
                             <svg width="19" height="18" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M12.168 5.83366L8.0013 10.0003L12.168 14.167" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M8 10L18 10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

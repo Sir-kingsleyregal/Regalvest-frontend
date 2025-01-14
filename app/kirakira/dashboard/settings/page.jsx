@@ -1,7 +1,7 @@
 import { authOptions } from '@/lib';
+import SettingsView from '@/views/admin/SettingsView';
 import { getServerSession } from 'next-auth';
 import React from 'react'
-import SettingsView from '../../../../views/admin/SettingsView';
 
 
 export default async function page() {

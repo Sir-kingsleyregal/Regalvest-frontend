@@ -49,7 +49,7 @@ const DashboardLayout = ({ children }) => {
 
             <main className="relative h-full max-h-screen transition-all duration-200 ease-soft-in-out xl:ml-[16rem] 2xl:ml-[16rem]">
 
-                <NavBar open={open} setOpen={setOpen} />
+                <NavBar role='user' open={open} setOpen={setOpen} />
 
                 <div className="w-full p-3 md:p-6 m-auto overflow-x-hidden bg-[#F4F7FE]">
                     {children}

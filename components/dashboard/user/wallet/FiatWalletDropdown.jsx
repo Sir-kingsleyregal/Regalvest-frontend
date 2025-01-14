@@ -44,14 +44,14 @@ const FiatWalletDropdown = ({ fiats = [], onSelectFiat }) => {
                     {fiats.map((fiat) => (
 
                         <li>
-                            <a href='javascript:void(0)' onClick={() => handleFiatSelect(fiat)} className={`flex cursor-pointer items-center justify-between font-medium gap-x-2 px-4 py-2 text-xs hover:bg-gray-100 ${selectedFiat === fiat && 'bg-gray-100'} `}>
+                            <a href='javascript:void(0)' onClick={() => handleFiatSelect(fiat)} className={`flex cursor-pointer items-center justify-between font-medium gap-x-2 px-4 py-2 text-xs hover:bg-gray-100 ${selectedFiat === fiat && 'bg-gray-100'} ${fiat.status !== true && 'pointer-events-none opacity-50'}`}>
 
                                 <div className="flex items-center gap-x-2">
                                     {fiat.logo && <Image src={fiat?.logo || ''} alt='Logo' width={100} height={100} className='w-6 rounded-full object-cover' />}
                                     {fiat?.name}
                                 </div>
 
-                                {fiat.status != true && <span>Coming Soon</span>}
+                                {fiat.status != true && <span className='text-[11px]'>Coming Soon</span>}
 
                             </a>
                         </li>

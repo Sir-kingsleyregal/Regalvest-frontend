@@ -46,7 +46,7 @@ const SettingsView = ({ session }) => {
                 <BreadCrumb
                     title="Settings"
                     segments={[
-                        { title: 'Dashboard', link: '/admin/dashboard' },
+                        { title: 'Dashboard', link: '/kirakira/dashboard' },
                         { title: 'Settings' }
                     ]}
                 />

@@ -1,4 +1,4 @@
-import { formatCoin } from 'coin-format';
+import formatCoin from 'coin-format';
 
 export const getFormattedCoin = (currency, amount) => {
   if (!amount) return '0.00';
