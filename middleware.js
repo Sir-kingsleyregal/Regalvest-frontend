@@ -10,7 +10,7 @@ export default withAuth(
             return NextResponse.rewrite(new URL("/denied", request.url))
         }
 
-        if (pathname.startsWith("/admin/dashboard") && token.role !== "admin") {
+        if (pathname.startsWith("/kirakira/dashboard") && token.role !== "admin") {
             return NextResponse.rewrite(new URL("/denied", request.url))
         }
     },
@@ -21,4 +21,5 @@ export default withAuth(
     }
 )
 
-export const config = { matcher: ["/dashboard/:path*", "/admin/dashboard/:path*"] };
+export const config = { matcher: ["/dashboard/:path*", "/kirakira/dashboard/:path*"] };
+

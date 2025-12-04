@@ -31,9 +31,9 @@ const Subscribe = () => {
         <form className="relative" onSubmit={handleSubmit}>
 
             <input type='email' className="block w-full pl-5 pr-16 py-3.5 text-xs text-dark bg-white rounded-full" placeholder="Enter your email" value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required />
-
+                />
+ onChange={(e) => setEmail(e.target.value)}
+                required
             <button disabled={loading} type="submit" className="text-white absolute end-1.5 top-1.5 bg-primary rounded-full text-xs p-3.5">
                 { loading ? <Spinner className='w-4 h-4' /> : <ArrowLongRightIcon className='w-4 h-4' /> }
             </button>
